@@ -8,7 +8,7 @@
 window.SITE_CONFIG = {
   // 1) PERSONAL DETAILS
   name: "Alphesunny Sarkar",
-  shortName: "Alphe1",
+  shortName: "Alphe2",
   themeToggleLabel: "Sunny",
   role: "PhD Researcher | Presidency University, Kolkata",
   eyebrow: "ASTROPHYSICS · STAR FORMATION · MILKY WAY · EXTRAGALACTIC",
@@ -60,8 +60,8 @@ window.SITE_CONFIG = {
     brandFontSize: "20px", brandFontWeight: "700", brandFontStyle: "normal",
     brandLetterSpacing: "0.01em", brandTextTransform: "none",
 
-    heroEyebrowSize: "14px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
-    heroNameSize: "clamp(42px, 5.6vw, 76px)", heroNameWeight: "600", heroNameStyle: "normal", heroNameLetterSpacing: "-0.035em",
+    heroEyebrowSize: "13px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
+    heroNameSize: "clamp(42px, 5.6vw, 76px)", heroNameWeight: "700", heroNameStyle: "normal", heroNameLetterSpacing: "-0.035em",
     heroRoleSize: "15px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
     heroIntroSize: "17px", heroIntroWeight: "400", heroIntroStyle: "normal", heroIntroLineHeight: "1.8",
 
@@ -108,8 +108,8 @@ window.SITE_CONFIG = {
 
   // 6) SOCIAL / ACADEMIC LINKS — an empty URL hides that link.
   socialLinks: [
-    { label: "Google Scholar", url: "", icon: "✦" },
-    { label: "ORCID", url: "", icon: "◎" },
+    { label: "Google Scholar", url: "https://scholar.google.com/citations?user=lkLAp0oAAAAJ&hl=en", icon: "✦" },
+    { label: "ORCID", url: "https://orcid.org/0009-0005-7533-9804", icon: "◎" },
     { label: "GitHub", url: "https://github.com/alphesunny", icon: "⌘" },
     { label: "Email", url: "", icon: "✉" }
   ],
