@@ -110,6 +110,7 @@ window.SITE_CONFIG = {
   socialLinks: [
     { label: "Google Scholar", url: "https://scholar.google.com/citations?user=lkLAp0oAAAAJ&hl=en", icon: "✦" },
     { label: "ORCID", url: "https://orcid.org/0009-0005-7533-9804", icon: "◎" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/YOUR-LINKEDIN-ID/", icon: "in" },
     { label: "GitHub", url: "https://github.com/alphesunny", icon: "⌘" },
     { label: "Email", url: "", icon: "✉" }
   ],
