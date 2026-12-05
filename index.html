@@ -1,139 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Your Name | Astrophysics Research</title>
-
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            color: #263238;
-            line-height: 1.7;
-        }
-
-        header {
-            background: #172b4d;
-            color: white;
-            padding: 35px 10%;
-        }
-
-        header h1 {
-            margin-bottom: 5px;
-        }
-
-        nav {
-            background: #243f65;
-            padding: 15px 10%;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-right: 25px;
-        }
-
-        main {
-            max-width: 950px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        section {
-            background: white;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 8px;
-        }
-
-        h2 {
-            color: #24476b;
-            border-bottom: 2px solid #e5ebf2;
-            padding-bottom: 8px;
-        }
-
-        a {
-            color: #245b91;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #172b4d;
-            color: white;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal academic website">
+  <meta name="theme-color" content="#090817">
+  <title>Academic Website</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Go to homepage">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span id="brand-name">Your Name</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation"></nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark appearance" title="Toggle light/dark mode">☼</button>
+    </header>
 
-<header>
-    <h1>Your Name</h1>
-    <p>PhD Researcher in Astrophysics</p>
-    <p>Star Formation | Molecular Clouds | Galaxy Evolution</p>
-</header>
+    <main>
+      <section class="hero section-anchor" id="home">
+        <div class="hero-glow hero-glow-one"></div>
+        <div class="hero-glow hero-glow-two"></div>
+        <div class="hero-content">
+          <div class="portrait-wrap">
+            <img id="profile-image" class="portrait" src="" alt="Profile photograph" hidden>
+            <div id="portrait-fallback" class="portrait-fallback" aria-label="Profile image placeholder"><span id="portrait-initials">YN</span></div>
+            <span class="portrait-orbit" aria-hidden="true"></span>
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow" id="hero-eyebrow">ASTROPHYSICS · RESEARCH</p>
+            <h1 id="hero-name">Your Name</h1>
+            <p class="role" id="hero-role">PhD Researcher in Astrophysics</p>
+            <p class="intro" id="hero-intro">Add a short introduction in config.js.</p>
+            <div class="hero-actions" id="hero-actions"></div>
+            <div class="social-links" id="social-links"></div>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#about"><span></span> Explore</a>
+      </section>
 
-<nav>
-    <a href="#about">About</a>
-    <a href="#research">Research</a>
-    <a href="#publications">Publications</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-</nav>
+      <section class="content-section section-anchor" id="about">
+        <div class="section-heading"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>About</h2></div>
+        <div class="about-panel"><p id="about-text"></p><div id="about-facts" class="fact-list"></div></div>
+      </section>
 
-<main>
+      <section class="content-section section-anchor" id="research">
+        <div class="section-heading"><p class="eyebrow">WHAT I EXPLORE</p><h2>Research interests</h2></div>
+        <div class="card-grid" id="research-grid"></div>
+      </section>
 
-<section id="about">
-    <h2>About Me</h2>
-    <p>
-        I am a PhD researcher in Astrophysics.
-        My research focuses on understanding star formation,
-        molecular clouds, and the evolution of galaxies.
-    </p>
-</section>
+      <section class="content-section section-anchor" id="publications">
+        <div class="section-heading"><p class="eyebrow">SELECTED OUTPUT</p><h2>Publications</h2><p class="section-note">Add your papers and links in <code>config.js</code>.</p></div>
+        <div class="stack-list" id="publication-list"></div>
+      </section>
 
-<section id="research">
-    <h2>Research Interests</h2>
-    <ul>
-        <li>Star Formation and Star Formation Efficiency</li>
-        <li>Molecular Clouds and the Kennicutt-Schmidt Relation</li>
-        <li>Resolved Star Formation in Nearby Galaxies</li>
-        <li>ALMA and AstroSat UVIT Observations</li>
-        <li>Galaxy Evolution and Spectral Energy Distribution Modelling</li>
-    </ul>
-</section>
+      <section class="content-section section-anchor" id="projects">
+        <div class="section-heading"><p class="eyebrow">CURRENT AND PAST WORK</p><h2>Projects</h2></div>
+        <div class="card-grid" id="project-grid"></div>
+      </section>
 
-<section id="publications">
-    <h2>Publications</h2>
-    <p>
-        My research publications and manuscripts will be listed here.
-    </p>
-</section>
+      <section class="content-section cv-section section-anchor" id="cv">
+        <div><p class="eyebrow">BACKGROUND & EXPERIENCE</p><h2>Curriculum vitae</h2><p id="cv-text">Add a short CV note in config.js.</p></div>
+        <a class="button button-primary" id="cv-link" href="#contact">CV coming soon <span>↗</span></a>
+      </section>
 
-<section id="projects">
-    <h2>Research Projects</h2>
-    <p>
-        Details of my ongoing and completed research projects
-        will be added here.
-    </p>
-</section>
+      <section class="content-section contact-section section-anchor" id="contact">
+        <div class="section-heading"><p class="eyebrow">GET IN TOUCH</p><h2>Contact</h2></div>
+        <p id="contact-text"></p>
+        <a class="contact-email" id="contact-email" href="mailto:">your.email@example.com</a>
+      </section>
+    </main>
 
-<section id="contact">
-    <h2>Contact</h2>
-    <p>Email: your-academic-email@example.com</p>
-    <p>Google Scholar: Add your profile link</p>
-    <p>ORCID: Add your ORCID link</p>
-</section>
-
-</main>
-
-<footer>
-    <p>© 2026 Your Name | Academic Website</p>
-</footer>
-
+    <footer class="footer"><span id="footer-text">© Your Name</span><a href="#home">Back to top ↑</a></footer>
+  </div>
 </body>
 </html>
