@@ -30,7 +30,22 @@
       "--body-font": t.bodyFont,
       "--content-width": t.contentWidth,
       "--profile-size": t.profileSize,
+      "--profile-logo-width": cfg.profileLogoWidth || t.profileLogoWidth,
       "--card-radius": t.cardRadius,
+      "--nav-font": t.navFontFamily,
+      "--nav-font-size": t.navFontSize,
+      "--nav-font-weight": t.navFontWeight,
+      "--nav-letter-spacing": t.navLetterSpacing,
+      "--nav-gap": t.navGap,
+      "--brand-font": t.brandFontFamily,
+      "--brand-font-size": t.brandFontSize,
+      "--brand-font-weight": t.brandFontWeight,
+      "--hero-name-size": t.heroNameSize,
+      "--hero-role-size": t.heroRoleSize,
+      "--hero-intro-size": t.heroIntroSize,
+      "--section-heading-size": t.sectionHeadingSize,
+      "--base-font-size": t.bodyTextSize,
+      "--button-font-size": t.buttonFontSize,
       "--background-overlay": cfg.backgroundOverlay
     };
     Object.entries(vars).forEach(([key, value]) => {
@@ -47,12 +62,13 @@
     const nav = cfg.navigation || [];
     const navElement = $("main-nav");
     navElement.innerHTML = nav.map(item =>
-      `<a href="#${esc(item.target)}">${esc(item.label)}</a>`
-    ).join("");
+      `<a href="#${esc(item.target)}" data-nav-target="${esc(item.target)}">${esc(item.label)}</a>`
+    ).join("") + '<span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>';
   }
 
   function renderHero() {
-    setText("brand-name", cfg.shortName || cfg.name || "Your Name");
+    setText("brand-name", cfg.shortName || "Alphe");
+    setText("theme-toggle-label", cfg.themeToggleLabel || "Sunny");
     setText("hero-name", cfg.name || "Your Name");
     setText("hero-role", cfg.role || "");
     setText("hero-eyebrow", cfg.eyebrow || "");
@@ -73,25 +89,17 @@
       fallback.hidden = false;
     }
 
-    // A plain typographic signature under the portrait; it is not placed in a circle or badge.
-    const signature = cfg.profileSignature || {};
-    const signatureWrap = $("profile-signature-wrap");
-    const signatureText = $("profile-signature");
-    const underline = $("signature-underline");
-    signatureWrap.hidden = signature.show === false;
-    signatureText.textContent = signature.text || initials || "AS";
-    const signatureStyles = {
-      fontSize: signature.fontSize,
-      fontFamily: signature.fontFamily,
-      fontWeight: signature.fontWeight,
-      letterSpacing: signature.letterSpacing,
-      color: signature.color,
-      textTransform: signature.textTransform
-    };
-    Object.entries(signatureStyles).forEach(([key, value]) => {
-      if (value !== undefined && value !== "") signatureText.style[key] = value;
-    });
-    underline.hidden = signature.underline === false;
+    // Symbolic logo beneath the profile photo (transparent PNG; editable path in config.js).
+    const logoWrap = $("profile-signature-wrap");
+    const logo = $("profile-logo");
+    if (cfg.profileLogoImage) {
+      logo.src = safeUrl(cfg.profileLogoImage);
+      logoWrap.hidden = false;
+      logo.onerror = () => { logoWrap.hidden = true; };
+    } else {
+      logo.removeAttribute("src");
+      logoWrap.hidden = true;
+    }
 
     $("hero-actions").innerHTML = (cfg.heroButtons || []).map(button => {
       const target = button.target || "contact";
@@ -248,25 +256,92 @@
   function addInteractions() {
     const toggle = $("menu-toggle");
     const nav = $("main-nav");
+    const indicator = $("nav-indicator");
+    const navLinks = [...nav.querySelectorAll("a[data-nav-target]")];
+    const sectionIds = navLinks.map(link => link.dataset.navTarget);
+
+    function moveIndicator(link) {
+      if (!link || !indicator || window.matchMedia("(max-width: 820px)").matches) return;
+      const left = link.offsetLeft;
+      indicator.style.width = `${link.offsetWidth}px`;
+      indicator.style.transform = `translateX(${left}px)`;
+      indicator.classList.add("ready");
+    }
+
+    function setActive(target) {
+      const selected = navLinks.find(link => link.dataset.navTarget === target);
+      navLinks.forEach(link => {
+        const active = link === selected;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      moveIndicator(selected);
+    }
+
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
     });
     nav.addEventListener("click", event => {
-      if (event.target.closest("a")) {
+      const link = event.target.closest("a[data-nav-target]");
+      if (link) {
+        setActive(link.dataset.navTarget);
         nav.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
       }
     });
-    $("theme-toggle").addEventListener("click", () => document.body.classList.toggle("light-mode"));
 
-    const links = [...document.querySelectorAll(".main-nav a")];
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) links.forEach(link => link.classList.toggle("active", link.hash === `#${entry.target.id}`));
-      }), { rootMargin: "-35% 0px -55% 0px" });
-      document.querySelectorAll(".section-anchor").forEach(section => observer.observe(section));
+    // The Sunny button toggles the theme for content sections; the hero and top navigation stay dark.
+    $("theme-toggle").addEventListener("click", () => {
+      const light = document.body.classList.toggle("light-mode");
+      $("theme-toggle").setAttribute("aria-pressed", String(light));
+      $("theme-toggle").setAttribute("aria-label", light
+        ? "Switch content sections to dark theme; homepage remains unchanged"
+        : "Switch content sections to light theme; homepage remains unchanged");
+    });
+
+    // Keep the moving underline synced with the section currently visible while scrolling.
+    let scrollTicking = false;
+    function updateActiveFromScroll() {
+      const headerHeight = document.querySelector(".topbar")?.offsetHeight || 78;
+      const marker = headerHeight + Math.min(150, window.innerHeight * 0.22);
+      let activeId = sectionIds[0] || "home";
+      let lastVisible = null;
+      sectionIds.forEach(id => {
+        const section = $(id);
+        if (!section || section.hidden) return;
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= marker) activeId = id;
+        if (rect.bottom > headerHeight) lastVisible = id;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        activeId = [...sectionIds].reverse().find(id => $(id) && !$(id).hidden) || activeId;
+      } else if (activeId === "home" && lastVisible && $(lastVisible).getBoundingClientRect().top < marker) {
+        activeId = lastVisible;
+      }
+      setActive(activeId);
+      scrollTicking = false;
     }
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateActiveFromScroll);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", () => {
+      const active = navLinks.find(link => link.classList.contains("active")) || navLinks[0];
+      if (active) moveIndicator(active);
+    });
+    window.addEventListener("load", () => {
+      const active = navLinks.find(link => link.classList.contains("active")) || navLinks[0];
+      if (active) moveIndicator(active);
+    });
+
+    const initialTarget = sectionIds.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+    setActive(initialTarget);
+    // Reposition after fonts are ready so the indicator follows the final text widths.
+    if (document.fonts?.ready) document.fonts.ready.then(() => setActive(initialTarget));
 
     $("gallery-filters").addEventListener("click", event => {
       const button = event.target.closest("[data-gallery-filter]");

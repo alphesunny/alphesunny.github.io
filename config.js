@@ -8,7 +8,8 @@
 window.SITE_CONFIG = {
   // 1) PERSONAL DETAILS
   name: "Alphesunny Sarkar",
-  shortName: "A. Sarkar",
+  shortName: "Alphe",
+  themeToggleLabel: "Sunny",
   role: "PhD Researcher in Astrophysics",
   eyebrow: "ASTROPHYSICS · RESEARCH",
   intro: "I study star formation across cosmic environments, connecting molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies.",
@@ -26,18 +27,10 @@ window.SITE_CONFIG = {
   // 0 = darker overlay; 1 = stronger overlay. Typical readable range: 0.35–0.70.
   backgroundOverlay: 0.48,
 
-  // The initials beneath the portrait are plain typography — no circle, oval, or badge.
-  profileSignature: {
-    text: "AS",
-    show: true,
-    fontSize: "84px",
-    fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
-    fontWeight: "500",
-    letterSpacing: "0.16em",
-    color: "#f4e9ff",
-    textTransform: "uppercase",
-    underline: true
-  },
+  // Symbolic Alphesunny logo below your portrait. Upload/replace the image in assets/.
+  profileLogoImage: "assets/alphesunny-logo.png",
+  // Logo width can be changed without editing CSS (e.g. "300px", "28vw", "min(340px, 90vw)").
+  profileLogoWidth: "330px",
 
   // 3) COLOURS, FONTS, AND SIZES
   theme: {
@@ -53,7 +46,23 @@ window.SITE_CONFIG = {
     bodyFont: "'DM Sans', 'Segoe UI', Arial, sans-serif",
     contentWidth: "1180px",
     profileSize: "330px",
-    cardRadius: "20px"
+    cardRadius: "20px",
+
+    // TYPOGRAPHY AND NAVIGATION — change these values to restyle the site.
+    navFontFamily: "'DM Sans', 'Segoe UI', Arial, sans-serif",
+    navFontSize: "13px",
+    navFontWeight: "500",
+    navLetterSpacing: "0.02em",
+    navGap: "clamp(13px, 2vw, 28px)",
+    brandFontFamily: "'DM Sans', 'Segoe UI', Arial, sans-serif",
+    brandFontSize: "16px",
+    brandFontWeight: "700",
+    heroNameSize: "clamp(42px, 5.6vw, 76px)",
+    heroRoleSize: "13px",
+    heroIntroSize: "17px",
+    sectionHeadingSize: "clamp(32px, 4vw, 46px)",
+    bodyTextSize: "16px",
+    buttonFontSize: "13px"
   },
 
   // 4) NAVIGATION — target must match a section id in index.html.
