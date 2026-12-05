@@ -8,7 +8,7 @@
 window.SITE_CONFIG = {
   // 1) PERSONAL DETAILS
   name: "Alphesunny Sarkar",
-  shortName: "Alphe2",
+  shortName: "Alphe",
   themeToggleLabel: "Sunny",
   role: "PhD Researcher | Presidency University, Kolkata",
   eyebrow: "ASTROPHYSICS · STAR FORMATION · MILKY WAY · EXTRAGALACTIC",
