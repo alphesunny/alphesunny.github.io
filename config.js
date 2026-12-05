@@ -8,7 +8,7 @@
 window.SITE_CONFIG = {
   // 1) PERSONAL DETAILS
   name: "Alphesunny Sarkar",
-  shortName: "Alphe",
+  shortName: "Alphe1",
   themeToggleLabel: "Sunny",
   role: "PhD Researcher | Presidency University, Kolkata",
   eyebrow: "ASTROPHYSICS · STAR FORMATION · MILKY WAY · EXTRAGALACTIC",
@@ -60,9 +60,9 @@ window.SITE_CONFIG = {
     brandFontSize: "20px", brandFontWeight: "700", brandFontStyle: "normal",
     brandLetterSpacing: "0.01em", brandTextTransform: "none",
 
-    heroEyebrowSize: "11px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
+    heroEyebrowSize: "14px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
     heroNameSize: "clamp(42px, 5.6vw, 76px)", heroNameWeight: "600", heroNameStyle: "normal", heroNameLetterSpacing: "-0.035em",
-    heroRoleSize: "13px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
+    heroRoleSize: "15px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
     heroIntroSize: "17px", heroIntroWeight: "400", heroIntroStyle: "normal", heroIntroLineHeight: "1.8",
 
     buttonFontSize: "13px", buttonFontWeight: "700", buttonFontStyle: "normal", buttonLetterSpacing: "0.01em",
