@@ -10,8 +10,8 @@ window.SITE_CONFIG = {
   name: "Alphesunny Sarkar",
   shortName: "Alphe",
   themeToggleLabel: "Sunny",
-  role: "PhD Researcher · Presidency University, Kolkata",
-  eyebrow: "ASTROPHYSICS · STAR FORMATION · MILKY WAY · EXTRAGALACTIC",
+  role: "PhD Researcher in Astrophysics",
+  eyebrow: "ASTROPHYSICS · RESEARCH",
   intro: "I study star formation across cosmic environments, connecting molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies.",
   about: "I am a PhD researcher in astrophysics interested in understanding how stars form across a range of cosmic environments. My work connects the physical properties of molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies, using multi-wavelength observations and data analysis.",
   email: "", // Add your public academic contact email here.
@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   profileImage: "assets/profile.jpg",
   // Upload a background image to assets/ and use its path here.
   // Example: "assets/nebula.png". Set to "" to use the built-in starfield background.
-  backgroundImage: "",
+  backgroundImage: "assets/nebula.png",
   // 0 = darker overlay; 1 = stronger overlay. Typical readable range: 0.35–0.70.
   backgroundOverlay: 0.48,
 
@@ -48,21 +48,44 @@ window.SITE_CONFIG = {
     profileSize: "330px",
     cardRadius: "20px",
 
-    // TYPOGRAPHY AND NAVIGATION — change these values to restyle the site.
+    // TYPOGRAPHY CONTROL PANEL — every text group can be styled independently.
+    // Use CSS font weights such as 300, 400, 500, 600, 700 or 800.
     navFontFamily: "'DM Sans', 'Segoe UI', Arial, sans-serif",
-    navFontSize: "13px",
-    navFontWeight: "500",
-    navLetterSpacing: "0.02em",
+    navFontSize: "13px", navFontWeight: "500", navFontStyle: "normal",
+    navLetterSpacing: "0.02em", navTextTransform: "none",
     navGap: "clamp(13px, 2vw, 28px)",
+
+    // Alphe and Sunny intentionally share the same typography settings.
     brandFontFamily: "'DM Sans', 'Segoe UI', Arial, sans-serif",
-    brandFontSize: "16px",
-    brandFontWeight: "700",
-    heroNameSize: "clamp(42px, 5.6vw, 76px)",
-    heroRoleSize: "13px",
-    heroIntroSize: "17px",
-    sectionHeadingSize: "clamp(32px, 4vw, 46px)",
-    bodyTextSize: "16px",
-    buttonFontSize: "13px"
+    brandFontSize: "16px", brandFontWeight: "700", brandFontStyle: "normal",
+    brandLetterSpacing: "0.01em", brandTextTransform: "none",
+
+    heroEyebrowSize: "11px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
+    heroNameSize: "clamp(42px, 5.6vw, 76px)", heroNameWeight: "600", heroNameStyle: "normal", heroNameLetterSpacing: "-0.035em",
+    heroRoleSize: "13px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
+    heroIntroSize: "17px", heroIntroWeight: "400", heroIntroStyle: "normal", heroIntroLineHeight: "1.8",
+
+    buttonFontSize: "13px", buttonFontWeight: "700", buttonFontStyle: "normal", buttonLetterSpacing: "0.01em",
+    socialFontSize: "12px", socialFontWeight: "500", socialFontStyle: "normal",
+
+    sectionEyebrowSize: "11px", sectionEyebrowWeight: "700", sectionEyebrowStyle: "normal", sectionEyebrowSpacing: "0.22em",
+    sectionHeadingSize: "clamp(32px, 4vw, 46px)", sectionHeadingWeight: "600", sectionHeadingStyle: "normal", sectionHeadingLetterSpacing: "-0.02em",
+    sectionBodySize: "16px", sectionBodyWeight: "400", sectionBodyStyle: "normal", sectionBodyLineHeight: "1.75",
+    cardTitleSize: "23px", cardTitleWeight: "600", cardTitleStyle: "normal",
+    cardBodySize: "13px", cardBodyWeight: "400", cardBodyStyle: "normal",
+    cardTagSize: "10px", cardTagWeight: "700", cardTagStyle: "normal",
+    smallTextSize: "12px", smallTextWeight: "500", smallTextStyle: "normal",
+    sectionNoteSize: "13px", emptyNoteSize: "13px",
+    publicationYearSize: "23px", publicationLinkSize: "12px",
+    galleryTitleSize: "17px", galleryMetaSize: "11px", galleryCaptionSize: "12px",
+    footerFontSize: "12px", footerFontWeight: "400", footerFontStyle: "normal",
+
+    // Optional mobile overrides. Set to "" to use the desktop value.
+    mobileHeroNameSize: "clamp(36px, 10vw, 48px)",
+    mobileHeroRoleSize: "11px", mobileHeroRoleLetterSpacing: "0.16em", mobileHeroIntroSize: "15px",
+    mobileNavFontSize: "14px", mobileProfileSize: "260px",
+
+    bodyTextSize: "16px"
   },
 
   // 4) NAVIGATION — target must match a section id in index.html.

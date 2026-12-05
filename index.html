@@ -22,7 +22,13 @@
       </a>
       <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="main-nav" id="main-nav" aria-label="Main navigation"><span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span></nav>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Switch content sections between dark and light themes; homepage remains unchanged" title="Switch the theme for content sections"><span id="theme-toggle-label">Sunny</span></button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch content sections between dark and light themes; homepage remains unchanged" title="Switch the theme for content sections" aria-pressed="false">
+        <span id="theme-toggle-label">Sunny</span>
+        <svg class="theme-toggle-icon" id="theme-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M19.2 4.8l-2.1 2.1M6.9 17.1l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
     </header>
 
     <main>
@@ -32,9 +38,8 @@
         <div class="hero-content">
           <div class="hero-profile">
             <div class="portrait-wrap">
-              <img id="profile-image" class="portrait" src="" alt="Profile photograph" hidden>
-              <div id="portrait-fallback" class="portrait-fallback" aria-label="Profile image placeholder"><span id="portrait-initials">AS</span></div>
-              <span class="portrait-orbit" aria-hidden="true"></span>
+              <img id="profile-image" class="portrait" src="assets/profile.jpg" alt="Profile photograph" fetchpriority="high" decoding="async" hidden>
+              <div id="portrait-fallback" class="portrait-fallback" aria-hidden="true" hidden></div>
             </div>
             <div class="profile-signature-wrap" id="profile-signature-wrap" hidden>
               <img class="profile-logo" id="profile-logo" src="" alt="Alphesunny symbolic signature: alpha, sun and ny" loading="eager">

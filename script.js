@@ -35,17 +35,79 @@
       "--nav-font": t.navFontFamily,
       "--nav-font-size": t.navFontSize,
       "--nav-font-weight": t.navFontWeight,
+      "--nav-font-style": t.navFontStyle,
       "--nav-letter-spacing": t.navLetterSpacing,
+      "--nav-text-transform": t.navTextTransform,
       "--nav-gap": t.navGap,
       "--brand-font": t.brandFontFamily,
       "--brand-font-size": t.brandFontSize,
       "--brand-font-weight": t.brandFontWeight,
+      "--brand-font-style": t.brandFontStyle,
+      "--brand-letter-spacing": t.brandLetterSpacing,
+      "--brand-text-transform": t.brandTextTransform,
+      "--hero-eyebrow-size": t.heroEyebrowSize,
+      "--hero-eyebrow-weight": t.heroEyebrowWeight,
+      "--hero-eyebrow-style": t.heroEyebrowStyle,
+      "--hero-eyebrow-spacing": t.heroEyebrowSpacing,
       "--hero-name-size": t.heroNameSize,
+      "--hero-name-weight": t.heroNameWeight,
+      "--hero-name-style": t.heroNameStyle,
+      "--hero-name-letter-spacing": t.heroNameLetterSpacing,
       "--hero-role-size": t.heroRoleSize,
+      "--hero-role-weight": t.heroRoleWeight,
+      "--hero-role-style": t.heroRoleStyle,
+      "--hero-role-letter-spacing": t.heroRoleLetterSpacing,
       "--hero-intro-size": t.heroIntroSize,
-      "--section-heading-size": t.sectionHeadingSize,
-      "--base-font-size": t.bodyTextSize,
+      "--hero-intro-weight": t.heroIntroWeight,
+      "--hero-intro-style": t.heroIntroStyle,
+      "--hero-intro-line-height": t.heroIntroLineHeight,
       "--button-font-size": t.buttonFontSize,
+      "--button-font-weight": t.buttonFontWeight,
+      "--button-font-style": t.buttonFontStyle,
+      "--button-letter-spacing": t.buttonLetterSpacing,
+      "--social-font-size": t.socialFontSize,
+      "--social-font-weight": t.socialFontWeight,
+      "--social-font-style": t.socialFontStyle,
+      "--section-eyebrow-size": t.sectionEyebrowSize,
+      "--section-eyebrow-weight": t.sectionEyebrowWeight,
+      "--section-eyebrow-style": t.sectionEyebrowStyle,
+      "--section-eyebrow-spacing": t.sectionEyebrowSpacing,
+      "--section-heading-size": t.sectionHeadingSize,
+      "--section-heading-weight": t.sectionHeadingWeight,
+      "--section-heading-style": t.sectionHeadingStyle,
+      "--section-heading-letter-spacing": t.sectionHeadingLetterSpacing,
+      "--section-body-size": t.sectionBodySize,
+      "--section-body-weight": t.sectionBodyWeight,
+      "--section-body-style": t.sectionBodyStyle,
+      "--section-body-line-height": t.sectionBodyLineHeight,
+      "--card-title-size": t.cardTitleSize,
+      "--card-title-weight": t.cardTitleWeight,
+      "--card-title-style": t.cardTitleStyle,
+      "--card-body-size": t.cardBodySize,
+      "--card-body-weight": t.cardBodyWeight,
+      "--card-body-style": t.cardBodyStyle,
+      "--card-tag-size": t.cardTagSize,
+      "--card-tag-weight": t.cardTagWeight,
+      "--card-tag-style": t.cardTagStyle,
+      "--small-text-size": t.smallTextSize,
+      "--small-text-weight": t.smallTextWeight,
+      "--small-text-style": t.smallTextStyle,
+      "--section-note-size": t.sectionNoteSize,
+      "--empty-note-size": t.emptyNoteSize,
+      "--publication-year-size": t.publicationYearSize,
+      "--publication-link-size": t.publicationLinkSize,
+      "--gallery-title-size": t.galleryTitleSize,
+      "--gallery-meta-size": t.galleryMetaSize,
+      "--gallery-caption-size": t.galleryCaptionSize,
+      "--footer-font-size": t.footerFontSize,
+      "--footer-font-weight": t.footerFontWeight,
+      "--footer-font-style": t.footerFontStyle,
+      "--mobile-hero-name-size": t.mobileHeroNameSize,
+      "--mobile-hero-role-size": t.mobileHeroRoleSize,
+      "--mobile-hero-role-letter-spacing": t.mobileHeroRoleLetterSpacing,
+      "--mobile-hero-intro-size": t.mobileHeroIntroSize,
+      "--mobile-nav-font-size": t.mobileNavFontSize,
+      "--mobile-profile-size": t.mobileProfileSize,
       "--background-overlay": cfg.backgroundOverlay
     };
     Object.entries(vars).forEach(([key, value]) => {
@@ -74,28 +136,44 @@
     setText("hero-eyebrow", cfg.eyebrow || "");
     setText("hero-intro", cfg.intro || "");
 
-    const initials = (cfg.name || "YN").split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
-    setText("portrait-initials", initials || "YN");
-
+    // Do not show initials while the real profile photograph is loading.
+    // The blank portrait treatment is intentional; initials appear nowhere as a flash.
     const image = $("profile-image");
     const fallback = $("portrait-fallback");
-    if (cfg.profileImage) {
-      image.src = safeUrl(cfg.profileImage);
+    let imageDisplayed = false;
+    image.hidden = true;
+    image.classList.remove("is-loaded");
+    fallback.hidden = true;
+
+    const showLoadedProfile = () => {
+      if (imageDisplayed || !image.naturalWidth) return;
+      imageDisplayed = true;
+      fallback.hidden = true;
       image.hidden = false;
-      image.onerror = () => { image.hidden = true; fallback.hidden = false; };
-      image.onload = () => { fallback.hidden = true; };
+      requestAnimationFrame(() => image.classList.add("is-loaded"));
+    };
+
+    if (cfg.profileImage) {
+      image.addEventListener("load", showLoadedProfile, { once: true });
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        fallback.hidden = false;
+        fallback.setAttribute("aria-label", "Profile photograph could not be loaded");
+      }, { once: true });
+      image.src = safeUrl(cfg.profileImage);
+      if (image.complete && image.naturalWidth > 0) showLoadedProfile();
     } else {
-      image.hidden = true;
       fallback.hidden = false;
     }
 
-    // Symbolic logo beneath the profile photo (transparent PNG; editable path in config.js).
+    // Symbolic Alphesunny logo below the portrait.
     const logoWrap = $("profile-signature-wrap");
     const logo = $("profile-logo");
     if (cfg.profileLogoImage) {
-      logo.src = safeUrl(cfg.profileLogoImage);
       logoWrap.hidden = false;
+      logo.onload = () => { logoWrap.hidden = false; };
       logo.onerror = () => { logoWrap.hidden = true; };
+      logo.src = safeUrl(cfg.profileLogoImage);
     } else {
       logo.removeAttribute("src");
       logoWrap.hidden = true;
@@ -299,6 +377,9 @@
       $("theme-toggle").setAttribute("aria-label", light
         ? "Switch content sections to dark theme; homepage remains unchanged"
         : "Switch content sections to light theme; homepage remains unchanged");
+      $("theme-toggle-icon").innerHTML = light
+        ? '<path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+        : '<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M19.2 4.8l-2.1 2.1M6.9 17.1l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
     });
 
     // Keep the moving underline synced with the section currently visible while scrolling.
