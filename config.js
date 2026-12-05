@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
   name: "Alphesunny Sarkar",
   shortName: "Alphe",
   themeToggleLabel: "Sunny",
-  role: "PhD Researcher in Astrophysics · Presidency University, Kolkata",
+  role: "PhD Researcher · Presidency University, Kolkata",
   eyebrow: "ASTROPHYSICS · STAR FORMATION · MILKY WAY · EXTRAGALACTIC",
   intro: "I study star formation across cosmic environments, connecting molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies.",
   about: "I am a PhD researcher in astrophysics interested in understanding how stars form across a range of cosmic environments. My work connects the physical properties of molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies, using multi-wavelength observations and data analysis.",
