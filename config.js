@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   profileImage: "assets/profile.jpg",
   // Upload a background image to assets/ and use its path here.
   // Example: "assets/nebula.png". Set to "" to use the built-in starfield background.
-  backgroundImage: "assets/nebula.png",
+  backgroundImage: "",
   // 0 = darker overlay; 1 = stronger overlay. Typical readable range: 0.35–0.70.
   backgroundOverlay: 0.48,
 
