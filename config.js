@@ -10,8 +10,8 @@ window.SITE_CONFIG = {
   name: "Alphesunny Sarkar",
   shortName: "Alphe",
   themeToggleLabel: "Sunny",
-  role: "PhD Researcher in Astrophysics",
-  eyebrow: "ASTROPHYSICS · RESEARCH",
+  role: "PhD Researcher | Presidency University, Kolkata",
+  eyebrow: "ASTROPHYSICS · STAR FORMATION · MILKY WAY · EXTRAGALACTIC",
   intro: "I study star formation across cosmic environments, connecting molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies.",
   about: "I am a PhD researcher in astrophysics interested in understanding how stars form across a range of cosmic environments. My work connects the physical properties of molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies, using multi-wavelength observations and data analysis.",
   email: "", // Add your public academic contact email here.
@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   profileImage: "assets/profile.jpg",
   // Upload a background image to assets/ and use its path here.
   // Example: "assets/nebula.png". Set to "" to use the built-in starfield background.
-  backgroundImage: "assets/nebula.png",
+  backgroundImage: "",
   // 0 = darker overlay; 1 = stronger overlay. Typical readable range: 0.35–0.70.
   backgroundOverlay: 0.48,
 
