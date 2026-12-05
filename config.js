@@ -7,8 +7,8 @@
 
 window.SITE_CONFIG = {
   // 1) PERSONAL DETAILS
-  name: "Your Name",
-  shortName: "Your Name",
+  name: "ALphesunny Sarkar",
+  shortName: "A.Sarkar",
   role: "PhD Researcher in Astrophysics",
   eyebrow: "ASTROPHYSICS · RESEARCH",
   intro: "I study star formation across cosmic environments, connecting molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies.",
