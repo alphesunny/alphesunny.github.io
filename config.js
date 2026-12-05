@@ -57,7 +57,7 @@ window.SITE_CONFIG = {
 
     // Alphe and Sunny intentionally share the same typography settings.
     brandFontFamily: "'DM Sans', 'Segoe UI', Arial, sans-serif",
-    brandFontSize: "16px", brandFontWeight: "700", brandFontStyle: "normal",
+    brandFontSize: "20px", brandFontWeight: "700", brandFontStyle: "normal",
     brandLetterSpacing: "0.01em", brandTextTransform: "none",
 
     heroEyebrowSize: "11px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
