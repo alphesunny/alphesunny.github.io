@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   profileImage: "assets/profile.jpg",
   // Optional background image. Upload one to assets and enter its path, e.g. "assets/nebula.jpg".
   // Leave as an empty string to use the built-in CSS starfield and nebula gradients.
-  backgroundImage: "",
+  backgroundImage: "assets/nebula.png",
   // Set to 0.35–0.85 to make a background image darker or lighter.
   backgroundOverlay: 0.48,
 
