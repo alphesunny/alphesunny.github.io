@@ -32,8 +32,8 @@ window.SITE_CONFIG = {
     showIcon: true,
     iconSize: "19px"
   },
-  role: "PhD Researcher in Astrophysics",
-  eyebrow: "ASTROPHYSICS · RESEARCH",
+  role: "PhD Researcher | Presidency University, Kolkata",
+  eyebrow: "ASTROPHYSICS · STAR FORMATION · MILKY WAY · EXTRAGALACTIC",
   intro: "I study star formation across cosmic environments, connecting molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies.",
   about: "I am a PhD researcher in astrophysics interested in understanding how stars form across a range of cosmic environments. My work connects the physical properties of molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies, using multi-wavelength observations and data analysis.",
   email: "", // Add your public academic email here; displayed as plain, non-clickable text.
@@ -60,9 +60,9 @@ window.SITE_CONFIG = {
   signature: {
     visible: true,
     image: "assets/alphesunny-logo.png",
-    width: "330px",
+    width: "300px",
     mobileWidth: "min(340px, 88vw)",
-    topGap: "8px",
+    topGap: "6px",
     glow: true
   },
   // Upload a background image to assets/ and use its path here.
@@ -101,9 +101,9 @@ window.SITE_CONFIG = {
     brandFontSize: "16px", brandFontWeight: "700", brandFontStyle: "normal",
     brandLetterSpacing: "0.01em", brandTextTransform: "none",
 
-    heroEyebrowSize: "11px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
-    heroNameSize: "clamp(42px, 5.6vw, 76px)", heroNameWeight: "600", heroNameStyle: "normal", heroNameLetterSpacing: "-0.035em",
-    heroRoleSize: "13px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
+    heroEyebrowSize: "14px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
+    heroNameSize: "clamp(42px, 5.6vw, 76px)", heroNameWeight: "700", heroNameStyle: "normal", heroNameLetterSpacing: "-0.035em",
+    heroRoleSize: "15px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
     heroIntroSize: "17px", heroIntroWeight: "400", heroIntroStyle: "normal", heroIntroLineHeight: "1.8",
 
     buttonFontSize: "13px", buttonFontWeight: "700", buttonFontStyle: "normal", buttonLetterSpacing: "0.01em",
