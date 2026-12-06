@@ -110,8 +110,8 @@ My research explores these questions across different spatial scales and environ
 
     heroEyebrowSize: "13px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
     heroNameSize: "clamp(42px, 5.6vw, 76px)", heroNameWeight: "700", heroNameStyle: "normal", heroNameLetterSpacing: "-0.035em",
-    heroRoleSize: "15px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
-    heroIntroSize: "17px", heroIntroWeight: "400", heroIntroStyle: "normal", heroIntroLineHeight: "1.8",
+    heroRoleSize: "17px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
+    heroIntroSize: "17px", heroIntroWeight: "600", heroIntroStyle: "normal", heroIntroLineHeight: "1.8",
 
     buttonFontSize: "13px", buttonFontWeight: "700", buttonFontStyle: "normal", buttonLetterSpacing: "0.01em",
     socialFontSize: "12px", socialFontWeight: "700", socialFontStyle: "normal",
