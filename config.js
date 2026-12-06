@@ -99,7 +99,7 @@ My research explores these questions across different spatial scales and environ
     // TYPOGRAPHY CONTROL PANEL — every text group can be styled independently.
     // Use CSS font weights such as 300, 400, 500, 600, 700 or 800.
     navFontFamily: "'DM Sans', 'Segoe UI', Arial, sans-serif",
-    navFontSize: "13px", navFontWeight: "700", navFontStyle: "normal",
+    navFontSize: "15px", navFontWeight: "700", navFontStyle: "normal",
     navLetterSpacing: "0.02em", navTextTransform: "none",
     navGap: "clamp(13px, 2vw, 28px)",
 
@@ -113,8 +113,8 @@ My research explores these questions across different spatial scales and environ
     heroRoleSize: "17px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
     heroIntroSize: "17px", heroIntroWeight: "600", heroIntroStyle: "normal", heroIntroLineHeight: "1.8",
 
-    buttonFontSize: "13px", buttonFontWeight: "700", buttonFontStyle: "normal", buttonLetterSpacing: "0.01em",
-    socialFontSize: "12px", socialFontWeight: "700", socialFontStyle: "normal",
+    buttonFontSize: "15px", buttonFontWeight: "700", buttonFontStyle: "normal", buttonLetterSpacing: "0.01em",
+    socialFontSize: "14px", socialFontWeight: "700", socialFontStyle: "normal",
 
     sectionEyebrowSize: "11px", sectionEyebrowWeight: "700", sectionEyebrowStyle: "normal", sectionEyebrowSpacing: "0.22em",
     sectionHeadingSize: "clamp(32px, 4vw, 46px)", sectionHeadingWeight: "600", sectionHeadingStyle: "normal", sectionHeadingLetterSpacing: "-0.02em",
