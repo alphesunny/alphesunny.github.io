@@ -34,7 +34,9 @@ window.SITE_CONFIG = {
   },
   role: "PhD Researcher | Presidency University, Kolkata",
   eyebrow: "ASTROPHYSICS · STAR FORMATION · MILKY WAY · EXTRAGALACTIC",
-  intro: "I study star formation across cosmic environments, connecting molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies.",
+  intro: `How do stars form, and what determines the efficiency with which galaxies convert their gas into stars?
+
+My research explores these questions across different spatial scales and environments, from molecular clouds in the Milky Way to star-forming regions in external galaxies. I investigate the interplay between molecular gas, young stellar populations, and star formation efficiency to understand the physical processes governing star formation and galaxy evolution across cosmic time.`,,
   about: "I am a PhD researcher in astrophysics interested in understanding how stars form across a range of cosmic environments. My work connects the physical properties of molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies, using multi-wavelength observations and data analysis.",
   email: "", // Add your public academic email here; displayed as plain, non-clickable text.
   contactText: "For research discussions, collaborations, or academic enquiries, please get in touch.",
