@@ -17,11 +17,12 @@
   <div class="site-shell">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="Go to homepage">
-        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-mark" id="brand-mark" aria-hidden="true">✦</span>
         <span id="brand-name">Alphe</span>
       </a>
       <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation"><span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span></nav>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation"></nav>
+      <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch content sections between dark and light themes; homepage remains unchanged" title="Switch the theme for content sections" aria-pressed="false">
         <span id="theme-toggle-label">Sunny</span>
         <svg class="theme-toggle-icon" id="theme-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -93,7 +94,7 @@
       <section class="content-section contact-section section-anchor" id="contact">
         <div class="section-heading"><p class="eyebrow">GET IN TOUCH</p><h2>Contact</h2></div>
         <p id="contact-text"></p>
-        <a class="contact-email" id="contact-email" href="mailto:" hidden></a>
+        <span class="contact-email" id="contact-email" hidden></span>
       </section>
     </main>
 

@@ -8,31 +8,73 @@
 window.SITE_CONFIG = {
   // 1) PERSONAL DETAILS
   name: "Alphesunny Sarkar",
-  shortName: "Alphe",
-  themeToggleLabel: "Sunny",
-  role: "PhD Researcher | Presidency University, Kolkata",
-  eyebrow: "ASTROPHYSICS · STAR FORMATION · MILKY WAY · EXTRAGALACTIC",
+  // BRAND MARK — keeps the current pink-purple sparkle beside “Alphe”.
+  // Change the symbol text, dimensions, colours, or optionally use an image path.
+  brand: {
+    name: "Alphe",
+    symbol: "✦",
+    symbolImage: "", // Optional: e.g. "assets/navbar-symbol.png"; leave empty to use symbol text.
+    symbolSize: "22px",
+    symbolBoxSize: "40px",
+    symbolColor: "#ffffff",
+    symbolGradientStart: "#b56cff",
+    symbolGradientEnd: "#ff65b7",
+    symbolGlow: true,
+    fontFamily: "'DM Sans', 'Segoe UI', Arial, sans-serif",
+    fontSize: "16px",
+    fontWeight: "700",
+    fontStyle: "normal",
+    letterSpacing: "0.01em",
+    textTransform: "none"
+  },
+  themeToggle: {
+    label: "Sunny",
+    showIcon: true,
+    iconSize: "19px"
+  },
+  role: "PhD Researcher in Astrophysics",
+  eyebrow: "ASTROPHYSICS · RESEARCH",
   intro: "I study star formation across cosmic environments, connecting molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies.",
   about: "I am a PhD researcher in astrophysics interested in understanding how stars form across a range of cosmic environments. My work connects the physical properties of molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies, using multi-wavelength observations and data analysis.",
-  email: "", // Add your public academic contact email here.
+  email: "", // Add your public academic email here; displayed as plain, non-clickable text.
   contactText: "For research discussions, collaborations, or academic enquiries, please get in touch.",
   footer: "© 2026 Alphesunny Sarkar. All rights reserved.",
 
   // 2) IMAGES
-  // Upload your own photograph to assets/ and use its exact path here.
-  profileImage: "assets/profile.jpg",
+  // INDEPENDENT PROFILE PHOTO CONTROLS — edit only this block to change the portrait.
+  // Change image path, size, crop position, border and glow without changing the signature logo.
+  profile: {
+    visible: true,
+    image: "assets/profile.jpg", // Change this path independently of the logo.
+    size: "380px",
+    mobileSize: "260px",
+    objectFit: "cover",
+    objectPosition: "center 38%",
+    borderColor: "#b56cff",
+    borderWidth: "3px",
+    glow: true,
+    extraOuterRing: false // false removes the second thin oval/ring around the portrait.
+  },
+  // INDEPENDENT SIGNATURE LOGO CONTROLS — edit only this block to change the Alphesunny logo.
+  // Its image path and width are independent from the profile photograph above.
+  signature: {
+    visible: true,
+    image: "assets/alphesunny-logo.png",
+    width: "330px",
+    mobileWidth: "min(340px, 88vw)",
+    topGap: "8px",
+    glow: true
+  },
   // Upload a background image to assets/ and use its path here.
   // Example: "assets/nebula.png". Set to "" to use the built-in starfield background.
-  backgroundImage: "",
+  backgroundImage: "assets/nebula.png",
   // 0 = darker overlay; 1 = stronger overlay. Typical readable range: 0.35–0.70.
   backgroundOverlay: 0.48,
 
-  // Symbolic Alphesunny logo below your portrait. Upload/replace the image in assets/.
-  profileLogoImage: "assets/alphesunny-logo.png",
-  // Logo width can be changed without editing CSS (e.g. "300px", "28vw", "min(340px, 90vw)").
-  profileLogoWidth: "330px",
-
   // 3) COLOURS, FONTS, AND SIZES
+  // Most visual typography controls live in the theme object below. Use CSS units such as px,
+  // rem, em or clamp(...). Font weights: 300 (light), 400 (regular), 500 (medium), 600 (semibold),
+  // 700 (bold), 800 (extra bold). Font styles are normally "normal" or "italic".
   theme: {
     accent: "#b56cff",
     accent2: "#ff65b7",
@@ -45,7 +87,6 @@ window.SITE_CONFIG = {
     headingFont: "'Playfair Display', Georgia, serif",
     bodyFont: "'DM Sans', 'Segoe UI', Arial, sans-serif",
     contentWidth: "1180px",
-    profileSize: "330px",
     cardRadius: "20px",
 
     // TYPOGRAPHY CONTROL PANEL — every text group can be styled independently.
@@ -57,12 +98,12 @@ window.SITE_CONFIG = {
 
     // Alphe and Sunny intentionally share the same typography settings.
     brandFontFamily: "'DM Sans', 'Segoe UI', Arial, sans-serif",
-    brandFontSize: "20px", brandFontWeight: "700", brandFontStyle: "normal",
+    brandFontSize: "16px", brandFontWeight: "700", brandFontStyle: "normal",
     brandLetterSpacing: "0.01em", brandTextTransform: "none",
 
-    heroEyebrowSize: "13px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
-    heroNameSize: "clamp(42px, 5.6vw, 76px)", heroNameWeight: "700", heroNameStyle: "normal", heroNameLetterSpacing: "-0.035em",
-    heroRoleSize: "15px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
+    heroEyebrowSize: "11px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
+    heroNameSize: "clamp(42px, 5.6vw, 76px)", heroNameWeight: "600", heroNameStyle: "normal", heroNameLetterSpacing: "-0.035em",
+    heroRoleSize: "13px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
     heroIntroSize: "17px", heroIntroWeight: "400", heroIntroStyle: "normal", heroIntroLineHeight: "1.8",
 
     buttonFontSize: "13px", buttonFontWeight: "700", buttonFontStyle: "normal", buttonLetterSpacing: "0.01em",
@@ -83,14 +124,22 @@ window.SITE_CONFIG = {
     // Optional mobile overrides. Set to "" to use the desktop value.
     mobileHeroNameSize: "clamp(36px, 10vw, 48px)",
     mobileHeroRoleSize: "11px", mobileHeroRoleLetterSpacing: "0.16em", mobileHeroIntroSize: "15px",
-    mobileNavFontSize: "14px", mobileProfileSize: "260px",
+    mobileNavFontSize: "14px",
 
-    bodyTextSize: "16px"
+    bodyTextSize: "16px",
+
+    // Additional section-specific typography controls.
+    factLabelSize: "11px", factLabelWeight: "700", factValueSize: "14px", factValueWeight: "600",
+    publicationTitleSize: "20px", publicationTitleWeight: "600", publicationTitleStyle: "normal",
+    publicationAuthorSize: "13px", publicationJournalSize: "13px", publicationDescriptionSize: "14px",
+    contactTextSize: "16px", contactEmailSize: "20px", contactEmailWeight: "500",
+    navIndicatorHeight: "2px", navIndicatorRadius: "99px",
+    brandSymbolSize: "22px", brandSymbolBoxSize: "40px"
   },
 
-  // 4) NAVIGATION — target must match a section id in index.html.
+  // 4) NAVIGATION — Home is represented by the Alphe brand at the top-left.
+  // Add only content sections here; the active underline moves to Alphe at the homepage.
   navigation: [
-    { label: "Home", target: "home" },
     { label: "About", target: "about" },
     { label: "Research", target: "research" },
     { label: "Publications", target: "publications" },
@@ -108,11 +157,11 @@ window.SITE_CONFIG = {
 
   // 6) SOCIAL / ACADEMIC LINKS — an empty URL hides that link.
   socialLinks: [
-    { label: "Google Scholar", url: "https://scholar.google.com/citations?user=lkLAp0oAAAAJ&hl=en", icon: "✦" },
-    { label: "ORCID", url: "https://orcid.org/0009-0005-7533-9804", icon: "◎" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/YOUR-LINKEDIN-ID/", icon: "in" },
-    { label: "GitHub", url: "https://github.com/alphesunny", icon: "⌘" },
-    { label: "Email", url: "", icon: "✉" }
+    { label: "Google Scholar", url: "", icon: "✦" },
+    { label: "ORCID", url: "", icon: "◎" },
+    { label: "GitHub", url: "https://github.com/alphesunny", icon: "⌘", clickable: true },
+    { label: "LinkedIn", url: "", icon: "in", clickable: true }, // Add your profile URL to display it.
+    { label: "Email", text: "", icon: "✉", clickable: false } // Reads the email field above; plain text, never clickable.
   ],
 
   // 7) ABOUT-SECTION FACTS

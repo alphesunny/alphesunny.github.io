@@ -16,6 +16,10 @@
 
   function applyTheme() {
     const t = cfg.theme || {};
+    const profile = cfg.profile || {};
+    const signature = cfg.signature || {};
+    const brand = cfg.brand || {};
+    const toggle = cfg.themeToggle || {};
     const root = document.documentElement;
     const vars = {
       "--accent": t.accent,
@@ -29,8 +33,29 @@
       "--heading-font": t.headingFont,
       "--body-font": t.bodyFont,
       "--content-width": t.contentWidth,
-      "--profile-size": t.profileSize,
-      "--profile-logo-width": cfg.profileLogoWidth || t.profileLogoWidth,
+      "--profile-size": profile.size || "380px",
+      "--profile-mobile-size": profile.mobileSize || "260px",
+      "--profile-border-color": profile.borderColor || t.accent,
+      "--profile-border-width": profile.borderWidth || "3px",
+      "--profile-glow": profile.glow === false ? "none" : "0 0 30px rgba(181,108,255,.34)",
+      "--profile-logo-width": signature.width || "330px",
+      "--profile-logo-mobile-width": signature.mobileWidth || "min(340px, 92vw)",
+      "--profile-logo-gap": signature.topGap || "8px",
+      "--signature-glow": signature.glow === false ? "none" : "drop-shadow(0 0 13px rgba(181,108,255,.24))",
+      "--brand-symbol-shadow": brand.symbolGlow === false ? "none" : "0 0 24px rgba(181,108,255,.55)",
+      "--base-font-size": t.bodyTextSize || "16px",
+      "--brand-symbol-size": brand.symbolSize || t.brandSymbolSize || "22px",
+      "--brand-symbol-box-size": brand.symbolBoxSize || t.brandSymbolBoxSize || "40px",
+      "--brand-symbol-color": brand.symbolColor || "#ffffff",
+      "--brand-symbol-gradient-start": brand.symbolGradientStart || t.accent,
+      "--brand-symbol-gradient-end": brand.symbolGradientEnd || t.accent2,
+      "--brand-font": brand.fontFamily || t.brandFontFamily,
+      "--brand-font-size": brand.fontSize || t.brandFontSize,
+      "--brand-font-weight": brand.fontWeight || t.brandFontWeight,
+      "--brand-font-style": brand.fontStyle || t.brandFontStyle,
+      "--brand-letter-spacing": brand.letterSpacing || t.brandLetterSpacing,
+      "--brand-text-transform": brand.textTransform || t.brandTextTransform,
+      "--toggle-icon-size": toggle.iconSize || "19px",
       "--card-radius": t.cardRadius,
       "--nav-font": t.navFontFamily,
       "--nav-font-size": t.navFontSize,
@@ -39,12 +64,6 @@
       "--nav-letter-spacing": t.navLetterSpacing,
       "--nav-text-transform": t.navTextTransform,
       "--nav-gap": t.navGap,
-      "--brand-font": t.brandFontFamily,
-      "--brand-font-size": t.brandFontSize,
-      "--brand-font-weight": t.brandFontWeight,
-      "--brand-font-style": t.brandFontStyle,
-      "--brand-letter-spacing": t.brandLetterSpacing,
-      "--brand-text-transform": t.brandTextTransform,
       "--hero-eyebrow-size": t.heroEyebrowSize,
       "--hero-eyebrow-weight": t.heroEyebrowWeight,
       "--hero-eyebrow-style": t.heroEyebrowStyle,
@@ -102,6 +121,21 @@
       "--footer-font-size": t.footerFontSize,
       "--footer-font-weight": t.footerFontWeight,
       "--footer-font-style": t.footerFontStyle,
+      "--fact-label-size": t.factLabelSize,
+      "--fact-label-weight": t.factLabelWeight,
+      "--fact-value-size": t.factValueSize,
+      "--fact-value-weight": t.factValueWeight,
+      "--publication-title-size": t.publicationTitleSize,
+      "--publication-title-weight": t.publicationTitleWeight,
+      "--publication-title-style": t.publicationTitleStyle,
+      "--publication-author-size": t.publicationAuthorSize,
+      "--publication-journal-size": t.publicationJournalSize,
+      "--publication-description-size": t.publicationDescriptionSize,
+      "--contact-text-size": t.contactTextSize,
+      "--contact-email-size": t.contactEmailSize,
+      "--contact-email-weight": t.contactEmailWeight,
+      "--nav-indicator-height": t.navIndicatorHeight,
+      "--nav-indicator-radius": t.navIndicatorRadius,
       "--mobile-hero-name-size": t.mobileHeroNameSize,
       "--mobile-hero-role-size": t.mobileHeroRoleSize,
       "--mobile-hero-role-letter-spacing": t.mobileHeroRoleLetterSpacing,
@@ -118,6 +152,8 @@
       root.style.setProperty("--background-image", `url("${cleanPath}")`);
     }
     document.body.classList.toggle("hero-centered", cfg.layout?.heroAlignment === "center");
+    if (toggle.showIcon === false) $("theme-toggle-icon").hidden = true;
+    else $("theme-toggle-icon").hidden = false;
   }
 
   function renderNav() {
@@ -125,12 +161,23 @@
     const navElement = $("main-nav");
     navElement.innerHTML = nav.map(item =>
       `<a href="#${esc(item.target)}" data-nav-target="${esc(item.target)}">${esc(item.label)}</a>`
-    ).join("") + '<span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>';
+    ).join("");
   }
 
   function renderHero() {
-    setText("brand-name", cfg.shortName || "Alphe");
-    setText("theme-toggle-label", cfg.themeToggleLabel || "Sunny");
+    const brand = cfg.brand || {};
+    const themeToggle = cfg.themeToggle || {};
+    setText("brand-name", brand.name || cfg.shortName || "Alphe");
+    setText("theme-toggle-label", themeToggle.label || cfg.themeToggleLabel || "Sunny");
+    const brandMark = $("brand-mark");
+    if (brandMark) {
+      if (brand.symbolImage) {
+        brandMark.innerHTML = `<img src="${esc(safeUrl(brand.symbolImage))}" alt="" class="brand-mark-image">`;
+      } else {
+        brandMark.textContent = brand.symbol || "✦";
+      }
+      brandMark.style.display = brand.showSymbol === false ? "none" : "grid";
+    }
     setText("hero-name", cfg.name || "Your Name");
     setText("hero-role", cfg.role || "");
     setText("hero-eyebrow", cfg.eyebrow || "");
@@ -140,10 +187,16 @@
     // The blank portrait treatment is intentional; initials appear nowhere as a flash.
     const image = $("profile-image");
     const fallback = $("portrait-fallback");
+    const profile = cfg.profile || {};
+    const signature = cfg.signature || {};
     let imageDisplayed = false;
     image.hidden = true;
     image.classList.remove("is-loaded");
     fallback.hidden = true;
+    image.style.objectFit = profile.objectFit || "cover";
+    image.style.objectPosition = profile.objectPosition || "center";
+    const portraitWrap = image.closest(".portrait-wrap");
+    if (portraitWrap) portraitWrap.hidden = profile.visible === false;
 
     const showLoadedProfile = () => {
       if (imageDisplayed || !image.naturalWidth) return;
@@ -153,27 +206,29 @@
       requestAnimationFrame(() => image.classList.add("is-loaded"));
     };
 
-    if (cfg.profileImage) {
+    const profilePath = profile.image;
+    if (profile.visible !== false && profilePath) {
       image.addEventListener("load", showLoadedProfile, { once: true });
       image.addEventListener("error", () => {
         image.hidden = true;
         fallback.hidden = false;
         fallback.setAttribute("aria-label", "Profile photograph could not be loaded");
       }, { once: true });
-      image.src = safeUrl(cfg.profileImage);
+      image.src = safeUrl(profilePath);
       if (image.complete && image.naturalWidth > 0) showLoadedProfile();
-    } else {
+    } else if (profile.visible !== false) {
       fallback.hidden = false;
     }
 
-    // Symbolic Alphesunny logo below the portrait.
+    // The signature logo is independently sized and sourced from config.js.
     const logoWrap = $("profile-signature-wrap");
     const logo = $("profile-logo");
-    if (cfg.profileLogoImage) {
+    const logoPath = signature.image;
+    if (signature.visible !== false && logoPath) {
       logoWrap.hidden = false;
       logo.onload = () => { logoWrap.hidden = false; };
       logo.onerror = () => { logoWrap.hidden = true; };
-      logo.src = safeUrl(cfg.profileLogoImage);
+      logo.src = safeUrl(logoPath);
     } else {
       logo.removeAttribute("src");
       logoWrap.hidden = true;
@@ -185,10 +240,17 @@
       return `<a class="button ${style}" href="#${esc(target)}">${esc(button.label)} <span>↗</span></a>`;
     }).join("");
 
-    $("social-links").innerHTML = (cfg.socialLinks || []).filter(link => link.url).map(link => {
-      const url = safeUrl(link.url);
-      const external = /^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
-      return `<a href="${esc(url)}"${external}><span class="social-icon">${esc(link.icon || "↗")}</span>${esc(link.label)}</a>`;
+    $("social-links").innerHTML = (cfg.socialLinks || []).map(link => {
+      const plainText = link.text || (link.label === "Email" ? cfg.email : "");
+      const clickable = link.clickable !== false && Boolean(link.url);
+      if (!clickable && !plainText) return "";
+      const content = `<span class="social-icon">${esc(link.icon || "↗")}</span><span>${esc(link.label === "Email" && plainText ? plainText : link.label)}</span>`;
+      if (clickable) {
+        const url = safeUrl(link.url);
+        const external = /^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return `<a class="social-item" href="${esc(url)}"${external}>${content}</a>`;
+      }
+      return `<span class="social-item social-item-plain">${content}</span>`;
     }).join("");
   }
 
@@ -301,7 +363,7 @@
     const email = $("contact-email");
     if (cfg.email) {
       email.textContent = cfg.email;
-      email.href = `mailto:${cfg.email}`;
+      email.removeAttribute("href"); // Intentionally plain text, not a mailto link.
       email.hidden = false;
     } else {
       email.hidden = true;
@@ -335,18 +397,24 @@
     const toggle = $("menu-toggle");
     const nav = $("main-nav");
     const indicator = $("nav-indicator");
+    const topbar = document.querySelector(".topbar");
+    const brandName = $("brand-name");
+    const brandLink = document.querySelector(".brand");
     const navLinks = [...nav.querySelectorAll("a[data-nav-target]")];
     const sectionIds = navLinks.map(link => link.dataset.navTarget);
+    const observedSectionIds = ["home", ...sectionIds];
 
-    function moveIndicator(link) {
-      if (!link || !indicator || window.matchMedia("(max-width: 820px)").matches) return;
-      const left = link.offsetLeft;
-      indicator.style.width = `${link.offsetWidth}px`;
-      indicator.style.transform = `translateX(${left}px)`;
+    function moveIndicator(element) {
+      if (!element || !indicator || !topbar || window.matchMedia("(max-width: 820px)").matches) return;
+      const targetRect = element.getBoundingClientRect();
+      const barRect = topbar.getBoundingClientRect();
+      indicator.style.width = `${targetRect.width}px`;
+      indicator.style.transform = `translateX(${targetRect.left - barRect.left}px)`;
       indicator.classList.add("ready");
     }
 
     function setActive(target) {
+      const isHome = target === "home";
       const selected = navLinks.find(link => link.dataset.navTarget === target);
       navLinks.forEach(link => {
         const active = link === selected;
@@ -354,7 +422,16 @@
         if (active) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
       });
-      moveIndicator(selected);
+      if (brandName) brandName.classList.toggle("active-home", isHome);
+      if (brandLink) {
+        if (isHome) brandLink.setAttribute("aria-current", "page");
+        else brandLink.removeAttribute("aria-current");
+      }
+      moveIndicator(isHome ? brandName : selected);
+    }
+
+    if (brandLink) {
+      brandLink.addEventListener("click", () => setActive("home"));
     }
 
     toggle.addEventListener("click", () => {
@@ -387,19 +464,15 @@
     function updateActiveFromScroll() {
       const headerHeight = document.querySelector(".topbar")?.offsetHeight || 78;
       const marker = headerHeight + Math.min(150, window.innerHeight * 0.22);
-      let activeId = sectionIds[0] || "home";
-      let lastVisible = null;
-      sectionIds.forEach(id => {
+      let activeId = "home";
+      observedSectionIds.forEach(id => {
         const section = $(id);
         if (!section || section.hidden) return;
         const rect = section.getBoundingClientRect();
         if (rect.top <= marker) activeId = id;
-        if (rect.bottom > headerHeight) lastVisible = id;
       });
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
         activeId = [...sectionIds].reverse().find(id => $(id) && !$(id).hidden) || activeId;
-      } else if (activeId === "home" && lastVisible && $(lastVisible).getBoundingClientRect().top < marker) {
-        activeId = lastVisible;
       }
       setActive(activeId);
       scrollTicking = false;
@@ -411,15 +484,17 @@
       }
     }, { passive: true });
     window.addEventListener("resize", () => {
-      const active = navLinks.find(link => link.classList.contains("active")) || navLinks[0];
+      const isHome = brandName?.classList.contains("active-home");
+      const active = isHome ? brandName : (navLinks.find(link => link.classList.contains("active")) || navLinks[0]);
       if (active) moveIndicator(active);
     });
     window.addEventListener("load", () => {
-      const active = navLinks.find(link => link.classList.contains("active")) || navLinks[0];
+      const isHome = brandName?.classList.contains("active-home");
+      const active = isHome ? brandName : (navLinks.find(link => link.classList.contains("active")) || navLinks[0]);
       if (active) moveIndicator(active);
     });
 
-    const initialTarget = sectionIds.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+    const initialTarget = observedSectionIds.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
     setActive(initialTarget);
     // Reposition after fonts are ready so the indicator follows the final text widths.
     if (document.fonts?.ready) document.fonts.ready.then(() => setActive(initialTarget));
