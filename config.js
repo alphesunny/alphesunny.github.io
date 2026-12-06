@@ -67,7 +67,7 @@ window.SITE_CONFIG = {
   },
   // Upload a background image to assets/ and use its path here.
   // Example: "assets/nebula.png". Set to "" to use the built-in starfield background.
-  backgroundImage: "assets/nebula.png",
+  backgroundImage: "",
   // 0 = darker overlay; 1 = stronger overlay. Typical readable range: 0.35–0.70.
   backgroundOverlay: 0.48,
 
@@ -157,11 +157,11 @@ window.SITE_CONFIG = {
 
   // 6) SOCIAL / ACADEMIC LINKS — an empty URL hides that link.
   socialLinks: [
-    { label: "Google Scholar", url: "", icon: "✦" },
-    { label: "ORCID", url: "", icon: "◎" },
-    { label: "GitHub", url: "https://github.com/alphesunny", icon: "⌘", clickable: true },
-    { label: "LinkedIn", url: "", icon: "in", clickable: true }, // Add your profile URL to display it.
-    { label: "Email", text: "", icon: "✉", clickable: false } // Reads the email field above; plain text, never clickable.
+    { label: "Google Scholar", url: "https://scholar.google.com/citations?user=lkLAp0oAAAAJ&hl=en", icon: "✦" },
+    { label: "ORCID", url: "https://orcid.org/0009-0005-7533-9804", icon: "◎" },
+    { label: "GitHub", url: "", icon: "⌘", clickable: true },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/alphesunny-sarkar-7139b0426/", icon: "in", clickable: true }, // Add your profile URL to display it.
+    { label: "Email", text: "alphesunny2000@gmail.com", icon: "✉", clickable: false } // Reads the email field above; plain text, never clickable.
   ],
 
   // 7) ABOUT-SECTION FACTS
