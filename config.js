@@ -34,11 +34,16 @@ window.SITE_CONFIG = {
   },
   role: "PhD Researcher | Presidency University, Kolkata",
   eyebrow: "ASTROPHYSICS · STAR FORMATION · MILKY WAY · EXTRAGALACTIC",
+  // INTRODUCTION FORMATS:
+  // - One paragraph: intro: "Your introduction text here.",
+  // - Multiple paragraphs: use a template literal and leave a blank line between paragraphs.
+  // - Or use an array: intro: ["First paragraph.", "Second paragraph."],
+  // - No introduction: intro: ""  (the introduction block will be hidden).
   intro: `How do stars form, and what determines the efficiency with which galaxies convert their gas into stars?
 
-My research explores these questions across different spatial scales and environments, from molecular clouds in the Milky Way to star-forming regions in external galaxies. I investigate the interplay between molecular gas, young stellar populations, and star formation efficiency to understand the physical processes governing star formation and galaxy evolution across cosmic time.`,,
+My research explores these questions across different spatial scales and environments, from molecular clouds in the Milky Way to star-forming regions in external galaxies. I investigate the interplay between molecular gas, young stellar populations, and star formation efficiency to understand the physical processes governing star formation and galaxy evolution across cosmic time.`,
   about: "I am a PhD researcher in astrophysics interested in understanding how stars form across a range of cosmic environments. My work connects the physical properties of molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies, using multi-wavelength observations and data analysis.",
-  email: "", // Add your public academic email here; displayed as plain, non-clickable text.
+  email: "alphesunny2000@gmail.com", // Displayed as plain, non-clickable text; never a mailto link.
   contactText: "For research discussions, collaborations, or academic enquiries, please get in touch.",
   footer: "© 2026 Alphesunny Sarkar. All rights reserved.",
 

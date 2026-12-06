@@ -14,6 +14,38 @@
   };
   const setText = (id, value) => { if ($(id)) $(id).textContent = value || ""; };
 
+  // Render the homepage introduction as accessible paragraph elements.
+  // Accepts a single string, a template literal with blank-line paragraph breaks,
+  // an array of paragraph strings, or an empty value to hide the introduction.
+  function renderIntro(id, value) {
+    const element = $(id);
+    if (!element) return;
+
+    const cleanParagraph = (text) => String(text ?? "")
+      .replace(/\r\n?/g, "\n")
+      .replace(/\s*\n\s*/g, " ")
+      .trim();
+
+    let paragraphs = [];
+    if (Array.isArray(value)) {
+      paragraphs = value.map(cleanParagraph).filter(Boolean);
+    } else if (typeof value === "string") {
+      const trimmed = value.trim();
+      if (trimmed) {
+        paragraphs = trimmed
+          .split(/\n\s*\n+/)
+          .map(cleanParagraph)
+          .filter(Boolean);
+      }
+    } else if (value !== undefined && value !== null) {
+      const paragraph = cleanParagraph(value);
+      if (paragraph) paragraphs = [paragraph];
+    }
+
+    element.innerHTML = paragraphs.map(paragraph => `<p>${esc(paragraph)}</p>`).join("");
+    element.hidden = paragraphs.length === 0;
+  }
+
   function applyTheme() {
     const t = cfg.theme || {};
     const profile = cfg.profile || {};
@@ -181,7 +213,7 @@
     setText("hero-name", cfg.name || "Your Name");
     setText("hero-role", cfg.role || "");
     setText("hero-eyebrow", cfg.eyebrow || "");
-    setText("hero-intro", cfg.intro || "");
+    renderIntro("hero-intro", cfg.intro);
 
     // Do not show initials while the real profile photograph is loading.
     // The blank portrait treatment is intentional; initials appear nowhere as a flash.
