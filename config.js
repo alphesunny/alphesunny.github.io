@@ -92,7 +92,7 @@ window.SITE_CONFIG = {
     // TYPOGRAPHY CONTROL PANEL — every text group can be styled independently.
     // Use CSS font weights such as 300, 400, 500, 600, 700 or 800.
     navFontFamily: "'DM Sans', 'Segoe UI', Arial, sans-serif",
-    navFontSize: "13px", navFontWeight: "600", navFontStyle: "normal",
+    navFontSize: "13px", navFontWeight: "700", navFontStyle: "normal",
     navLetterSpacing: "0.02em", navTextTransform: "none",
     navGap: "clamp(13px, 2vw, 28px)",
 
@@ -107,7 +107,7 @@ window.SITE_CONFIG = {
     heroIntroSize: "17px", heroIntroWeight: "400", heroIntroStyle: "normal", heroIntroLineHeight: "1.8",
 
     buttonFontSize: "13px", buttonFontWeight: "700", buttonFontStyle: "normal", buttonLetterSpacing: "0.01em",
-    socialFontSize: "12px", socialFontWeight: "600", socialFontStyle: "normal",
+    socialFontSize: "12px", socialFontWeight: "700", socialFontStyle: "normal",
 
     sectionEyebrowSize: "11px", sectionEyebrowWeight: "700", sectionEyebrowStyle: "normal", sectionEyebrowSpacing: "0.22em",
     sectionHeadingSize: "clamp(32px, 4vw, 46px)", sectionHeadingWeight: "600", sectionHeadingStyle: "normal", sectionHeadingLetterSpacing: "-0.02em",
