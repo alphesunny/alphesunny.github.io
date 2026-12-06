@@ -60,9 +60,9 @@ window.SITE_CONFIG = {
   signature: {
     visible: true,
     image: "assets/alphesunny-logo.png",
-    width: "300px",
+    width: "250px",
     mobileWidth: "min(340px, 88vw)",
-    topGap: "6px",
+    topGap: "4px",
     glow: true
   },
   // Upload a background image to assets/ and use its path here.
@@ -92,7 +92,7 @@ window.SITE_CONFIG = {
     // TYPOGRAPHY CONTROL PANEL — every text group can be styled independently.
     // Use CSS font weights such as 300, 400, 500, 600, 700 or 800.
     navFontFamily: "'DM Sans', 'Segoe UI', Arial, sans-serif",
-    navFontSize: "13px", navFontWeight: "500", navFontStyle: "normal",
+    navFontSize: "13px", navFontWeight: "600", navFontStyle: "normal",
     navLetterSpacing: "0.02em", navTextTransform: "none",
     navGap: "clamp(13px, 2vw, 28px)",
 
@@ -101,13 +101,13 @@ window.SITE_CONFIG = {
     brandFontSize: "16px", brandFontWeight: "700", brandFontStyle: "normal",
     brandLetterSpacing: "0.01em", brandTextTransform: "none",
 
-    heroEyebrowSize: "14px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
+    heroEyebrowSize: "13px", heroEyebrowWeight: "700", heroEyebrowStyle: "normal", heroEyebrowSpacing: "0.22em",
     heroNameSize: "clamp(42px, 5.6vw, 76px)", heroNameWeight: "700", heroNameStyle: "normal", heroNameLetterSpacing: "-0.035em",
     heroRoleSize: "15px", heroRoleWeight: "700", heroRoleStyle: "normal", heroRoleLetterSpacing: "0.32em",
     heroIntroSize: "17px", heroIntroWeight: "400", heroIntroStyle: "normal", heroIntroLineHeight: "1.8",
 
     buttonFontSize: "13px", buttonFontWeight: "700", buttonFontStyle: "normal", buttonLetterSpacing: "0.01em",
-    socialFontSize: "12px", socialFontWeight: "500", socialFontStyle: "normal",
+    socialFontSize: "12px", socialFontWeight: "600", socialFontStyle: "normal",
 
     sectionEyebrowSize: "11px", sectionEyebrowWeight: "700", sectionEyebrowStyle: "normal", sectionEyebrowSpacing: "0.22em",
     sectionHeadingSize: "clamp(32px, 4vw, 46px)", sectionHeadingWeight: "600", sectionHeadingStyle: "normal", sectionHeadingLetterSpacing: "-0.02em",
