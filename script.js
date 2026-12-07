@@ -14,7 +14,7 @@
   };
   const setText = (id, value) => { if ($(id)) $(id).textContent = value || ""; };
 
-  // Render the homepage introduction as accessible paragraph elements.
+  // Render editable text blocks as accessible paragraph elements.
   // Accepts a single string, a template literal with blank-line paragraph breaks,
   // an array of paragraph strings, or an empty value to hide the introduction.
   function renderIntro(id, value) {
@@ -287,10 +287,31 @@
   }
 
   function renderAbout() {
-    setText("about-text", cfg.about || "");
-    $("about-facts").innerHTML = (cfg.aboutFacts || []).map(f =>
-      `<div class="fact"><span>${esc(f.label)}</span><strong>${esc(f.value)}</strong></div>`
-    ).join("");
+    // The About biography uses the same flexible paragraph formats as the homepage intro.
+    renderIntro("about-text", cfg.about);
+
+    // Build the Education timeline from config.js. Blank institution/period fields are omitted.
+    const education = Array.isArray(cfg.education) ? cfg.education : [];
+    const educationList = $("education-list");
+    if (educationList) {
+      educationList.innerHTML = education.map(item => {
+        const degree = String(item.degree || "").trim();
+        if (!degree) return "";
+        const institution = String(item.institution || "").trim();
+        const period = String(item.period || "").trim();
+        return `
+          <article class="education-item">
+            <span class="education-node" aria-hidden="true"></span>
+            <div class="education-card">
+              <div class="education-copy">
+                <h3>${esc(degree)}</h3>
+                ${institution ? `<p>${esc(institution)}</p>` : ""}
+              </div>
+              ${period ? `<span class="education-period">${esc(period)}</span>` : ""}
+            </div>
+          </article>`;
+      }).join("");
+    }
   }
 
   function renderCards() {

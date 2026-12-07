@@ -58,9 +58,38 @@
         <a class="scroll-cue" href="#about"><span></span> Explore</a>
       </section>
 
-      <section class="content-section section-anchor" id="about">
-        <div class="section-heading"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>About</h2></div>
-        <div class="about-panel"><p id="about-text"></p><div id="about-facts" class="fact-list"></div></div>
+      <section class="content-section about-section section-anchor" id="about">
+        <div class="section-heading">
+          <p class="eyebrow">A LITTLE ABOUT ME</p>
+          <h2>About</h2>
+        </div>
+
+        <div class="about-layout">
+          <article class="about-bio-card" aria-label="About me">
+            <div class="about-symbol-column" aria-hidden="true">
+              <svg class="about-galaxy-icon" viewBox="0 0 100 100" fill="none">
+                <path d="M18 57C22 35 53 18 73 28C91 37 84 62 63 72C43 82 19 75 21 58C23 44 43 35 57 39C69 43 67 57 57 62C47 67 37 61 42 53C45 48 53 47 56 51" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M13 66C20 85 53 89 75 75M31 25C39 16 54 12 66 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".72"/>
+                <path d="M72 17V8M67.5 12.5H76.5M83 31V25M80 28H86" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="27" cy="32" r="2" fill="currentColor"/><circle cx="78" cy="72" r="2" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="about-copy" id="about-text" aria-label="Biography"></div>
+          </article>
+
+          <aside class="education-panel" aria-labelledby="education-heading">
+            <div class="education-heading-row">
+              <svg class="education-cap-icon" viewBox="0 0 64 48" fill="none" aria-hidden="true">
+                <path d="M3 16.5L32 3L61 16.5L32 30L3 16.5Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M14 22V34C14 37.5 23 44 32 44C41 44 50 37.5 50 34V22" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M60.5 17V31" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="60.5" cy="34.5" r="2.8" fill="currentColor"/>
+              </svg>
+              <h3 id="education-heading">Education</h3>
+            </div>
+            <div class="education-list" id="education-list"></div>
+          </aside>
+        </div>
       </section>
 
       <section class="content-section section-anchor" id="research">

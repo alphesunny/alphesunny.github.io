@@ -42,7 +42,20 @@ window.SITE_CONFIG = {
   intro: `How do stars form, and what determines the efficiency with which galaxies convert their gas into stars?
 
 My research explores these questions across different spatial scales and environments, from molecular clouds in the Milky Way to star-forming regions in external galaxies. I investigate the interplay between molecular clouds and young stellar populations, examining how their physical properties and spatial relationships relate to star formation activity. My work involves analysing multi-wavelength observational data and applying quantitative methods to derive and interpret the physical properties of star-forming regions.`,
-  about: "I am a PhD researcher in astrophysics interested in understanding how stars form across a range of cosmic environments. My work connects the physical properties of molecular clouds in the Milky Way with resolved star-forming regions in nearby galaxies, using multi-wavelength observations and data analysis.",
+  // ABOUT TEXT FORMATS:
+  // - One paragraph: about: "Your short biography here.",
+  // - Multiple paragraphs: use backticks and leave a blank line between paragraphs.
+  // - Or use an array: about: ["First paragraph.", "Second paragraph."],
+  // - No biography: about: "" (the description area will be hidden).
+  about: "I am an astrophysics researcher with an academic background in physics, currently pursuing my PhD at Presidency University, Kolkata. My academic journey has been shaped by curiosity about the physical Universe and a strong interest in scientific inquiry.",
+
+  // EDUCATION TIMELINE — add institution and period for each degree when ready.
+  // Empty institution/period values are hidden automatically on the website.
+  education: [
+    { degree: "PhD (Astrophysics)", institution: "Presidency University, Kolkata", period: "Oct 2023 – Present" },
+    { degree: "M.Sc. (Physics)", institution: "", period: "" },
+    { degree: "B.Sc. (Physics)", institution: "", period: "" }
+  ],
   email: "alphesunny2000@gmail.com", // Displayed as plain, non-clickable text; never a mailto link.
   contactText: "For research discussions, collaborations, or academic enquiries, please get in touch.",
   footer: "© 2026 Alphesunny Sarkar. All rights reserved.",
@@ -171,14 +184,7 @@ My research explores these questions across different spatial scales and environ
     { label: "Email", text: "alphesunny2000@gmail.com", icon: "✉", clickable: false } // Reads the email field above; plain text, never clickable.
   ],
 
-  // 7) ABOUT-SECTION FACTS
-  aboutFacts: [
-    { label: "Research area", value: "Star formation and galaxy evolution" },
-    { label: "Scales", value: "Milky Way clouds to resolved nearby galaxies" },
-    { label: "Observations", value: "AstroSat UVIT · ALMA · HST" }
-  ],
-
-  // 8) RESEARCH INTERESTS — duplicate an item to add another research card.
+  // 7) RESEARCH INTERESTS — separate from the About section; these appear in their own section.
   research: [
     { number: "01", title: "Star formation", description: "Investigating how stars form in molecular clouds and how star formation activity varies across environments.", tag: "STAR FORMATION" },
     { number: "02", title: "Milky Way molecular clouds", description: "Studying molecular-gas properties, cloud-scale star formation, and gas scaling relations in our Galaxy.", tag: "INTERSTELLAR MEDIUM" },
@@ -186,29 +192,29 @@ My research explores these questions across different spatial scales and environ
     { number: "04", title: "Multi-wavelength studies", description: "Combining ultraviolet, optical, and millimetre observations to investigate star-forming environments.", tag: "OBSERVATIONAL ASTROPHYSICS" }
   ],
 
-  // 9) PUBLICATIONS — replace the example below with your real citation details.
+  // 8) PUBLICATIONS — replace the example below with your real citation details.
   // For each paper, DOI and PDF can be left empty if not available.
   publications: [],
 
-  // 10) PROJECTS — edit titles and descriptions to describe your current work.
+  // 9) PROJECTS — edit titles and descriptions to describe your current work.
   projects: [
     { title: "Milky Way molecular clouds", description: "Cloud-scale star formation and molecular-gas scaling relations in the Milky Way.", label: "MILKY WAY" },
     { title: "Resolved star formation in nearby galaxies", description: "Multi-wavelength study of young stellar populations and molecular gas in nearby galaxies.", label: "NEARBY GALAXIES" },
     { title: "Star-forming regions and galaxy evolution", description: "Investigating the connection between stellar populations, gas properties, and star-formation activity.", label: "GALAXY EVOLUTION" }
   ],
 
-  // 11) PHOTOGRAPHY GALLERY
+  // 10) PHOTOGRAPHY GALLERY
   // Upload images to assets/gallery/ and add one object per photograph below.
   // Example:
   // { image: "assets/gallery/conference.jpg", title: "Conference presentation", category: "Conferences", date: "2026", caption: "Presenting research at ..." }
   // Categories are created automatically from the entries you add.
   gallery: [],
 
-  // 12) CV — upload a PDF to the repository and enter its path below.
+  // 11) CV — upload a PDF to the repository and enter its path below.
   cvText: "For a summary of my academic background, research experience, and selected activities, please view my CV.",
   cvFile: "", // Example: "assets/Alphesunny_Sarkar_CV.pdf"
 
-  // 13) DISPLAY OPTIONS
+  // 12) DISPLAY OPTIONS
   layout: {
     heroAlignment: "left", // "left" or "center"
     showAbout: true,
