@@ -32,7 +32,7 @@ window.SITE_CONFIG = {
     showIcon: true,
     iconSize: "19px"
   },
-  role: "PhD Researcher | Presidency University, Kolkata",
+  role: "PhD Researcher1 | Presidency University, Kolkata",
   eyebrow: "ASTROPHYSICS · STAR FORMATION · MILKY WAY · EXTRAGALACTIC",
   // INTRODUCTION FORMATS:
   // - One paragraph: intro: "Your introduction text here.",
