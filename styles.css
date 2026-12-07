@@ -305,7 +305,13 @@ button { font: inherit; }
 
 /* Main content sections */
 .section-anchor { scroll-margin-top: 96px; }
-.content-section { width: min(var(--content-width), calc(100% - 48px)); margin: 0 auto; padding: 88px 0; }
+/* Shared left-aligned page grid: sections use the available width instead of staying
+   narrowly centered on wide displays. The left edge aligns with the hero content gutter. */
+.content-section {
+  width: min(var(--content-width), calc(100% - 8vw));
+  margin: 0 0 0 4vw;
+  padding: 88px 0;
+}
 .section-heading { margin-bottom: 30px; }
 .section-heading h2, .cv-section h2 { font-family: var(--heading-font); font-size: var(--section-heading-size); font-weight: var(--section-heading-weight); font-style: var(--section-heading-style); letter-spacing: var(--section-heading-letter-spacing); line-height: 1.15; margin: 0; }
 .section-heading .eyebrow, .cv-section > div > .eyebrow { font-size: var(--section-eyebrow-size); font-weight: var(--section-eyebrow-weight); font-style: var(--section-eyebrow-style); letter-spacing: var(--section-eyebrow-spacing); }
@@ -345,7 +351,7 @@ button { font: inherit; }
 .contact-section .section-heading { margin-bottom: 12px; }
 .contact-section > p { color: var(--muted); font-size: var(--contact-text-size); font-weight: var(--section-body-weight); font-style: var(--section-body-style); line-height: var(--section-body-line-height); }
 .contact-email { display: inline-block; color: var(--accent-3); font-size: var(--contact-email-size); font-weight: var(--contact-email-weight); margin-top: 10px; cursor: text; user-select: text; }
-.footer { width: min(var(--content-width), calc(100% - 48px)); margin: auto; padding: 25px 0 35px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: var(--footer-font-size); font-weight: var(--footer-font-weight); font-style: var(--footer-font-style); }
+.footer { width: min(var(--content-width), calc(100% - 8vw)); margin: 0 0 0 4vw; padding: 25px 0 35px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: var(--footer-font-size); font-weight: var(--footer-font-weight); font-style: var(--footer-font-style); }
 .footer a { color: var(--accent-3); }
 
 /* Masonry-style photography gallery */
@@ -403,6 +409,12 @@ button { font: inherit; }
 .light-mode .publication p { color: #675e75; }
 
 @media (max-width: 1000px) {
+  .content-section, .footer {
+    width: calc(100% - 48px);
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+  .about-section { width: calc(100% - 48px); margin-left: 24px; margin-right: 24px; }
   .topbar { padding: 0 24px; }
   .hero { min-height: 650px; padding-left: 5vw; padding-right: 5vw; }
   .hero-content { grid-template-columns: minmax(235px, 290px) minmax(0,1fr); gap: 42px; }
@@ -432,7 +444,17 @@ button { font: inherit; }
   .intro { font-size: var(--mobile-hero-intro-size); }
   .hero-actions, .social-links { justify-content: center; }
   .scroll-cue { display: none; }
-  .content-section { padding: 65px 0; }
+  .content-section {
+    width: calc(100% - 36px);
+    margin-left: 18px;
+    margin-right: 18px;
+    padding: 65px 0;
+  }
+  .footer {
+    width: calc(100% - 36px);
+    margin-left: 18px;
+    margin-right: 18px;
+  }
   .card-grid { grid-template-columns: 1fr; }
   .cv-section { align-items: flex-start; flex-direction: column; padding: 26px; }
   .publication { grid-template-columns: 1fr; gap: 5px; padding: 20px; }
@@ -478,7 +500,9 @@ button { font: inherit; }
 
 /* V5.4 About section — aligned to the same content grid as every other section. */
 .about-section {
-  width: min(var(--content-width), calc(100% - 48px));
+  width: min(var(--content-width), calc(100% - 8vw));
+  margin-left: 4vw;
+  margin-right: 0;
 }
 .about-section .section-heading {
   margin: 0 0 clamp(24px, 2.6vw, 34px) 0;
@@ -499,13 +523,11 @@ button { font: inherit; }
 }
 .about-bio-card {
   position: relative;
+  display: flex;
+  align-items: center;
   min-width: 0;
   min-height: 210px;
-  display: grid;
-  grid-template-columns: 78px 1px minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(16px, 1.6vw, 25px);
-  padding: clamp(22px, 2vw, 30px);
+  padding: clamp(24px, 2.2vw, 34px);
   border: 1px solid rgba(190, 145, 255, .30);
   border-radius: 25px;
   background: linear-gradient(135deg, rgba(42, 28, 72, .76), rgba(15, 14, 36, .84));
@@ -524,27 +546,6 @@ button { font: inherit; }
   filter: blur(65px);
   opacity: .16;
   pointer-events: none;
-}
-.about-bio-emblem {
-  display: grid;
-  place-items: center;
-  width: 78px;
-  aspect-ratio: 1;
-  color: #bd7cff;
-  filter: drop-shadow(0 0 13px rgba(181, 108, 255, .55));
-}
-.about-bio-emblem svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.about-bio-divider {
-  display: block;
-  align-self: stretch;
-  width: 1px;
-  min-height: 112px;
-  background: linear-gradient(180deg, transparent, rgba(190, 145, 255, .78) 12%, rgba(190, 145, 255, .78) 88%, transparent);
-  box-shadow: 0 0 12px rgba(181, 108, 255, .22);
 }
 .about-copy {
   position: relative;
@@ -725,7 +726,6 @@ button { font: inherit; }
   .about-section .section-heading { margin-bottom: 22px; }
   .about-layout { gap: 22px; }
   .about-bio-card { grid-template-columns: 45px 1px minmax(0, 1fr); gap: 13px; min-height: 0; padding: 19px 15px; border-radius: 19px; }
-  .about-bio-emblem { width: 45px; }
   .about-copy { font-size: 15px; line-height: 1.65; }
   .education-panel { padding: 24px 18px; border-radius: 22px; }
   .education-heading-row { gap: 13px; margin-bottom: 22px; }
@@ -738,4 +738,20 @@ button { font: inherit; }
   .education-copy h3 { font-size: 15px; }
   .education-copy p { font-size: 12px; }
   .education-period { max-width: none; padding: 6px 10px; font-size: 11px; }
+}
+
+/* Final shared-gutter overrides so About aligns exactly with the other sections at tablet/mobile sizes. */
+@media (max-width: 1000px) {
+  .about-section {
+    width: calc(100% - 48px);
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+}
+@media (max-width: 820px) {
+  .about-section {
+    width: calc(100% - 36px);
+    margin-left: 18px;
+    margin-right: 18px;
+  }
 }

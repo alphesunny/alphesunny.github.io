@@ -106,7 +106,7 @@ My research explores these questions across different spatial scales and environ
     border: "rgba(210, 190, 255, 0.18)",
     headingFont: "'Playfair Display', Georgia, serif",
     bodyFont: "'DM Sans', 'Segoe UI', Arial, sans-serif",
-    contentWidth: "1180px",
+    contentWidth: "1680px",
     cardRadius: "20px",
 
     // TYPOGRAPHY CONTROL PANEL — every text group can be styled independently.
