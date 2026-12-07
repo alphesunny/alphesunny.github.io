@@ -289,6 +289,9 @@
   function renderAbout() {
     // The About biography uses the same flexible paragraph formats as the homepage intro.
     renderIntro("about-text", cfg.about);
+    const aboutText = $("about-text");
+    const aboutBioCard = $("about-bio-card");
+    if (aboutBioCard && aboutText) aboutBioCard.hidden = aboutText.hidden;
 
     // Build the Education timeline from config.js. Blank institution/period fields are omitted.
     const education = Array.isArray(cfg.education) ? cfg.education : [];

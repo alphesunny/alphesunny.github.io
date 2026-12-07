@@ -476,38 +476,93 @@ button { font: inherit; }
   .hero { min-height: 620px; padding-top: 30px; padding-bottom: 52px; }
 }
 
-/* V5.3 About section — plain biography on the left and Education timeline on the right. */
+/* V5.4 About section — aligned to the same content grid as every other section. */
 .about-section {
-  width: min(1660px, calc(100% - 9vw));
+  width: min(var(--content-width), calc(100% - 48px));
 }
 .about-section .section-heading {
-  margin-bottom: clamp(30px, 3.2vw, 48px);
+  margin: 0 0 clamp(24px, 2.6vw, 34px) 0;
+  padding: 0;
+  text-align: left;
 }
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(38px, 5vw, 86px);
+  gap: clamp(24px, 3.2vw, 46px);
+  width: 100%;
+  margin: 0;
 }
 .about-bio-column {
   min-width: 0;
-  padding: 8px 0 16px;
+  padding: 0;
+}
+.about-bio-card {
+  position: relative;
+  min-width: 0;
+  min-height: 210px;
+  display: grid;
+  grid-template-columns: 78px 1px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 1.6vw, 25px);
+  padding: clamp(22px, 2vw, 30px);
+  border: 1px solid rgba(190, 145, 255, .30);
+  border-radius: 25px;
+  background: linear-gradient(135deg, rgba(42, 28, 72, .76), rgba(15, 14, 36, .84));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .17), inset 0 1px 0 rgba(255, 255, 255, .035);
+  overflow: hidden;
+}
+.about-bio-card::before {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 150px;
+  left: -85px;
+  bottom: -105px;
+  border-radius: 50%;
+  background: var(--accent);
+  filter: blur(65px);
+  opacity: .16;
+  pointer-events: none;
+}
+.about-bio-emblem {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  aspect-ratio: 1;
+  color: #bd7cff;
+  filter: drop-shadow(0 0 13px rgba(181, 108, 255, .55));
+}
+.about-bio-emblem svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.about-bio-divider {
+  display: block;
+  align-self: stretch;
+  width: 1px;
+  min-height: 112px;
+  background: linear-gradient(180deg, transparent, rgba(190, 145, 255, .78) 12%, rgba(190, 145, 255, .78) 88%, transparent);
+  box-shadow: 0 0 12px rgba(181, 108, 255, .22);
 }
 .about-copy {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 1.05em;
+  gap: .9em;
   min-width: 0;
-  max-width: 650px;
+  max-width: none;
   color: #e7e0f0;
-  font-size: clamp(18px, 1.42vw, 25px);
+  font-size: clamp(16px, 1.15vw, 19px);
   font-weight: var(--section-body-weight);
   font-style: var(--section-body-style);
-  line-height: 1.68;
+  line-height: 1.65;
 }
 .about-copy p {
   margin: 0;
-  max-width: 650px;
+  max-width: none;
 }
 .education-panel {
   position: relative;
@@ -641,6 +696,7 @@ button { font: inherit; }
   text-align: center;
   white-space: normal;
 }
+.light-mode .about-bio-card,
 .light-mode .education-panel {
   color: #241a35;
   background: linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(246, 240, 255, .94));
@@ -659,17 +715,18 @@ button { font: inherit; }
 .light-mode .education-period { color: #7542aa; background: rgba(155, 99, 218, .11); }
 
 @media (max-width: 1050px) {
-  .about-section { width: min(900px, calc(100% - 48px)); }
   .about-layout { grid-template-columns: 1fr; gap: 28px; }
-  .about-bio-column { padding: 0; }
-  .about-copy { max-width: 780px; font-size: clamp(17px, 2.2vw, 21px); }
+  .about-bio-card { min-height: 180px; }
+  .about-copy { font-size: clamp(17px, 2.2vw, 21px); }
   .education-panel { min-height: unset; padding: 30px; }
 }
 @media (max-width: 600px) {
-  .about-section { width: calc(100% - 36px); }
+  /* Keep the About section aligned with the same mobile content gutter as other sections. */
   .about-section .section-heading { margin-bottom: 22px; }
   .about-layout { gap: 22px; }
-  .about-copy { font-size: 16px; line-height: 1.75; }
+  .about-bio-card { grid-template-columns: 45px 1px minmax(0, 1fr); gap: 13px; min-height: 0; padding: 19px 15px; border-radius: 19px; }
+  .about-bio-emblem { width: 45px; }
+  .about-copy { font-size: 15px; line-height: 1.65; }
   .education-panel { padding: 24px 18px; border-radius: 22px; }
   .education-heading-row { gap: 13px; margin-bottom: 22px; }
   .education-cap-icon { width: 39px; height: 33px; }
