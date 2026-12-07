@@ -476,27 +476,53 @@ button { font: inherit; }
   .hero { min-height: 620px; padding-top: 30px; padding-bottom: 52px; }
 }
 
-/* V5.2 About section — concise biography and Education timeline. */
+/* V5.3 About section — plain biography on the left and Education timeline on the right. */
 .about-section {
-  width: min(1460px, calc(100% - 9vw));
+  width: min(1660px, calc(100% - 9vw));
+}
+.about-section .section-heading {
+  margin-bottom: clamp(30px, 3.2vw, 48px);
 }
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
-  align-items: stretch;
-  gap: clamp(22px, 3vw, 42px);
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(38px, 5vw, 86px);
 }
-.about-bio-card,
+.about-bio-column {
+  min-width: 0;
+  padding: 8px 0 16px;
+}
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05em;
+  min-width: 0;
+  max-width: 650px;
+  color: #e7e0f0;
+  font-size: clamp(18px, 1.42vw, 25px);
+  font-weight: var(--section-body-weight);
+  font-style: var(--section-body-style);
+  line-height: 1.68;
+}
+.about-copy p {
+  margin: 0;
+  max-width: 650px;
+}
 .education-panel {
   position: relative;
   min-width: 0;
   overflow: hidden;
+  padding: clamp(25px, 2.5vw, 38px);
   border: 1px solid rgba(190, 145, 255, .30);
   border-radius: 28px;
   background: linear-gradient(135deg, rgba(42, 28, 72, .78), rgba(15, 14, 36, .84));
   box-shadow: 0 18px 55px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .035);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 330px;
 }
-.about-bio-card::before,
 .education-panel::before {
   content: "";
   position: absolute;
@@ -509,50 +535,6 @@ button { font: inherit; }
   filter: blur(85px);
   opacity: .13;
   pointer-events: none;
-}
-.about-bio-card {
-  display: grid;
-  grid-template-columns: 116px minmax(0, 1fr);
-  align-items: stretch;
-  padding: clamp(24px, 2.7vw, 38px);
-  min-height: 330px;
-}
-.about-symbol-column {
-  display: grid;
-  place-items: center;
-  padding-right: 26px;
-  margin-right: 27px;
-  border-right: 1px solid rgba(186, 133, 255, .48);
-  color: #bd80ff;
-}
-.about-galaxy-icon {
-  width: 72px;
-  height: 72px;
-  overflow: visible;
-  filter: drop-shadow(0 0 13px rgba(181, 108, 255, .52));
-}
-.about-copy {
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  gap: 1.05em;
-  min-width: 0;
-  color: #e7e0f0;
-  font-size: clamp(16px, 1.12vw, 19px);
-  font-weight: var(--section-body-weight);
-  font-style: var(--section-body-style);
-  line-height: 1.82;
-}
-.about-copy p {
-  margin: 0;
-  max-width: 660px;
-}
-.education-panel {
-  padding: clamp(25px, 2.5vw, 36px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 330px;
 }
 .education-heading-row {
   display: flex;
@@ -628,9 +610,7 @@ button { font: inherit; }
   border-color: rgba(190, 139, 255, .58);
   background: linear-gradient(105deg, rgba(55, 38, 92, .86), rgba(35, 28, 66, .82));
 }
-.education-copy {
-  min-width: 0;
-}
+.education-copy { min-width: 0; }
 .education-copy h3 {
   margin: 0;
   color: var(--text);
@@ -661,7 +641,6 @@ button { font: inherit; }
   text-align: center;
   white-space: normal;
 }
-.light-mode .about-bio-card,
 .light-mode .education-panel {
   color: #241a35;
   background: linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(246, 240, 255, .94));
@@ -681,31 +660,17 @@ button { font: inherit; }
 
 @media (max-width: 1050px) {
   .about-section { width: min(900px, calc(100% - 48px)); }
-  .about-layout { grid-template-columns: 1fr; }
-  .about-bio-card, .education-panel { min-height: unset; }
-  .about-bio-card { padding: 30px; }
-  .education-panel { padding: 30px; }
+  .about-layout { grid-template-columns: 1fr; gap: 28px; }
+  .about-bio-column { padding: 0; }
+  .about-copy { max-width: 780px; font-size: clamp(17px, 2.2vw, 21px); }
+  .education-panel { min-height: unset; padding: 30px; }
 }
 @media (max-width: 600px) {
   .about-section { width: calc(100% - 36px); }
   .about-section .section-heading { margin-bottom: 22px; }
-  .about-layout { gap: 18px; }
-  .about-bio-card {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 24px 22px;
-  }
-  .about-symbol-column {
-    display: flex;
-    justify-content: flex-start;
-    padding: 0 0 17px;
-    margin: 0;
-    border-right: 0;
-    border-bottom: 1px solid rgba(186, 133, 255, .38);
-  }
-  .about-galaxy-icon { width: 52px; height: 52px; }
-  .about-copy { font-size: 15px; line-height: 1.78; }
-  .education-panel { padding: 24px 18px; }
+  .about-layout { gap: 22px; }
+  .about-copy { font-size: 16px; line-height: 1.75; }
+  .education-panel { padding: 24px 18px; border-radius: 22px; }
   .education-heading-row { gap: 13px; margin-bottom: 22px; }
   .education-cap-icon { width: 39px; height: 33px; }
   .education-heading-row h3 { font-size: 25px; }
@@ -717,4 +682,3 @@ button { font: inherit; }
   .education-copy p { font-size: 12px; }
   .education-period { max-width: none; padding: 6px 10px; font-size: 11px; }
 }
-
