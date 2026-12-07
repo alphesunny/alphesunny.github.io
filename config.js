@@ -53,8 +53,8 @@ My research explores these questions across different spatial scales and environ
   // Empty institution/period values are hidden automatically on the website.
   education: [
     { degree: "PhD (Astrophysics)", institution: "Presidency University, Kolkata", period: "Oct 2023 – Present" },
-    { degree: "M.Sc. (Physics)", institution: "", period: "" },
-    { degree: "B.Sc. (Physics)", institution: "", period: "" }
+    { degree: "M.Sc. (Physics)", institution: "Presidency University, Kolkata", period: "2020-2022" },
+    { degree: "B.Sc. (Physics)", institution: "ABN Seal College, Coochbehar", period: "2017-2020" }
   ],
   email: "alphesunny2000@gmail.com", // Displayed as plain, non-clickable text; never a mailto link.
   contactText: "For research discussions, collaborations, or academic enquiries, please get in touch.",
