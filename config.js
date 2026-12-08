@@ -47,7 +47,9 @@ My research explores these questions across different spatial scales and environ
   // - Multiple paragraphs: use backticks and leave a blank line between paragraphs.
   // - Or use an array: about: ["First paragraph.", "Second paragraph."],
   // - No biography: about: "" (the description area will be hidden).
-  about: "I am an astrophysics researcher with an academic background in physics, currently pursuing my PhD at Presidency University, Kolkata. My academic journey has been shaped by curiosity about the physical Universe and a strong interest in scientific inquiry.",
+  about: `I am a PhD scholar at the School of Astrophysics at Presidency University in Kolkata. My interests lie in understanding the physical processes that shape our Universe. I am especially drawn to observational astrophysics and to what astronomical observations can reveal about the cosmos through the principles of physics.
+  
+  Beyond academics, I enjoy exploring different forms of creativity and appreciate aesthetics. Observing nature, understanding human behaviour and reflecting on the different ways we experience life are equally interesting. I also enjoy observing the little details around me and finding interest in things that might otherwise go unnoticed.`,
 
   // EDUCATION TIMELINE — add institution and period for each degree when ready.
   // Empty institution/period values are hidden automatically on the website.
