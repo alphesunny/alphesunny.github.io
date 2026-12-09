@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+<defs>
+ <radialGradient id="gal"><stop stop-color="#fff1d8"/><stop offset=".22" stop-color="#ffc17f"/><stop offset=".5" stop-color="#d980d7" stop-opacity=".7"/><stop offset="1" stop-color="#6470d0" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cone" x1="105" y1="255" x2="645" y2="255" gradientUnits="userSpaceOnUse"><stop stop-color="#8e79f0" stop-opacity=".05"/><stop offset=".5" stop-color="#9e88fb" stop-opacity=".18"/><stop offset="1" stop-color="#76caff" stop-opacity=".04"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M92 258L653 78V435L92 258Z" fill="url(#cone)" stroke="#8d83ef" stroke-opacity=".24" stroke-width="2"/>
+<path d="M190 226L651 101M190 290L651 415" stroke="#8f8bf1" stroke-opacity=".2" stroke-width="2"/>
+<path d="M300 190L300 326M420 151L420 365M535 113L535 403" stroke="#9c8ce9" stroke-opacity=".22" stroke-dasharray="5 8"/>
+<g opacity=".78">
+ <ellipse cx="180" cy="258" rx="72" ry="42" fill="url(#gal)" filter="url(#blur)"/><ellipse cx="180" cy="258" rx="26" ry="15" fill="#e9b5ff"/><circle cx="180" cy="258" r="5" fill="#fff2dc"/>
+ <ellipse cx="330" cy="258" rx="82" ry="53" fill="url(#gal)" filter="url(#blur)"/><path d="M252 257c33-65 111-67 151-20 34 41 6 83-39 81-40-2-64-30-45-54 15-18 43-15 54 0" stroke="#ca91ed" stroke-width="7" stroke-linecap="round"/>
+ <ellipse cx="500" cy="258" rx="102" ry="62" fill="url(#gal)" filter="url(#blur)"/><path d="M398 254c42-78 153-72 188-5 25 49-21 92-72 79-41-10-49-47-20-64 20-12 45 0 48 19" stroke="#9b9eff" stroke-width="8" stroke-linecap="round"/>
+ <ellipse cx="624" cy="258" rx="66" ry="48" fill="url(#gal)" filter="url(#glow)"/><ellipse cx="624" cy="258" rx="15" ry="10" fill="#fff0d5"/>
+</g>
+<g fill="#fff"><circle cx="138" cy="95" r="2"/><circle cx="250" cy="115" r="1.6"/><circle cx="380" cy="76" r="1.8"/><circle cx="570" cy="64" r="2"/><circle cx="664" cy="184" r="1.7"/><circle cx="612" cy="463" r="1.4"/><circle cx="300" cy="424" r="1.5"/></g>
+<path d="M125 466H647" stroke="#bea2ff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/><path d="M638 458l10 8-10 8" stroke="#bea2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="380" y="495" text-anchor="middle" fill="#d8c6f7" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">COSMIC TIME</text>
+</svg>

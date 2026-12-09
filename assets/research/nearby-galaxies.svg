@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+<defs>
+ <radialGradient id="nucleus"><stop stop-color="#fff4da"/><stop offset=".18" stop-color="#ffc38f"/><stop offset=".48" stop-color="#ed88bc" stop-opacity=".72"/><stop offset="1" stop-color="#526bc5" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bluearm" x1="125" y1="410" x2="610" y2="90"><stop stop-color="#5f80ed" stop-opacity="0"/><stop offset=".52" stop-color="#81c5ff" stop-opacity=".75"/><stop offset="1" stop-color="#d08cff" stop-opacity="0"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="20"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="410" cy="265" rx="300" ry="205" fill="#4d6bc3" opacity=".2" filter="url(#blur)"/>
+<g transform="rotate(-18 405 260)">
+ <ellipse cx="405" cy="260" rx="270" ry="132" stroke="#6a82e7" stroke-opacity=".28" stroke-width="36"/>
+ <path d="M139 264C171 129 354 78 497 127C643 177 652 319 527 373C404 426 259 369 266 264C272 169 391 128 477 173C544 208 531 283 468 304" stroke="url(#bluearm)" stroke-width="25" stroke-linecap="round"/>
+ <path d="M154 216C211 101 417 84 539 166C635 230 576 353 479 364C380 376 311 313 338 247C362 188 451 177 493 222" stroke="#e18bc6" stroke-opacity=".62" stroke-width="10" stroke-linecap="round"/>
+ <path d="M194 321C250 406 450 425 565 315" stroke="#7ecbff" stroke-opacity=".58" stroke-width="7" stroke-linecap="round"/>
+ <ellipse cx="405" cy="260" rx="93" ry="65" fill="url(#nucleus)" filter="url(#glow)"/>
+ <ellipse cx="405" cy="260" rx="25" ry="18" fill="#fff3d3"/>
+</g>
+<g fill="#ff9fcf" filter="url(#glow)"><circle cx="225" cy="172" r="4"/><circle cx="310" cy="113" r="3"/><circle cx="535" cy="190" r="4"/><circle cx="582" cy="306" r="3.5"/><circle cx="345" cy="390" r="3"/><circle cx="200" cy="337" r="3"/></g>
+<g fill="#fff"><circle cx="117" cy="116" r="1.7"/><circle cx="660" cy="126" r="2"/><circle cx="633" cy="415" r="1.5"/><circle cx="120" cy="420" r="1.4"/><circle cx="460" cy="66" r="1.6"/></g>
+<g stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".72"><path d="M584 114v18m-9-9h18M150 252v14m-7-7h14"/></g>
+</svg>
