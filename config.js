@@ -186,51 +186,123 @@ My research explores these questions across different spatial scales and environ
     { label: "Email", text: "alphesunny2000@gmail.com", icon: "✉", clickable: false } // Reads the email field above; plain text, never clickable.
   ],
 
-  // 7) RESEARCH INTERESTS — each item controls its card image, short summary and action.
-  // Set status to "explore" to enable its detail pop-up, or "in-progress" to show a status label.
-  // Add a full write-up later in details as a normal string or an array of paragraph strings.
+  // 7) RESEARCH INTERESTS — the first two cards open dedicated detail pages.
+  // Entire cards are clickable. Cards marked "in-progress" remain informational.
   research: [
     {
-      number: "01",
-      tag: "STAR FORMATION",
-      title: "Star formation",
-      description: "Exploring how stars emerge from molecular gas and how star formation activity varies across cloud environments.",
-      image: "assets/research/star-formation.svg",
-      imageAlt: "Illustration of a luminous star-forming nebula",
-      status: "explore",
-      details: ""
+      number: "01", tag: "STAR FORMATION", title: "Star Formation",
+      description: "Understanding how stars form from molecular gas and how star formation activity varies across environments.",
+      image: "assets/research/star-formation.webp", imageAlt: "Illustrative view of a glowing star-forming nebula",
+      slug: "star-formation", status: "available", actionLabel: "Learn More"
     },
     {
-      number: "02",
-      tag: "MILKY WAY",
-      title: "Milky Way molecular clouds",
-      description: "Investigating the physical properties of Galactic molecular clouds, cloud-scale star formation, and gas scaling relations across the Milky Way.",
-      image: "assets/research/milky-way-clouds.svg",
-      imageAlt: "Illustration of the Milky Way with a highlighted molecular cloud",
-      status: "explore",
-      details: ""
+      number: "02", tag: "MILKY WAY", title: "Milky Way Molecular Clouds",
+      description: "Studying Galactic molecular clouds, cloud-scale star formation, and gas scaling relations in the Milky Way.",
+      image: "assets/research/milky-way-molecular-clouds.webp", imageAlt: "Illustrative spiral view of the Milky Way",
+      slug: "milky-way-molecular-clouds", status: "available", actionLabel: "Learn More"
     },
     {
-      number: "03",
-      tag: "NEARBY GALAXIES",
-      title: "Nearby galaxies",
-      description: "Connecting young stellar populations with molecular gas in spatially resolved regions of nearby galaxies.",
-      image: "assets/research/nearby-galaxies.svg",
-      imageAlt: "Illustration of a nearby spiral galaxy with star-forming regions",
-      status: "in-progress",
-      details: ""
+      number: "03", tag: "NEARBY GALAXIES", title: "Nearby Galaxies",
+      description: "Exploring star formation and molecular gas in spatially resolved regions of nearby galaxies.",
+      image: "assets/research/nearby-galaxies.webp", imageAlt: "Illustrative face-on spiral galaxy",
+      status: "in-progress", actionLabel: "In Progress"
     },
     {
-      number: "04",
-      tag: "HIGH-REDSHIFT GALAXIES",
-      title: "High-redshift galaxies",
-      description: "Extending studies of star formation to distant galaxies and exploring their physical properties and evolution across cosmic time.",
-      image: "assets/research/high-redshift-galaxies.svg",
-      imageAlt: "Illustration of distant galaxies across cosmic time",
-      status: "in-progress",
-      details: ""
+      number: "04", tag: "HIGH-REDSHIFT GALAXIES", title: "High-Redshift Galaxies",
+      description: "Investigating the physical properties and evolution of distant galaxies across cosmic time.",
+      image: "assets/research/high-redshift-galaxies.webp", imageAlt: "Illustrative sequence of galaxies across cosmic time",
+      status: "in-progress", actionLabel: "In Progress"
     }
   ],
+
+  // 7b) RESEARCH DETAIL PAGES.
+  // Edit the two topics below. Each block can contain text and images in any order.
+  // For an image item, set align to "left", "right", "center", or "full".
+  // Put an image item between paragraph items to place it in the middle of the text.
+  // Example:
+  // content: [
+  //   { type: "paragraph", text: "Text before the image." },
+  //   { type: "image", src: "assets/research/your-figure.png", align: "right", alt: "Figure description", caption: "Optional caption" },
+  //   { type: "paragraph", text: "Text after the image." }
+  // ]
+  researchDetails: {
+    "star-formation": {
+      eyebrow: "RESEARCH INTEREST",
+      title: "Star Formation",
+      subtitle: "MOLECULAR GAS · STAR FORMATION · STAR FORMATION EFFICIENCY",
+      intro: "This page is a space for a detailed introduction to your work on star formation. Replace this text with the scientific motivation and questions you want to present.",
+      heroImage: "assets/research/star-formation.webp",
+      heroImageAlt: "Illustrative star-forming nebula",
+      blocks: [
+        {
+          id: "overview", title: "Overview",
+          content: [
+            { type: "paragraph", text: "Add an overview of the scientific background and questions addressed in this research area." },
+            { type: "image", src: "", align: "right", alt: "", caption: "" },
+            { type: "paragraph", text: "Add a second paragraph here. You can place an image between paragraphs by adding an image item at the desired position in this list." }
+          ]
+        },
+        {
+          id: "data-methodology", title: "Data & Methodology",
+          content: [
+            { type: "paragraph", text: "Describe the datasets, observations, measurements, and analysis methods used in this work." },
+            { type: "image", src: "", align: "left", alt: "", caption: "" },
+            { type: "paragraph", text: "Add further methodological details here, including any figures or diagrams that help explain the analysis." }
+          ]
+        },
+        {
+          id: "results", title: "Figures & Results",
+          content: [
+            { type: "paragraph", text: "Summarise your main findings here. Add plots, maps, tables, or other figures as image items in the content list." }
+          ]
+        },
+        {
+          id: "related-work", title: "Related Work",
+          content: [
+            { type: "paragraph", text: "Add relevant publications, preprints, presentations, or links related to this research topic." }
+          ]
+        }
+      ]
+    },
+    "milky-way-molecular-clouds": {
+      eyebrow: "RESEARCH INTEREST",
+      title: "Milky Way Molecular Clouds",
+      subtitle: "GALACTIC MOLECULAR CLOUDS · CLOUD-SCALE STAR FORMATION · GAS SCALING RELATIONS",
+      intro: "This page is a space for a detailed overview of your Milky Way molecular-cloud research. Replace this introduction with the specific scientific context you would like to share.",
+      heroImage: "assets/research/milky-way-molecular-clouds.webp",
+      heroImageAlt: "Illustrative spiral galaxy representing the Milky Way",
+      blocks: [
+        {
+          id: "overview", title: "Overview",
+          content: [
+            { type: "paragraph", text: "Introduce the Galactic molecular-cloud sample, the scientific motivation, and the questions addressed in this study." },
+            { type: "image", src: "", align: "right", alt: "", caption: "" },
+            { type: "paragraph", text: "Add additional context here. Images can be placed before, between, or after the text paragraphs." }
+          ]
+        },
+        {
+          id: "data-methodology", title: "Data & Methodology",
+          content: [
+            { type: "paragraph", text: "Describe the surveys, molecular-line data, cloud identification, physical-property estimates, and analysis methods used." },
+            { type: "image", src: "", align: "left", alt: "", caption: "" },
+            { type: "paragraph", text: "Add any further details, including equations, observational maps, or workflow figures." }
+          ]
+        },
+        {
+          id: "results", title: "Figures & Results",
+          content: [
+            { type: "paragraph", text: "Add the key results and supporting figures from your Milky Way study here." }
+          ]
+        },
+        {
+          id: "related-work", title: "Related Work",
+          content: [
+            { type: "paragraph", text: "Add related publications, preprints, presentations, and useful references here." }
+          ]
+        }
+      ]
+    }
+  },
 
   // 8) PUBLICATIONS — replace the example below with your real citation details.
   // For each paper, DOI and PDF can be left empty if not available.

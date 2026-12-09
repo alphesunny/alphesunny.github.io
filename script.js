@@ -318,28 +318,34 @@
   }
 
   function renderCards() {
-    const researchItems = cfg.research || [];
-    $("research-grid").innerHTML = researchItems.map((item, index) => {
-      const image = item.image ? safeUrl(item.image) : "";
-      const inProgress = String(item.status || "explore").toLowerCase() === "in-progress";
-      const action = inProgress
-        ? `<span class="research-cta research-cta-progress"><span>In Progress</span><span aria-hidden="true">◷</span></span>`
-        : `<button class="research-cta" type="button" data-research-open="${index}" aria-label="Explore ${esc(item.title || "research topic")}"><span>Explore</span><span aria-hidden="true">→</span></button>`;
-      return `
-        <article class="research-card">
-          ${image ? `<img class="research-card-art" src="${esc(image)}" alt="" aria-hidden="true" loading="lazy">` : ""}
-          <div class="research-card-content">
-            <div class="research-card-topline">
-              <span class="research-card-number">${esc(item.number || "✦")}</span>
-              <span class="research-card-rule" aria-hidden="true"></span>
-              <span class="research-card-tag">${esc(item.tag || "RESEARCH")}</span>
-            </div>
-            <h3>${esc(item.title || "")}</h3>
-            <p class="research-card-description">${esc(item.description || "")}</p>
-            ${action}
-          </div>
-        </article>`;
-    }).join("");
+    const researchGrid = $("research-grid");
+    if (researchGrid) {
+      researchGrid.classList.add("research-grid");
+      researchGrid.innerHTML = (cfg.research || []).map(item => {
+        const title = esc(item.title || "");
+        const number = esc(item.number || "✦");
+        const tag = esc(item.tag || "RESEARCH");
+        const description = esc(item.description || "");
+        const image = item.image ? `
+          <span class="research-card-visual" aria-hidden="true">
+            <img src="${esc(safeUrl(item.image))}" alt="" loading="lazy">
+          </span>` : "";
+        const copy = `
+          <span class="research-card-copy">
+            <span class="research-card-meta"><span class="card-number">${number}</span><span class="research-card-rule"></span><span class="card-tag">${tag}</span></span>
+            <h3>${title}</h3>
+            <span class="research-card-description">${description}</span>
+            ${item.status === "available" && item.slug
+              ? `<span class="research-card-action">${esc(item.actionLabel || "Learn More")} <span aria-hidden="true">→</span></span>`
+              : `<span class="research-card-status">${esc(item.actionLabel || "In Progress")} <span aria-hidden="true">◷</span></span>`}
+          </span>`;
+        if (item.status === "available" && item.slug) {
+          const href = `research-detail.html?topic=${encodeURIComponent(String(item.slug))}`;
+          return `<a class="info-card research-card research-card-clickable" href="${esc(href)}" aria-label="Open ${title} research details">${copy}${image}</a>`;
+        }
+        return `<article class="info-card research-card research-card-upcoming" aria-label="${title} — in progress">${copy}${image}</article>`;
+      }).join("");
+    }
 
     $("project-grid").innerHTML = (cfg.projects || []).map(item => `
       <article class="info-card project-card">
@@ -347,37 +353,6 @@
         <h3>${esc(item.title || "")}</h3>
         <p>${esc(item.description || "")}</p>
       </article>`).join("");
-  }
-
-  function openResearchDetail(index) {
-    const item = (cfg.research || [])[index];
-    const modal = $("research-detail-modal");
-    if (!item || !modal || String(item.status || "explore").toLowerCase() === "in-progress") return;
-
-    setText("research-detail-tag", item.tag || "RESEARCH");
-    setText("research-detail-title", item.title || "Research interest");
-    const copy = $("research-detail-copy");
-    const detailValue = item.details;
-    let paragraphs = [];
-    if (Array.isArray(detailValue)) {
-      paragraphs = detailValue.map(value => String(value || "").trim()).filter(Boolean);
-    } else if (typeof detailValue === "string" && detailValue.trim()) {
-      paragraphs = detailValue.trim().split(/\n\s*\n+/).map(value => value.trim()).filter(Boolean);
-    }
-    if (!paragraphs.length) {
-      paragraphs = ["A detailed overview of this research area will be added here."];
-    }
-    copy.innerHTML = paragraphs.map(paragraph => `<p>${esc(paragraph).replace(/\n/g, "<br>")}</p>`).join("");
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    $("research-detail-close").focus();
-  }
-
-  function closeResearchDetail() {
-    const modal = $("research-detail-modal");
-    if (!modal) return;
-    modal.hidden = true;
-    document.body.style.overflow = "";
   }
 
   function renderPublications() {
@@ -601,15 +576,6 @@
     // Reposition after fonts are ready so the indicator follows the final text widths.
     if (document.fonts?.ready) document.fonts.ready.then(() => setActive(initialTarget));
 
-    $("research-grid").addEventListener("click", event => {
-      const button = event.target.closest("[data-research-open]");
-      if (button) openResearchDetail(Number(button.dataset.researchOpen));
-    });
-    $("research-detail-close").addEventListener("click", closeResearchDetail);
-    $("research-detail-modal").addEventListener("click", event => {
-      if (event.target === $("research-detail-modal")) closeResearchDetail();
-    });
-
     $("gallery-filters").addEventListener("click", event => {
       const button = event.target.closest("[data-gallery-filter]");
       if (button) renderGallery(button.dataset.galleryFilter);
@@ -623,10 +589,6 @@
     $("lightbox-next").addEventListener("click", () => openLightbox(lightboxIndex + 1));
     $("lightbox").addEventListener("click", event => { if (event.target === $("lightbox")) closeLightbox(); });
     document.addEventListener("keydown", event => {
-      if (!$("research-detail-modal").hidden && event.key === "Escape") {
-        closeResearchDetail();
-        return;
-      }
       if ($("lightbox").hidden) return;
       if (event.key === "Escape") closeLightbox();
       if (event.key === "ArrowLeft") openLightbox(lightboxIndex - 1);
