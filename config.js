@@ -186,12 +186,50 @@ My research explores these questions across different spatial scales and environ
     { label: "Email", text: "alphesunny2000@gmail.com", icon: "✉", clickable: false } // Reads the email field above; plain text, never clickable.
   ],
 
-  // 7) RESEARCH INTERESTS — separate from the About section; these appear in their own section.
+  // 7) RESEARCH INTERESTS — each item controls its card image, short summary and action.
+  // Set status to "explore" to enable its detail pop-up, or "in-progress" to show a status label.
+  // Add a full write-up later in details as a normal string or an array of paragraph strings.
   research: [
-    { number: "01", title: "Star formation", description: "Investigating how stars form in molecular clouds and how star formation activity varies across environments.", tag: "STAR FORMATION" },
-    { number: "02", title: "Milky Way molecular clouds", description: "Studying molecular-gas properties, cloud-scale star formation, and gas scaling relations in our Galaxy.", tag: "INTERSTELLAR MEDIUM" },
-    { number: "03", title: "Resolved nearby galaxies", description: "Connecting young stellar populations with molecular gas in spatially resolved star-forming regions.", tag: "GALAXY EVOLUTION" },
-    { number: "04", title: "Multi-wavelength studies", description: "Combining ultraviolet, optical, and millimetre observations to investigate star-forming environments.", tag: "OBSERVATIONAL ASTROPHYSICS" }
+    {
+      number: "01",
+      tag: "STAR FORMATION",
+      title: "Star formation",
+      description: "Exploring how stars emerge from molecular gas and how star formation activity varies across cloud environments.",
+      image: "assets/research/star-formation.svg",
+      imageAlt: "Illustration of a luminous star-forming nebula",
+      status: "explore",
+      details: ""
+    },
+    {
+      number: "02",
+      tag: "MILKY WAY",
+      title: "Milky Way molecular clouds",
+      description: "Investigating the physical properties of Galactic molecular clouds, cloud-scale star formation, and gas scaling relations across the Milky Way.",
+      image: "assets/research/milky-way-clouds.svg",
+      imageAlt: "Illustration of the Milky Way with a highlighted molecular cloud",
+      status: "explore",
+      details: ""
+    },
+    {
+      number: "03",
+      tag: "NEARBY GALAXIES",
+      title: "Nearby galaxies",
+      description: "Connecting young stellar populations with molecular gas in spatially resolved regions of nearby galaxies.",
+      image: "assets/research/nearby-galaxies.svg",
+      imageAlt: "Illustration of a nearby spiral galaxy with star-forming regions",
+      status: "in-progress",
+      details: ""
+    },
+    {
+      number: "04",
+      tag: "HIGH-REDSHIFT GALAXIES",
+      title: "High-redshift galaxies",
+      description: "Extending studies of star formation to distant galaxies and exploring their physical properties and evolution across cosmic time.",
+      image: "assets/research/high-redshift-galaxies.svg",
+      imageAlt: "Illustration of distant galaxies across cosmic time",
+      status: "in-progress",
+      details: ""
+    }
   ],
 
   // 8) PUBLICATIONS — replace the example below with your real citation details.

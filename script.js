@@ -318,13 +318,28 @@
   }
 
   function renderCards() {
-    $("research-grid").innerHTML = (cfg.research || []).map(item => `
-      <article class="info-card">
-        <span class="card-number">${esc(item.number || "✦")}</span>
-        <p class="card-tag">${esc(item.tag || "RESEARCH")}</p>
-        <h3>${esc(item.title || "")}</h3>
-        <p>${esc(item.description || "")}</p>
-      </article>`).join("");
+    const researchItems = cfg.research || [];
+    $("research-grid").innerHTML = researchItems.map((item, index) => {
+      const image = item.image ? safeUrl(item.image) : "";
+      const inProgress = String(item.status || "explore").toLowerCase() === "in-progress";
+      const action = inProgress
+        ? `<span class="research-cta research-cta-progress"><span>In Progress</span><span aria-hidden="true">◷</span></span>`
+        : `<button class="research-cta" type="button" data-research-open="${index}" aria-label="Explore ${esc(item.title || "research topic")}"><span>Explore</span><span aria-hidden="true">→</span></button>`;
+      return `
+        <article class="research-card">
+          ${image ? `<img class="research-card-art" src="${esc(image)}" alt="" aria-hidden="true" loading="lazy">` : ""}
+          <div class="research-card-content">
+            <div class="research-card-topline">
+              <span class="research-card-number">${esc(item.number || "✦")}</span>
+              <span class="research-card-rule" aria-hidden="true"></span>
+              <span class="research-card-tag">${esc(item.tag || "RESEARCH")}</span>
+            </div>
+            <h3>${esc(item.title || "")}</h3>
+            <p class="research-card-description">${esc(item.description || "")}</p>
+            ${action}
+          </div>
+        </article>`;
+    }).join("");
 
     $("project-grid").innerHTML = (cfg.projects || []).map(item => `
       <article class="info-card project-card">
@@ -332,6 +347,37 @@
         <h3>${esc(item.title || "")}</h3>
         <p>${esc(item.description || "")}</p>
       </article>`).join("");
+  }
+
+  function openResearchDetail(index) {
+    const item = (cfg.research || [])[index];
+    const modal = $("research-detail-modal");
+    if (!item || !modal || String(item.status || "explore").toLowerCase() === "in-progress") return;
+
+    setText("research-detail-tag", item.tag || "RESEARCH");
+    setText("research-detail-title", item.title || "Research interest");
+    const copy = $("research-detail-copy");
+    const detailValue = item.details;
+    let paragraphs = [];
+    if (Array.isArray(detailValue)) {
+      paragraphs = detailValue.map(value => String(value || "").trim()).filter(Boolean);
+    } else if (typeof detailValue === "string" && detailValue.trim()) {
+      paragraphs = detailValue.trim().split(/\n\s*\n+/).map(value => value.trim()).filter(Boolean);
+    }
+    if (!paragraphs.length) {
+      paragraphs = ["A detailed overview of this research area will be added here."];
+    }
+    copy.innerHTML = paragraphs.map(paragraph => `<p>${esc(paragraph).replace(/\n/g, "<br>")}</p>`).join("");
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    $("research-detail-close").focus();
+  }
+
+  function closeResearchDetail() {
+    const modal = $("research-detail-modal");
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
   }
 
   function renderPublications() {
@@ -555,6 +601,15 @@
     // Reposition after fonts are ready so the indicator follows the final text widths.
     if (document.fonts?.ready) document.fonts.ready.then(() => setActive(initialTarget));
 
+    $("research-grid").addEventListener("click", event => {
+      const button = event.target.closest("[data-research-open]");
+      if (button) openResearchDetail(Number(button.dataset.researchOpen));
+    });
+    $("research-detail-close").addEventListener("click", closeResearchDetail);
+    $("research-detail-modal").addEventListener("click", event => {
+      if (event.target === $("research-detail-modal")) closeResearchDetail();
+    });
+
     $("gallery-filters").addEventListener("click", event => {
       const button = event.target.closest("[data-gallery-filter]");
       if (button) renderGallery(button.dataset.galleryFilter);
@@ -568,6 +623,10 @@
     $("lightbox-next").addEventListener("click", () => openLightbox(lightboxIndex + 1));
     $("lightbox").addEventListener("click", event => { if (event.target === $("lightbox")) closeLightbox(); });
     document.addEventListener("keydown", event => {
+      if (!$("research-detail-modal").hidden && event.key === "Escape") {
+        closeResearchDetail();
+        return;
+      }
       if ($("lightbox").hidden) return;
       if (event.key === "Escape") closeLightbox();
       if (event.key === "ArrowLeft") openLightbox(lightboxIndex - 1);
