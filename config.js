@@ -139,7 +139,7 @@ My research explores these questions across different spatial scales and environ
     cardTagSize: "10px", cardTagWeight: "700", cardTagStyle: "normal",
     smallTextSize: "12px", smallTextWeight: "500", smallTextStyle: "normal",
     sectionNoteSize: "13px", emptyNoteSize: "13px",
-    publicationYearSize: "23px", publicationLinkSize: "12px",
+    publicationYearSize: "23px", publicationLinkSize: "14px",
     galleryTitleSize: "17px", galleryMetaSize: "11px", galleryCaptionSize: "12px",
     footerFontSize: "12px", footerFontWeight: "400", footerFontStyle: "normal",
 
@@ -152,8 +152,8 @@ My research explores these questions across different spatial scales and environ
 
     // Additional section-specific typography controls.
     factLabelSize: "11px", factLabelWeight: "700", factValueSize: "14px", factValueWeight: "600",
-    publicationTitleSize: "20px", publicationTitleWeight: "600", publicationTitleStyle: "normal",
-    publicationAuthorSize: "13px", publicationJournalSize: "13px", publicationDescriptionSize: "14px",
+    publicationTitleSize: "20px", publicationTitleWeight: "700", publicationTitleStyle: "normal",
+    publicationAuthorSize: "14px", publicationJournalSize: "14px", publicationDescriptionSize: "14px",
     contactTextSize: "16px", contactEmailSize: "20px", contactEmailWeight: "500",
     navIndicatorHeight: "2px", navIndicatorRadius: "99px",
     brandSymbolSize: "22px", brandSymbolBoxSize: "40px"
