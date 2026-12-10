@@ -243,7 +243,17 @@ My research explores these questions across different spatial scales and environ
 
   // 8) PUBLICATIONS — replace the example below with your real citation details.
   // For each paper, DOI and PDF can be left empty if not available.
-  publications: [],
+  publications: [
+  {
+    year: "Accepted",
+    title: "Cloud-scale Star Formation and Gas Scaling Relations in the Milky Way",
+    authors: "Add your complete author list",
+    journal: "The Astrophysical Journal",
+    description: "A study of cloud-scale star formation and gas scaling relations in the Milky Way.",
+    doi: "",
+    pdf: ""
+  }
+],
 
   // 9) PROJECTS — edit titles and descriptions to describe your current work.
   projects: [
