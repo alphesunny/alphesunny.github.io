@@ -66,7 +66,7 @@ My research explores these questions across different spatial scales and environ
     location: "Kolkata, India",
     closing: "I am always happy to discuss ideas, explore potential collaborations and share insights from my research."
   },
-  contactText: "Feel free to reach out for academic discussions, research collaborations, scientific exchanges or any questions related to my work.",
+  contactText: "I'd be delighted to hear from you! Feel free to reach out for academic discussions, research collaborations, scientific exchanges, or any questions related to my work.",
   footer: "© 2026 Alphesunny Sarkar. All rights reserved.",
 
   // 2) IMAGES

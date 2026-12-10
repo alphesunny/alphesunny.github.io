@@ -1404,3 +1404,242 @@ button { font: inherit; }
   .contact-cv-button { min-height: 52px; padding: 0 21px; font-size: 15px; }
   .contact-cosmic-divider { gap: 13px; margin-top: 35px; }
 }
+
+/* V5.9.1 Contact reference-layout correction: left-aligned, wide, illustrated contact panel. */
+.contact-redesign {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  min-height: 650px;
+  padding: 30px max(3.2vw, 26px) 24px;
+  position: relative;
+  isolation: isolate;
+  text-align: left;
+  background-color: #090817;
+  background-image:
+    linear-gradient(90deg, rgba(7, 6, 20, .45) 0%, rgba(7, 6, 20, .34) 52%, rgba(7, 6, 20, .20) 100%),
+    url("assets/contact/contact-cosmic-background.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 43%;
+}
+.contact-redesign::before {
+  content: none;
+}
+.contact-redesign > * {
+  position: relative;
+  z-index: 1;
+}
+.contact-redesign .contact-heading {
+  width: min(100%, 980px);
+  margin: 0 0 clamp(24px, 2.5vw, 34px);
+  text-align: left;
+}
+.contact-redesign .contact-heading .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.contact-redesign .contact-heading .eyebrow::before { display: none; }
+.contact-redesign .contact-heading .eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: clamp(48px, 7vw, 100px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: .9;
+  transform: none;
+}
+.contact-redesign .contact-heading h2 {
+  margin: 0;
+  color: #f7f1ff;
+  font-size: clamp(50px, 5vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+.contact-redesign .contact-lead {
+  max-width: 930px;
+  margin: 9px 0 0;
+  color: #e8e0f1;
+  font-size: clamp(15px, 1.25vw, 19px);
+  font-style: italic;
+  line-height: 1.55;
+  text-align: left;
+}
+.contact-redesign .contact-content {
+  width: min(1450px, 88vw);
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(285px, .86fr);
+  gap: clamp(28px, 3vw, 48px);
+  align-items: stretch;
+}
+.contact-redesign .contact-details-column {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+}
+.contact-redesign .contact-email-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+.contact-redesign .contact-info-card,
+.contact-redesign .contact-affiliation-card {
+  border-color: rgba(190, 145, 255, .38);
+  background: linear-gradient(135deg, rgba(31, 23, 55, .88), rgba(13, 12, 31, .88));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 12px 35px rgba(0,0,0,.16);
+  backdrop-filter: blur(8px);
+}
+.contact-redesign .contact-info-card {
+  min-height: 104px;
+  padding: 19px 24px;
+  gap: 17px;
+}
+.contact-redesign .contact-info-icon,
+.contact-redesign .contact-affiliation-icon {
+  color: #d49aff;
+  border-right-color: rgba(194, 151, 245, .42);
+}
+.contact-redesign .contact-info-label,
+.contact-redesign .contact-affiliation-item > span {
+  color: #c9a5f3;
+}
+.contact-redesign .contact-info-value,
+.contact-redesign .contact-affiliation-item strong {
+  color: #f7f1ff;
+}
+.contact-redesign .contact-affiliation-card {
+  min-height: 132px;
+  padding: 21px 24px;
+}
+.contact-redesign .contact-affiliation-copy {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 25px;
+}
+.contact-redesign .contact-location-item { grid-column: 1 / -1; }
+.contact-redesign .contact-location-item strong {
+  color: #d9d1e5;
+  font-family: var(--body-font);
+  font-size: 14px;
+  font-weight: 500;
+}
+.contact-redesign .contact-side-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px 0 16px clamp(25px, 2.7vw, 42px);
+  border-left: 1px solid rgba(190, 145, 255, .36);
+  text-align: left;
+}
+.contact-redesign .contact-closing {
+  max-width: 390px;
+  margin: 0 0 30px;
+  color: #f0e8fa;
+  font-family: var(--heading-font);
+  font-size: clamp(19px, 1.6vw, 24px);
+  font-style: italic;
+  line-height: 1.55;
+}
+.contact-redesign .contact-cv-area {
+  display: grid;
+  justify-items: start;
+  gap: 0;
+  width: 100%;
+}
+.contact-redesign .contact-cv-button {
+  min-height: 60px;
+  padding: 0 26px;
+  gap: 14px;
+  border: 1.5px solid #c17cff;
+  border-radius: 999px;
+  color: #f8efff;
+  background: linear-gradient(100deg, rgba(123, 66, 179, .42), rgba(67, 41, 107, .42));
+  box-shadow: 0 0 24px rgba(181,108,255,.25), inset 0 0 18px rgba(181,108,255,.09);
+  font-size: 16px;
+  font-weight: 700;
+}
+.contact-redesign .contact-cv-button.is-disabled {
+  opacity: .96;
+  cursor: not-allowed;
+  box-shadow: 0 0 22px rgba(181,108,255,.20), inset 0 0 16px rgba(181,108,255,.07);
+}
+.contact-redesign .contact-cosmic-divider {
+  width: min(760px, 58vw);
+  max-width: 760px;
+  margin: 26px auto 0;
+  color: #d19aff;
+}
+
+/* Light mode keeps the illustrated night-sky panel legible while lightening its cards. */
+.light-mode .contact-redesign .contact-heading h2 { color: #f7f1ff; }
+.light-mode .contact-redesign .contact-lead { color: #eee6f7; }
+.light-mode .contact-redesign .contact-info-card,
+.light-mode .contact-redesign .contact-affiliation-card {
+  background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(246,240,253,.94));
+  border-color: rgba(163, 119, 205, .48);
+  box-shadow: 0 12px 32px rgba(28, 16, 48, .10);
+}
+.light-mode .contact-redesign .contact-info-icon,
+.light-mode .contact-redesign .contact-affiliation-icon { color: #8d59ba; }
+.light-mode .contact-redesign .contact-info-label,
+.light-mode .contact-redesign .contact-affiliation-item > span { color: #79529b; }
+.light-mode .contact-redesign .contact-info-value,
+.light-mode .contact-redesign .contact-affiliation-item strong { color: #2d2340; }
+.light-mode .contact-redesign .contact-location-item strong { color: #62566f; }
+.light-mode .contact-redesign .contact-side-panel { border-left-color: rgba(228, 210, 248, .55); }
+.light-mode .contact-redesign .contact-closing { color: #f3eafa; }
+.light-mode .contact-redesign .contact-cv-button {
+  color: #f7efff;
+  background: linear-gradient(100deg, rgba(123, 66, 179, .62), rgba(67, 41, 107, .66));
+  border-color: #c17cff;
+}
+
+@media (max-width: 950px) {
+  .contact-redesign { min-height: 0; padding-top: 42px; padding-bottom: 32px; }
+  .contact-redesign .contact-content { width: min(820px, 92vw); grid-template-columns: 1fr; gap: 24px; }
+  .contact-redesign .contact-side-panel {
+    padding: 24px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(190, 145, 255, .36);
+    align-items: flex-start;
+    text-align: left;
+  }
+  .contact-redesign .contact-closing { max-width: 680px; margin-bottom: 20px; }
+  .contact-redesign .contact-cv-area { justify-items: start; }
+  .light-mode .contact-redesign .contact-side-panel { border-top-color: rgba(228, 210, 248, .55); }
+}
+@media (max-width: 600px) {
+  .contact-redesign {
+    padding: 42px 19px 28px;
+    background-image: linear-gradient(90deg, rgba(7, 6, 20, .72), rgba(7, 6, 20, .66)), url("assets/contact/contact-cosmic-background.webp");
+    background-position: 68% center;
+  }
+  .contact-redesign .contact-heading { margin-bottom: 24px; }
+  .contact-redesign .contact-heading h2 { font-size: 48px; }
+  .contact-redesign .contact-lead { font-size: 15px; }
+  .contact-redesign .contact-content { width: 100%; gap: 22px; }
+  .contact-redesign .contact-email-grid { grid-template-columns: 1fr; gap: 12px; }
+  .contact-redesign .contact-info-card { min-height: 88px; padding: 16px 17px; gap: 13px; }
+  .contact-redesign .contact-info-icon { flex-basis: 38px; width: 38px; height: 38px; padding-right: 11px; }
+  .contact-redesign .contact-info-icon svg { width: 34px; height: 34px; }
+  .contact-redesign .contact-info-label,
+  .contact-redesign .contact-affiliation-item > span { font-size: 12px; }
+  .contact-redesign .contact-info-value { font-size: 15px; }
+  .contact-redesign .contact-affiliation-card { align-items: flex-start; gap: 13px; padding: 18px 16px; }
+  .contact-redesign .contact-affiliation-icon { flex-basis: 38px; width: 38px; height: 38px; padding-right: 11px; }
+  .contact-redesign .contact-affiliation-icon svg { width: 38px; height: 38px; }
+  .contact-redesign .contact-affiliation-copy { grid-template-columns: 1fr; gap: 13px; }
+  .contact-redesign .contact-location-item { grid-column: auto; }
+  .contact-redesign .contact-affiliation-item strong { font-size: 17px; }
+  .contact-redesign .contact-side-panel { padding-top: 20px; }
+  .contact-redesign .contact-closing { font-size: 20px; }
+  .contact-redesign .contact-cv-button { min-height: 54px; padding: 0 21px; font-size: 15px; }
+  .contact-redesign .contact-cosmic-divider { width: 90%; gap: 13px; margin-top: 28px; }
+}

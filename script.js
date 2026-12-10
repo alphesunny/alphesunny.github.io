@@ -504,13 +504,12 @@
           </a>`;
       } else {
         cvArea.innerHTML = `
-          <span class="contact-cv-button is-disabled" aria-disabled="true" title="Add a CV PDF path in config.js to enable this button">
+          <span class="contact-cv-button is-disabled" aria-disabled="true" title="The CV download will be available when a PDF is added">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3V15M7.5 10.5L12 15L16.5 10.5M4 18.5V21H20V18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span>Download CV</span><span class="contact-cv-arrow" aria-hidden="true">↗</span>
-          </span>
-          <small class="contact-cv-hint">Add your CV PDF to the site and set <code>cvFile</code> in <code>config.js</code> to activate this button.</small>`;
+          </span>`;
       }
     }
   }
