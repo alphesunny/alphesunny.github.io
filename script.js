@@ -317,6 +317,31 @@
     }
   }
 
+  function applyResearchCardLayout() {
+    const layout = cfg.researchCardLayout || {};
+    const root = document.documentElement;
+    const vars = {
+      "--research-columns": layout.columns ?? 2,
+      "--research-card-gap": layout.gap || "18px",
+      "--research-card-min-height": layout.minHeight || "285px",
+      "--research-card-padding": layout.padding || "28px 30px",
+      "--research-text-width": layout.textWidth || "55%",
+      "--research-card-content-gap": layout.contentGap || "18px",
+      "--research-card-title-size": layout.titleSize || "clamp(21px, 1.65vw, 28px)",
+      "--research-card-description-size": layout.descriptionSize || "14px",
+      "--research-card-tag-size": layout.tagSize || "9px",
+      "--research-card-number-size": layout.numberSize || "28px",
+      "--research-card-action-size": layout.actionFontSize || "13px",
+      "--research-card-image-fit": layout.imageFit || "contain",
+      "--research-card-image-scale": layout.imageScale || "1",
+      "--research-card-image-opacity": layout.imageOpacity ?? "1",
+      "--research-card-mobile-image-height": layout.mobileImageHeight || "145px"
+    };
+    Object.entries(vars).forEach(([key, value]) => {
+      if (value !== undefined && value !== "") root.style.setProperty(key, String(value));
+    });
+  }
+
   function renderCards() {
     const researchGrid = $("research-grid");
     if (researchGrid) {
@@ -326,24 +351,28 @@
         const number = esc(item.number || "✦");
         const tag = esc(item.tag || "RESEARCH");
         const description = esc(item.description || "");
-        const image = item.image ? `
-          <span class="research-card-visual" aria-hidden="true">
+        const hasImage = Boolean(item.image);
+        const image = hasImage ? `
+          <div class="research-card-visual" aria-hidden="true">
             <img src="${esc(safeUrl(item.image))}" alt="" loading="lazy">
-          </span>` : "";
+          </div>` : "";
         const copy = `
-          <span class="research-card-copy">
-            <span class="research-card-meta"><span class="card-number">${number}</span><span class="research-card-rule"></span><span class="card-tag">${tag}</span></span>
-            <h3>${title}</h3>
-            <span class="research-card-description">${description}</span>
+          <div class="research-card-copy">
+            <div class="research-card-meta"><span class="card-number">${number}</span><span class="research-card-rule"></span><span class="card-tag">${tag}</span></div>
+            <div class="research-card-text">
+              <h3>${title}</h3>
+              <span class="research-card-description">${description}</span>
+            </div>
             ${item.status === "available" && item.slug
-              ? `<span class="research-card-action">${esc(item.actionLabel || "Learn More")} <span aria-hidden="true">→</span></span>`
+              ? `<span class="research-card-action">${esc(item.actionLabel || "Explore")} <span aria-hidden="true">→</span></span>`
               : `<span class="research-card-status">${esc(item.actionLabel || "In Progress")} <span aria-hidden="true">◷</span></span>`}
-          </span>`;
+          </div>`;
+        const inner = `<div class="research-card-inner${hasImage ? " has-image" : " no-image"}">${copy}${image}</div>`;
         if (item.status === "available" && item.slug) {
           const href = `research-detail.html?topic=${encodeURIComponent(String(item.slug))}`;
-          return `<a class="info-card research-card research-card-clickable" href="${esc(href)}" aria-label="Open ${title} research details">${copy}${image}</a>`;
+          return `<a class="info-card research-card research-card-clickable" href="${esc(href)}" aria-label="Open ${title} research details">${inner}</a>`;
         }
-        return `<article class="info-card research-card research-card-upcoming" aria-label="${title} — in progress">${copy}${image}</article>`;
+        return `<article class="info-card research-card research-card-upcoming" aria-label="${title} — in progress">${inner}</article>`;
       }).join("");
     }
 
@@ -597,6 +626,7 @@
   }
 
   applyTheme();
+  applyResearchCardLayout();
   renderNav();
   renderHero();
   renderAbout();

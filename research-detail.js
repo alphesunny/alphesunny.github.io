@@ -161,16 +161,9 @@
     </section>`;
   }
 
-  function renderTopic() {
-    const params = new URLSearchParams(window.location.search);
-    const topicKey = params.get("topic") || "";
-    const topic = (cfg.researchDetails || {})[topicKey];
-    if (!topic) {
-      $("detail-title").textContent = "Research topic not found";
-      $("detail-intro").innerHTML = "<p>Please return to the Research Interests section and choose one of the available topics.</p>";
-      $("detail-jump-nav").hidden = true;
-      $("detail-sections").hidden = true;
-      document.title = "Research | " + (cfg.name || "Alphe");
+  function renderTopic(topic) {
+    if (!topic || typeof topic !== "object") {
+      showTopicError("Research topic data could not be loaded.");
       return;
     }
 
@@ -196,7 +189,7 @@
     }
 
     const blocks = Array.isArray(topic.blocks) ? topic.blocks : [];
-    const validBlocks = blocks.filter(block => block && block.title);
+    const validBlocks = blocks.filter(block => block && (block.title || block.navLabel));
     $("detail-jump-nav").innerHTML = validBlocks.map((block, index) => {
       const id = String(block.id || `section-${index + 1}`).replace(/[^a-z0-9_-]/gi, "-");
       return `<a href="#${esc(id)}">${esc(block.navLabel || block.title)}</a>`;
@@ -206,7 +199,45 @@
     $("detail-footer-text").textContent = cfg.footer || `© ${cfg.name || "Alphesunny Sarkar"}`;
   }
 
+  function showTopicError(message) {
+    $("detail-title").textContent = "Research topic unavailable";
+    $("detail-intro").innerHTML = `<p>${esc(message)}</p>`;
+    $("detail-jump-nav").hidden = true;
+    $("detail-sections").hidden = true;
+    $("detail-hero-visual").hidden = true;
+    document.title = "Research | " + (cfg.name || "Alphe");
+  }
+
+  function loadTopicFile() {
+    const params = new URLSearchParams(window.location.search);
+    const topicKey = params.get("topic") || "";
+    // Only allow slugs listed as available in the main Research section.
+    const isAvailable = (cfg.research || []).some(item =>
+      item && item.status === "available" && item.slug === topicKey
+    );
+    if (!isAvailable || !/^[a-z0-9-]+$/i.test(topicKey)) {
+      showTopicError("Please return to Research Interests and choose an available topic.");
+      return;
+    }
+
+    // Each topic's text, figures, captions and section order live in its own file.
+    // Editing research-pages/<topic>.js does not require changing config.js or this template.
+    window.RESEARCH_PAGE_DATA = null;
+    const pageScript = document.createElement("script");
+    pageScript.src = `research-pages/${encodeURIComponent(topicKey)}.js`;
+    pageScript.async = true;
+    pageScript.onload = () => {
+      if (!window.RESEARCH_PAGE_DATA) {
+        showTopicError(`The content file research-pages/${topicKey}.js did not define RESEARCH_PAGE_DATA.`);
+        return;
+      }
+      renderTopic(window.RESEARCH_PAGE_DATA);
+    };
+    pageScript.onerror = () => showTopicError(`Could not load research-pages/${topicKey}.js. Check that the file exists in the repository.`);
+    document.head.appendChild(pageScript);
+  }
+
   applyConfiguredTheme();
   renderHeader();
-  renderTopic();
+  loadTopicFile();
 })();
