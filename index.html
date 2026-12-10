@@ -114,10 +114,55 @@
         <a class="button button-primary" id="cv-link" href="#contact">CV coming soon <span>↗</span></a>
       </section>
 
-      <section class="content-section contact-section section-anchor" id="contact">
-        <div class="section-heading"><p class="eyebrow">GET IN TOUCH</p><h2>Contact</h2></div>
-        <p id="contact-text"></p>
-        <span class="contact-email" id="contact-email" hidden></span>
+      <section class="content-section contact-section contact-redesign section-anchor" id="contact">
+        <div class="section-heading contact-heading">
+          <p class="eyebrow">GET IN TOUCH</p>
+          <h2>Contact</h2>
+          <p class="contact-lead" id="contact-text"></p>
+        </div>
+
+        <div class="contact-content">
+          <div class="contact-details-column">
+            <div class="contact-email-grid" id="contact-email-grid" aria-label="Email contact details"></div>
+            <article class="contact-affiliation-card" id="contact-affiliation-card">
+              <div class="contact-affiliation-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M5 17L24 6L43 17H5Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                  <path d="M9 20H39M9 39H39M12 21V37M21 21V37M27 21V37M36 21V37M6 42H42" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="contact-affiliation-copy">
+                <div class="contact-affiliation-item">
+                  <span>School / Department</span>
+                  <strong id="contact-department"></strong>
+                </div>
+                <div class="contact-affiliation-item">
+                  <span>University</span>
+                  <strong id="contact-university"></strong>
+                </div>
+                <div class="contact-affiliation-item contact-location-item" id="contact-location-item">
+                  <span>Location</span>
+                  <strong id="contact-location"></strong>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="contact-side-panel">
+            <p class="contact-closing" id="contact-closing"></p>
+            <div class="contact-cv-area" id="contact-cv-area"></div>
+          </aside>
+        </div>
+
+        <div class="contact-cosmic-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 56 42" fill="none">
+            <path d="M10 15L33 7L39 12L16 20L10 15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M17 20L13 34M22 18L27 34M33 12L38 34M12 34H40" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M45 5V12M41.5 8.5H48.5M48 19V24M45.5 21.5H50.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span></span>
+        </div>
       </section>
     </main>
 

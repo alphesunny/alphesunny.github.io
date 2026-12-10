@@ -453,26 +453,81 @@
     document.body.style.overflow = "";
   }
 
+  function renderContact() {
+    const details = cfg.contactDetails || {};
+    setText("contact-text", cfg.contactText || "");
+    setText("contact-closing", details.closing || "");
+
+    // Contact email addresses are intentionally rendered as plain, selectable text.
+    const emailItems = [
+      { label: "Primary Email", value: cfg.email || "" },
+      { label: "Alternate Email", value: details.alternateEmail || "" }
+    ].filter(item => String(item.value).trim());
+    const emailGrid = $("contact-email-grid");
+    if (emailGrid) {
+      emailGrid.innerHTML = emailItems.map(item => `
+        <article class="contact-info-card contact-email-card">
+          <span class="contact-info-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="5" y="9" width="38" height="30" rx="5" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M7 13L24 27L41 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="contact-info-copy">
+            <span class="contact-info-label">${esc(item.label)}</span>
+            <span class="contact-info-value">${esc(item.value)}</span>
+          </span>
+        </article>`).join("");
+    }
+
+    const department = String(details.department || "").trim();
+    const university = String(details.university || "").trim();
+    const location = String(details.location || "").trim();
+    setText("contact-department", department);
+    setText("contact-university", university);
+    setText("contact-location", location);
+    const affiliation = $("contact-affiliation-card");
+    if (affiliation) affiliation.hidden = !(department || university || location);
+    const locationItem = $("contact-location-item");
+    if (locationItem) locationItem.hidden = !location;
+
+    const cvArea = $("contact-cv-area");
+    if (cvArea) {
+      if (cfg.cvFile) {
+        const cvPath = safeUrl(cfg.cvFile);
+        cvArea.innerHTML = `
+          <a class="contact-cv-button" href="${esc(cvPath)}" download>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3V15M7.5 10.5L12 15L16.5 10.5M4 18.5V21H20V18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download CV</span><span class="contact-cv-arrow" aria-hidden="true">↗</span>
+          </a>`;
+      } else {
+        cvArea.innerHTML = `
+          <span class="contact-cv-button is-disabled" aria-disabled="true" title="Add a CV PDF path in config.js to enable this button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3V15M7.5 10.5L12 15L16.5 10.5M4 18.5V21H20V18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download CV</span><span class="contact-cv-arrow" aria-hidden="true">↗</span>
+          </span>
+          <small class="contact-cv-hint">Add your CV PDF to the site and set <code>cvFile</code> in <code>config.js</code> to activate this button.</small>`;
+      }
+    }
+  }
+
   function renderFooter() {
     setText("cv-text", cfg.cvText || "");
     const cv = $("cv-link");
-    if (cfg.cvFile) {
-      cv.href = safeUrl(cfg.cvFile);
-      cv.textContent = "Download CV ↗";
-      cv.target = "_blank";
-      cv.rel = "noopener noreferrer";
-    } else {
-      cv.href = "#contact";
-      cv.textContent = "CV coming soon ↗";
-    }
-    setText("contact-text", cfg.contactText || "");
-    const email = $("contact-email");
-    if (cfg.email) {
-      email.textContent = cfg.email;
-      email.removeAttribute("href"); // Intentionally plain text, not a mailto link.
-      email.hidden = false;
-    } else {
-      email.hidden = true;
+    if (cv) {
+      if (cfg.cvFile) {
+        cv.href = safeUrl(cfg.cvFile);
+        cv.textContent = "Download CV ↗";
+        cv.target = "_blank";
+        cv.rel = "noopener noreferrer";
+      } else {
+        cv.href = "#contact";
+        cv.textContent = "CV coming soon ↗";
+      }
     }
     setText("footer-text", cfg.footer || `© ${cfg.name || "Your Name"}`);
   }
@@ -634,6 +689,7 @@
   renderPublications();
   renderGallery();
   renderFooter();
+  renderContact();
   applyVisibility();
   addInteractions();
   document.title = `${cfg.name || "Academic Website"} | ${cfg.role || "Research"}`;

@@ -58,8 +58,15 @@ My research explores these questions across different spatial scales and environ
     { degree: "M.Sc. (Physics)", institution: "Presidency University, Kolkata", period: "2020-2022" },
     { degree: "B.Sc. (Physics Hons.)", institution: "ABN Seal College, Coochbehar", period: "2017-2020" }
   ],
-  email: "alphesunny2000@gmail.com", // Displayed as plain, non-clickable text; never a mailto link.
-  contactText: "For research discussions, collaborations, or academic enquiries, please get in touch.",
+  email: "alphesunny2000@gmail.com", // Primary email; displayed as selectable text, not a mailto link.
+  contactDetails: {
+    alternateEmail: "", // Optional: add a second email address here; the card appears automatically.
+    department: "School of Astrophysics",
+    university: "Presidency University, Kolkata",
+    location: "Kolkata, India",
+    closing: "I am always happy to discuss ideas, explore potential collaborations and share insights from my research."
+  },
+  contactText: "Feel free to reach out for academic discussions, research collaborations, scientific exchanges or any questions related to my work.",
   footer: "© 2026 Alphesunny Sarkar. All rights reserved.",
 
   // 2) IMAGES
@@ -165,9 +172,6 @@ My research explores these questions across different spatial scales and environ
     { label: "About", target: "about" },
     { label: "Research", target: "research" },
     { label: "Publications", target: "publications" },
-    { label: "Projects", target: "projects" },
-    { label: "Gallery", target: "gallery" },
-    { label: "CV", target: "cv" },
     { label: "Contact", target: "contact" }
   ],
 
@@ -279,9 +283,9 @@ My research explores these questions across different spatial scales and environ
     showAbout: true,
     showResearch: true,
     showPublications: true,
-    showProjects: true,
-    showGallery: true,
-    showCV: true,
+    showProjects: false,
+    showGallery: false,
+    showCV: false,
     showContact: true,
     showThemeToggle: true
   }
