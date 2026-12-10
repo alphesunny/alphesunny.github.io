@@ -245,13 +245,13 @@ My research explores these questions across different spatial scales and environ
   // For each paper, DOI and PDF can be left empty if not available.
   publications: [
   {
-    year: "Accepted",
+    year: "2026",
     title: "Cloud-scale Star Formation and Gas Scaling Relations in the Milky Way",
-    authors: "Add your complete author list",
+    authors: "Alphesunny Sarkar, Tapas Baug, Ariful Hoque, Suchetana Chatterjee, Chayan Mondal",
     journal: "The Astrophysical Journal",
-    description: "A study of cloud-scale star formation and gas scaling relations in the Milky Way.",
-    doi: "",
-    pdf: ""
+    description: "",
+    doi: "https://doi.org/10.3847/1538-4357/ae946b",
+    pdf: "https://iopscience.iop.org/article/10.3847/1538-4357/ae946b/pdf"
   }
 ],
 
