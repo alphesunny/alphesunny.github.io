@@ -61,7 +61,7 @@ My research explores these questions across different spatial scales and environ
   email: "alphesunny2000@gmail.com", // Primary email; displayed as selectable text, not a mailto link.
   contactDetails: {
     alternateEmail: "alphesunny.rs@presiuniv.ac.in", // Alternate university email; displayed as selectable text.
-    department: "Department of Physics",
+    department: "School of Astrophysics",
     university: "Presidency University, Kolkata",
     location: "86/1, College Street, Kolkata – 700073, India",
     closing: "I am always happy to discuss ideas, explore potential collaborations and share insights from my research."
