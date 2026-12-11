@@ -234,7 +234,7 @@ My research explores these questions across different spatial scales and environ
     tagSize: "9px",
     numberSize: "28px",
     actionFontSize: "13px",
-    imageFit: "contain",       // "contain" shows the full image; "cover" fills the image area.
+    imageFit: "cover",       // "contain" shows the full image; "cover" fills the image area.
     imageScale: "1",           // Use 0.9 to make the image smaller or 1.05 to enlarge it.
     imageOpacity: "1",
     mobileImageHeight: "145px"
