@@ -194,25 +194,25 @@ My research explores these questions across different spatial scales and environ
   // Entire cards are clickable. Cards marked "in-progress" remain informational.
   research: [
     {
-      number: "01", tag: "STAR FORMATION", title: "Star Formation",
+      number: "01", tag: "STELLAR BIRTH", title: "Star Formation",
       description: "Understanding how stars form from molecular gas and how star formation activity varies across environments.",
       image: "assets/research/star-formation.webp", imageAlt: "Illustrative view of a glowing star-forming nebula",
       slug: "star-formation", status: "available", actionLabel: "Explore"
     },
     {
-      number: "02", tag: "MILKY WAY", title: "Milky Way Molecular Clouds",
+      number: "02", tag: "GALACTIC ISM", title: "Milky Way Molecular Clouds",
       description: "Studying Galactic molecular clouds, cloud-scale star formation, and gas scaling relations in the Milky Way.",
       image: "assets/research/milky-way-molecular-clouds.webp", imageAlt: "Illustrative spiral view of the Milky Way",
       slug: "milky-way-molecular-clouds", status: "available", actionLabel: "Explore"
     },
     {
-      number: "03", tag: "NEARBY GALAXIES", title: "Nearby Galaxies",
+      number: "03", tag: "RESOLVED GALAXIES", title: "Nearby Galaxies",
       description: "Exploring star formation and molecular gas in spatially resolved regions of nearby galaxies.",
       image: "assets/research/nearby-galaxies.webp", imageAlt: "Illustrative face-on spiral galaxy",
       status: "in-progress", actionLabel: "In Progress"
     },
     {
-      number: "04", tag: "HIGH-REDSHIFT GALAXIES", title: "High-Redshift Galaxies",
+      number: "04", tag: "	DISTANT UNIVERSE", title: "High-Redshift Galaxies",
       description: "Investigating the physical properties and evolution of distant galaxies across cosmic time.",
       image: "assets/research/high-redshift-galaxies.webp", imageAlt: "Illustrative sequence of galaxies across cosmic time",
       status: "in-progress", actionLabel: "In Progress"
