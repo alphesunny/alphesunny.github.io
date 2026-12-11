@@ -1664,3 +1664,65 @@ button { font: inherit; }
   .contact-redesign .contact-cv-button { min-height: 54px; padding: 0 21px; font-size: 15px; }
   .contact-redesign .contact-cosmic-divider { width: 90%; gap: 13px; margin-top: 28px; }
 }
+
+
+/* V5.9.3 Contact polish: one outer panel contains the complete Contact section. */
+.contact-redesign {
+  padding-top: clamp(52px, 6vw, 78px);
+  padding-bottom: clamp(52px, 6vw, 78px);
+}
+.contact-redesign .contact-panel-card {
+  width: min(1600px, 100%);
+  margin: 0 auto;
+  padding: clamp(28px, 3.5vw, 54px) clamp(22px, 3.5vw, 56px) clamp(22px, 2.8vw, 40px);
+  border: 1px solid rgba(190, 145, 255, .28);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(31, 24, 54, .76), rgba(13, 13, 31, .82));
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255,255,255,.035);
+  backdrop-filter: blur(10px);
+}
+.contact-redesign .contact-heading {
+  margin-bottom: clamp(28px, 3.2vw, 42px);
+}
+.contact-redesign .contact-affiliation-card {
+  align-items: center;
+}
+.contact-redesign .contact-affiliation-copy {
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px 14px;
+}
+.contact-redesign .contact-affiliation-label,
+.contact-redesign .contact-affiliation-copy strong,
+.contact-redesign .contact-location-line {
+  width: 100%;
+  text-align: center;
+}
+.contact-redesign .contact-cv-arrow { display: none !important; }
+.contact-redesign .contact-cosmic-divider {
+  margin-top: clamp(26px, 3vw, 38px);
+}
+.light-mode .contact-redesign .contact-panel-card {
+  background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(245,239,252,.94));
+  border-color: rgba(118, 78, 160, .22);
+  box-shadow: 0 18px 50px rgba(60, 38, 87, .08), inset 0 1px 0 rgba(255,255,255,.9);
+}
+@media (max-width: 950px) {
+  .contact-redesign .contact-panel-card {
+    padding: 32px 28px 28px;
+    border-radius: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .contact-redesign { padding: 42px 18px 54px; }
+  .contact-redesign .contact-panel-card {
+    padding: 26px 17px 22px;
+    border-radius: 21px;
+  }
+  .contact-redesign .contact-affiliation-copy { padding: 0 2px; }
+  .contact-redesign .contact-affiliation-label,
+  .contact-redesign .contact-affiliation-copy strong,
+  .contact-redesign .contact-location-line { text-align: center; }
+}

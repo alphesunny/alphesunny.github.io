@@ -500,7 +500,7 @@
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3V15M7.5 10.5L12 15L16.5 10.5M4 18.5V21H20V18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>Download CV</span><span class="contact-cv-arrow" aria-hidden="true">↗</span>
+            <span>Download CV</span>
           </a>`;
       } else {
         cvArea.innerHTML = `
@@ -508,7 +508,7 @@
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3V15M7.5 10.5L12 15L16.5 10.5M4 18.5V21H20V18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>Download CV</span><span class="contact-cv-arrow" aria-hidden="true">↗</span>
+            <span>Download CV</span>
           </span>`;
       }
     }
