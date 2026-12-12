@@ -11,8 +11,8 @@
 window.RESEARCH_PAGE_DATA = {
   eyebrow: "RESEARCH INTEREST",
   title: "Star Formation",
-  subtitle: "MOLECULAR CLOUDS · STAR FORMATION · STAR FORMATION EFFICIENCY",
-  intro: "This page is a space for a detailed introduction to your work on star formation. Replace this text with the scientific motivation and questions you want to present.",
+  subtitle: "MOLECULAR CLOUDS · GRAVITATIONAL COLLAPSE · STELLAR EVOLUTION",
+  intro: "The birth of stars begins with the gravitational collapse and fragmentation of dense molecular clouds. These processes transform interstellar gas into protostars and eventually into fully formed stars.",
   heroImage: "assets/research/star-formation.webp",
   heroImageAlt: "Illustrative star-forming nebula",
   blocks: [
