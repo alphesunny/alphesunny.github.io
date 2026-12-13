@@ -112,25 +112,73 @@
     return `<p>${esc(text || "")}</p>`;
   }
 
+  function renderImage(item, extraClass = "") {
+    const src = safeUrl(item.src || item.image || "");
+    if (!src) return "";
+    const align = ["left", "right", "center", "full"].includes(item.align) ? item.align : "center";
+    const caption = item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : "";
+    return `<figure class="detail-inline-figure align-${align} ${extraClass}">
+      <img src="${esc(src)}" alt="${esc(item.alt || item.caption || "Research figure")}" loading="lazy" decoding="async">
+      ${caption}
+    </figure>`;
+  }
+
+  function renderPropertyTable(item) {
+    const columns = Array.isArray(item.columns) ? item.columns : [];
+    const rows = Array.isArray(item.rows) ? item.rows : [];
+    if (!columns.length || !rows.length) return "";
+    return `<div class="detail-property-table-wrap">
+      ${item.title ? `<h3>${esc(item.title)}</h3>` : ""}
+      <div class="detail-table-scroll"><table class="detail-property-table">
+        <thead><tr>${columns.map(col => `<th scope="col">${esc(col)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(row => `<tr>${row.map((cell, i) => `<${i === 0 ? "th scope=\"row\"" : "td"}>${esc(cell)}</${i === 0 ? "th" : "td"}>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>
+      ${item.note ? `<p class="detail-table-note">${esc(item.note)}</p>` : ""}
+    </div>`;
+  }
+
+  function renderFigurePair(item) {
+    const figures = Array.isArray(item.figures) ? item.figures : [];
+    if (!figures.length) return "";
+    return `<div class="detail-figure-pair">${figures.map(figure => {
+      const src = safeUrl(figure.src || "");
+      if (!src) return "";
+      return `<article class="detail-figure-card">
+        <figure class="detail-figure-card-image">
+          <img src="${esc(src)}" alt="${esc(figure.alt || figure.title || "Research figure")}" loading="lazy" decoding="async">
+          ${figure.caption ? `<figcaption>${esc(figure.caption)}</figcaption>` : ""}
+        </figure>
+        <div class="detail-figure-card-copy">
+          ${figure.title ? `<h3>${esc(figure.title)}</h3>` : ""}
+          ${figure.text ? `<p>${esc(figure.text)}</p>` : ""}
+          ${figure.formula ? `<div class="detail-formula">${esc(figure.formula)}</div>` : ""}
+        </div>
+      </article>`;
+    }).join("")}</div>`;
+  }
+
   function renderContentItem(item) {
     if (!item || typeof item !== "object") return "";
     const type = item.type || "paragraph";
     if (type === "paragraph" || type === "text") return renderParagraph(item.text);
-    if (type === "image") {
-      const src = safeUrl(item.src || item.image || "");
-      if (!src) return "";
-      const align = ["left", "right", "center", "full"].includes(item.align) ? item.align : "center";
-      const caption = item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : "";
-      return `<figure class="detail-inline-figure align-${align}">
-        <img src="${esc(src)}" alt="${esc(item.alt || item.caption || "Research figure")}" loading="lazy">
-        ${caption}
-      </figure>`;
-    }
+    if (type === "image") return renderImage(item);
     if (type === "list" && Array.isArray(item.items)) {
       return `<ul class="detail-list">${item.items.map(entry => `<li>${esc(entry)}</li>`).join("")}</ul>`;
     }
     if (type === "callout") {
       return `<aside class="detail-callout">${item.title ? `<h3>${esc(item.title)}</h3>` : ""}<p>${esc(item.text || "")}</p></aside>`;
+    }
+    if (type === "split") {
+      const columns = Array.isArray(item.columns) ? item.columns : [item.left || [], item.right || []];
+      const ratio = /^[\d.]+fr\s+[\d.]+fr$/.test(item.ratio || "") ? item.ratio : "1fr 1fr";
+      return `<div class="detail-split-layout" style="--detail-split-ratio:${esc(ratio)}">${columns.map(col => `<div class="detail-split-column">${(Array.isArray(col) ? col : []).map(renderContentItem).join("")}</div>`).join("")}</div>`;
+    }
+    if (type === "propertyTable") return renderPropertyTable(item);
+    if (type === "figurePair") return renderFigurePair(item);
+    if (type === "reference") {
+      const url = safeUrl(item.url || "");
+      const link = url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.label || "Read source")} ↗</a>` : "";
+      return `<div class="detail-reference">${item.text ? `<p>${esc(item.text)}</p>` : ""}${link}</div>`;
     }
     if (type === "link" && item.label && item.url) {
       const url = safeUrl(item.url);
@@ -143,22 +191,52 @@
 
   function renderBlock(block, index) {
     const id = String(block.id || `section-${index + 1}`).replace(/[^a-z0-9_-]/gi, "-");
-    let items = Array.isArray(block.content) ? block.content : [];
-    if (!items.length && Array.isArray(block.paragraphs)) {
-      items = block.paragraphs.map(text => ({ type: "paragraph", text }));
-      if (block.image) {
-        const position = ["left", "right", "center", "full"].includes(block.imagePosition) ? block.imagePosition : "center";
-        const insertAt = Math.max(0, Math.min(items.length, Number(block.imageAfter ?? 1)));
-        items.splice(insertAt, 0, { type: "image", src: block.image, align: position, alt: block.imageAlt, caption: block.imageCaption });
-      }
-    }
+    const items = Array.isArray(block.content) ? block.content : [];
     const content = items.map(renderContentItem).join("");
     const links = Array.isArray(block.links) ? block.links.map(link => renderContentItem({ type: "link", ...link })).join("") : "";
     if (!content.trim() && !links.trim() && !block.title) return "";
-    return `<section class="detail-section-card" id="${esc(id)}">
+    return `<section class="detail-section-card" id="${esc(id)}" data-detail-section>
       ${block.title ? `<h2>${esc(block.title)}</h2>` : ""}
       <div class="detail-prose">${content}${links}</div>
     </section>`;
+  }
+
+  function setActiveJumpLink(id) {
+    const nav = $("detail-jump-nav");
+    if (!nav) return;
+    nav.querySelectorAll("a[data-section-link]").forEach(link => {
+      const active = link.dataset.sectionLink === id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+      if (active && link.scrollIntoView) link.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+  }
+
+  function setupJumpNavigation(blocks) {
+    const nav = $("detail-jump-nav");
+    const sectionElements = blocks.map(block => document.getElementById(String(block.id || "").replace(/[^a-z0-9_-]/gi, "-"))).filter(Boolean);
+    nav.querySelectorAll("a[data-section-link]").forEach(link => {
+      link.addEventListener("click", () => setActiveJumpLink(link.dataset.sectionLink));
+    });
+    if (sectionElements.length) setActiveJumpLink(sectionElements[0].id);
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) setActiveJumpLink(visible[0].target.id);
+      }, { root: null, rootMargin: "-155px 0px -58% 0px", threshold: [0.05, 0.15, 0.3, 0.55] });
+      sectionElements.forEach(section => observer.observe(section));
+    } else {
+      const onScroll = () => {
+        let active = sectionElements[0];
+        for (const section of sectionElements) {
+          if (section.getBoundingClientRect().top < 190) active = section;
+        }
+        if (active) setActiveJumpLink(active.id);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
   }
 
   function renderTopic(topic) {
@@ -181,6 +259,19 @@
       const image = $("detail-hero-image");
       image.src = heroPath;
       image.alt = topic.heroImageAlt || topic.title || "Research image";
+      if (topic.heroImageCaption) {
+        hero.classList.add("has-caption");
+        let caption = hero.querySelector(".detail-hero-caption");
+        if (!caption) {
+          caption = document.createElement("figcaption");
+          caption.className = "detail-hero-caption";
+          hero.appendChild(caption);
+        }
+        caption.textContent = topic.heroImageCaption;
+      } else {
+        hero.classList.remove("has-caption");
+        hero.querySelector(".detail-hero-caption")?.remove();
+      }
       hero.hidden = false;
       image.addEventListener("error", () => { hero.hidden = true; }, { once: true });
     } else {
@@ -192,10 +283,11 @@
     const validBlocks = blocks.filter(block => block && (block.title || block.navLabel));
     $("detail-jump-nav").innerHTML = validBlocks.map((block, index) => {
       const id = String(block.id || `section-${index + 1}`).replace(/[^a-z0-9_-]/gi, "-");
-      return `<a href="#${esc(id)}">${esc(block.navLabel || block.title)}</a>`;
+      return `<a href="#${esc(id)}" data-section-link="${esc(id)}">${esc(block.navLabel || block.title)}</a>`;
     }).join("");
     $("detail-jump-nav").hidden = validBlocks.length === 0;
     $("detail-sections").innerHTML = validBlocks.map(renderBlock).join("");
+    setupJumpNavigation(validBlocks);
     $("detail-footer-text").textContent = cfg.footer || `© ${cfg.name || "Alphesunny Sarkar"}`;
   }
 
