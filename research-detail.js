@@ -116,9 +116,11 @@
     const src = safeUrl(item.src || item.image || "");
     if (!src) return "";
     const align = ["left", "right", "center", "full"].includes(item.align) ? item.align : "center";
+    const width = Number.isInteger(item.width) && item.width > 0 ? ` width="${item.width}"` : "";
+    const height = Number.isInteger(item.height) && item.height > 0 ? ` height="${item.height}"` : "";
     const caption = item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : "";
     return `<figure class="detail-inline-figure align-${align} ${extraClass}">
-      <img src="${esc(src)}" alt="${esc(item.alt || item.caption || "Research figure")}" loading="lazy" decoding="async">
+      <img src="${esc(src)}" alt="${esc(item.alt || item.caption || "Research figure")}"${width}${height} loading="lazy" decoding="async">
       ${caption}
     </figure>`;
   }
@@ -195,22 +197,52 @@
     const content = items.map(renderContentItem).join("");
     const links = Array.isArray(block.links) ? block.links.map(link => renderContentItem({ type: "link", ...link })).join("") : "";
     if (!content.trim() && !links.trim() && !block.title) return "";
-    return `<section class="detail-section-card" id="${esc(id)}" data-detail-section>
-      ${block.title ? `<h2>${esc(block.title)}</h2>` : ""}
-      <div class="detail-prose">${content}${links}</div>
+    // A simple length token lets each topic section set its own readable body-text size.
+    const rawTextSize = String(block.textSize || "17px");
+    const textSize = /^\d+(?:\.\d+)?(?:px|rem|em)$/.test(rawTextSize) ? rawTextSize : "17px";
+    const textStyle = `style="--detail-section-text-size:${esc(textSize)}"`;
+    const heading = block.title ? `<h2 class="detail-section-heading">${esc(block.title)}</h2>` : "";
+    const prose = `<div class="detail-prose">${content}${links}</div>`;
+    if (block.headingOutsideCard) {
+      return `<section class="detail-section-wrap detail-heading-outside" id="${esc(id)}" data-detail-section>
+        ${heading}
+        <div class="detail-section-card" ${textStyle}>${prose}</div>
+      </section>`;
+    }
+    return `<section class="detail-section-card" id="${esc(id)}" data-detail-section ${textStyle}>
+      ${heading}
+      ${prose}
     </section>`;
   }
 
+  let activeJumpSectionId = null;
   function setActiveJumpLink(id) {
     const nav = $("detail-jump-nav");
     if (!nav) return;
+    const changed = id !== activeJumpSectionId;
+    activeJumpSectionId = id;
+    let activeLink = null;
     nav.querySelectorAll("a[data-section-link]").forEach(link => {
       const active = link.dataset.sectionLink === id;
       link.classList.toggle("active", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-      if (active && link.scrollIntoView) link.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if (active) {
+        link.setAttribute("aria-current", "location");
+        activeLink = link;
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
+    // Keep the active tab visible by scrolling only the horizontal nav container.
+    // Calling link.scrollIntoView() here also scrolls the document vertically and
+    // caused the article page to jump while the IntersectionObserver changed tabs.
+    if (changed && activeLink && nav.scrollWidth > nav.clientWidth) {
+      const desiredLeft = activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2;
+      const maxLeft = Math.max(0, nav.scrollWidth - nav.clientWidth);
+      nav.scrollTo({
+        left: Math.min(maxLeft, Math.max(0, desiredLeft)),
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+    }
   }
 
   function setupJumpNavigation(blocks) {
@@ -246,6 +278,7 @@
     }
 
     document.title = `${topic.title || "Research"} | ${cfg.name || "Alphesunny Sarkar"}`;
+    document.body.classList.toggle("detail-page-star-formation", topic.title === "Star Formation");
     $("detail-eyebrow").textContent = topic.eyebrow || "RESEARCH INTEREST";
     $("detail-title").textContent = topic.title || "Research";
     $("detail-subtitle").textContent = topic.subtitle || "";
