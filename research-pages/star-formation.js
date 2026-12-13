@@ -19,16 +19,20 @@ window.RESEARCH_PAGE_DATA = {
       id: "overview",
       title: "From Molecular Clouds to Main-Sequence Stars",
       navLabel: "Overview",
+      headingOutsideCard: true,
+      textSize: "17px",
       content: [
         {
           type: "image",
           src: "assets/research/star-formation-page/star-formation-sequence.webp",
           align: "full",
+          width: 2282,
+          height: 356,
           alt: "Star-formation sequence: molecular cloud, clump, dense core, protostar and main-sequence star"
         },
         {
           type: "paragraph",
-          text: "Star formation is a multi-stage process that begins in cold molecular gas. Gravity, together with the internal structure and motions of the gas, produces dense substructures that can collapse to form protostars. As a protostar grows, hydrogen fusion eventually begins in its core and the object settles onto the main sequence."
+          text: "Star formation begins in cold, dense regions of molecular clouds. When gravity overcomes the support provided by thermal pressure, turbulence and magnetic fields, the gas fragments into clumps and then denser cores. As a core collapses, its central density and temperature rise, forming a protostar at its centre. Material from the surrounding envelope moves inward through a rotating accretion disc and continues to accrete onto the protostar, increasing its mass. As the central temperature rises, hydrogen fusion eventually becomes sustained and the star settles onto the main sequence."
         },
         {
           type: "list",
@@ -46,6 +50,8 @@ window.RESEARCH_PAGE_DATA = {
       id: "clouds-cores",
       title: "Molecular Clouds, Clumps and Cores",
       navLabel: "Clouds & Cores",
+      headingOutsideCard: true,
+      textSize: "17px",
       content: [
         {
           type: "paragraph",
@@ -99,6 +105,8 @@ window.RESEARCH_PAGE_DATA = {
       id: "ysos",
       title: "Young Stellar Objects (YSOs) and Their Classification",
       navLabel: "YSOs",
+      headingOutsideCard: true,
+      textSize: "17px",
       content: [
         {
           type: "paragraph",
@@ -158,6 +166,8 @@ window.RESEARCH_PAGE_DATA = {
       id: "sfr-sfe",
       title: "Star Formation Rate and Star Formation Efficiency",
       navLabel: "SFR & SFE",
+      headingOutsideCard: true,
+      textSize: "17px",
       content: [
         {
           type: "paragraph",
@@ -195,6 +205,8 @@ window.RESEARCH_PAGE_DATA = {
       id: "summary",
       title: "From Gas to Stellar Populations",
       navLabel: "Summary",
+      headingOutsideCard: true,
+      textSize: "17px",
       content: [
         {
           type: "paragraph",
