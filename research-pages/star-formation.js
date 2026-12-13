@@ -32,16 +32,7 @@ window.RESEARCH_PAGE_DATA = {
         },
         {
           type: "paragraph",
-          text: "Star formation begins in cold, dense regions of molecular clouds. When gravity overcomes the support provided by thermal pressure, turbulence and magnetic fields, the gas fragments into clumps and then denser cores. As a core collapses, its central density and temperature rise, forming a protostar at its centre. Material from the surrounding envelope moves inward through a rotating accretion disc and continues to accrete onto the protostar, increasing its mass. As the central temperature rises, hydrogen fusion eventually becomes sustained and the star settles onto the main sequence."
-        },
-        {
-          type: "list",
-          items: [
-            "Molecular cloud: a cold reservoir of molecular gas and dust.",
-            "Clump and dense core: hierarchical substructures in which the gas becomes progressively denser.",
-            "Protostar: a forming star that gains mass through accretion from its surroundings.",
-            "Main-sequence star: a star that has begun sustained hydrogen fusion in its core."
-          ]
+          text: "The formation of stars begins in cold and dense regions of space called molecular clouds. Gravity pulls the gas and dust together to form dense clumps. These clumps fragment into smaller and denser cores when internal pressure can no longer counteract gravity. As a core collapses its density and temperature increase, eventually forming a protostar at its centre. The surrounding gas and dust spiral into a rotating disc where material continues to feed the protostar. As it accretes more material its temperature rises until hydrogen fusion begins in its core, marking its transition from a protostar to a main-sequence star."
         }
       ]
     },
