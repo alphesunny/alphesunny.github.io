@@ -21,15 +21,14 @@ window.RESEARCH_PAGE_DATA = {
       navLabel: "Overview",
       content: [
         {
-          type: "paragraph",
-          text: "Star formation is a multi-stage process that begins in cold molecular gas. Gravity, together with the internal structure and motions of the gas, produces dense substructures that can collapse to form protostars. As a protostar grows, hydrogen fusion eventually begins in its core and the object settles onto the main sequence."
-        },
-        {
           type: "image",
           src: "assets/research/star-formation-page/star-formation-sequence.webp",
           align: "full",
-          alt: "Overview diagram showing a giant cloud, clump formation, dense cores, a young stellar system and planets",
-          caption: "Overview of the star-formation sequence, from a large cloud to dense condensations and a young stellar system. Figure credit: Astronomy.com."
+          alt: "Star-formation sequence: molecular cloud, clump, dense core, protostar and main-sequence star"
+        },
+        {
+          type: "paragraph",
+          text: "Star formation is a multi-stage process that begins in cold molecular gas. Gravity, together with the internal structure and motions of the gas, produces dense substructures that can collapse to form protostars. As a protostar grows, hydrogen fusion eventually begins in its core and the object settles onto the main sequence."
         },
         {
           type: "list",
