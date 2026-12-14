@@ -159,6 +159,45 @@
     }).join("")}</div>`;
   }
 
+  function renderCloudHierarchy(item) {
+    const image = safeUrl(item.image || "");
+    const imageFigure = image ? `<figure class="cloud-hierarchy-figure">
+      <img src="${esc(image)}" alt="${esc(item.imageAlt || "Molecular cloud, clump and dense-core hierarchy")}" loading="lazy" decoding="async">
+      ${item.imageCaption ? `<figcaption>${esc(item.imageCaption)}</figcaption>` : ""}
+    </figure>` : "";
+
+    const levels = Array.isArray(item.levels) ? item.levels : [];
+    const cards = levels.map((level, index) => `<article class="cloud-level-card">
+      <div class="cloud-level-kicker">0${index + 1}</div>
+      <h3>${esc(level.title || "")}</h3>
+      <div class="cloud-level-metrics">
+        ${level.temperature ? `<div class="cloud-metric"><span>Temperature</span><strong>${esc(level.temperature)}</strong></div>` : ""}
+        ${level.density ? `<div class="cloud-metric"><span>H₂ density</span><strong>${esc(level.density)}</strong></div>` : ""}
+      </div>
+      ${level.scale ? `<div class="cloud-level-scale"><span>Typical scale</span><strong>${esc(level.scale)}</strong></div>` : ""}
+      ${level.description ? `<p>${esc(level.description)}</p>` : ""}
+    </article>`).join("");
+
+    const tracers = (Array.isArray(item.tracers) ? item.tracers : []).map(tracer => `<div class="cloud-tracer-item">
+      <span class="cloud-tracer-label">${esc(tracer.label || "")}</span>
+      <p>${esc(tracer.text || "")}</p>
+    </div>`).join("");
+
+    return `<div class="cloud-hierarchy-component">
+      ${imageFigure}
+      ${cards ? `<div class="cloud-level-grid">${cards}</div>` : ""}
+      ${item.rangeNote ? `<p class="cloud-range-note">${esc(item.rangeNote)}</p>` : ""}
+      ${(item.tracerTitle || item.tracerIntro || tracers) ? `<section class="cloud-tracer-panel">
+        <div class="cloud-tracer-heading">${item.tracerTitle ? `<h3>${esc(item.tracerTitle)}</h3>` : ""}${item.tracerIntro ? `<p>${esc(item.tracerIntro)}</p>` : ""}</div>
+        <div class="cloud-tracer-grid">${tracers}</div>
+      </section>` : ""}
+      ${(item.bridgeTitle || item.bridgeText) ? `<aside class="cloud-yso-bridge">
+        <div class="cloud-yso-bridge-mark" aria-hidden="true">»</div>
+        <div class="cloud-yso-bridge-copy">${item.bridgeTitle ? `<h3>${esc(item.bridgeTitle)}</h3>` : ""}${item.bridgeText ? `<p>${esc(item.bridgeText)}</p>` : ""}</div>
+      </aside>` : ""}
+    </div>`;
+  }
+
   function renderContentItem(item) {
     if (!item || typeof item !== "object") return "";
     const type = item.type || "paragraph";
@@ -175,6 +214,7 @@
       const ratio = /^[\d.]+fr\s+[\d.]+fr$/.test(item.ratio || "") ? item.ratio : "1fr 1fr";
       return `<div class="detail-split-layout" style="--detail-split-ratio:${esc(ratio)}">${columns.map(col => `<div class="detail-split-column">${(Array.isArray(col) ? col : []).map(renderContentItem).join("")}</div>`).join("")}</div>`;
     }
+    if (type === "cloudHierarchy") return renderCloudHierarchy(item);
     if (type === "propertyTable") return renderPropertyTable(item);
     if (type === "figurePair") return renderFigurePair(item);
     if (type === "reference") {
