@@ -46,46 +46,52 @@ window.RESEARCH_PAGE_DATA = {
       content: [
         {
           type: "paragraph",
-          text: "Molecular clouds are cold, structured reservoirs of interstellar gas and dust. Star formation does not occur uniformly throughout a cloud: the material is arranged hierarchically, with denser clumps embedded in clouds and compact cores within clumps. These increasingly concentrated regions provide the sites where gravitational collapse can lead to individual stars or groups of stars."
+          text: "Molecular clouds are cold reservoirs of gas and dust, but their material is not distributed uniformly. They contain a hierarchy of structures: relatively extended clouds host denser clumps, and clumps contain compact dense cores. Filaments, turbulence and gravity all help shape this structure, so star-forming material becomes increasingly concentrated toward the smallest scales."
         },
         {
-          type: "split",
-          ratio: "0.9fr 1.1fr",
-          left: [
+          type: "cloudHierarchy",
+          image: "assets/research/star-formation-page/cloud-clump-core.webp",
+          imageAlt: "Schematic hierarchy showing a molecular cloud containing clumps and smaller dense cores",
+          imageCaption: "Schematic illustration of the cloud–clump–core hierarchy. Size labels are indicative. Source note: user-supplied schematic; the original creator or publication credit was not shown on the slide.",
+          levels: [
             {
-              type: "image",
-              src: "assets/research/star-formation-page/cloud-clump-core.webp",
-              align: "full",
-              alt: "Schematic of a molecular cloud containing clumps, with smaller dense cores inside each clump",
-              caption: "Schematic hierarchy of a molecular cloud, clumps and dense cores. The size labels are indicative. Source note: user-supplied schematic; the original creator or publication credit was not shown on the slide."
-            }
-          ],
-          right: [
-            {
-              type: "paragraph",
-              text: "The physical conditions change across this hierarchy. Molecular clouds are cold, typically around 10–30 K, while denser clumps and cores contain progressively higher gas densities. Dense cores are often colder still, and are the compact structures most directly associated with the formation of individual stars or multiple systems."
+              title: "Molecular cloud",
+              scale: "Few to tens of pc",
+              temperature: "10–30 K",
+              density: "10²–10⁴ cm⁻³",
+              description: "The large, cold reservoir of molecular gas and dust. Clouds are often filamentary and turbulent, and only some parts become sufficiently concentrated to form stars."
             },
             {
-              type: "propertyTable",
-              title: "Representative physical properties",
-              columns: ["Structure", "Temperature", "Typical H₂ density", "Indicative scale"],
-              rows: [
-                ["Molecular cloud", "10–30 K", "10²–10⁴ cm⁻³", "Few to tens of pc"],
-                ["Clump", "10–30 K", "10³–10⁵ cm⁻³", "~0.1–2 pc"],
-                ["Dense core", "~7–15 K", ">10⁵ cm⁻³", "≲0.1 pc"]
-              ],
-              note: "These are representative ranges, not universal boundaries. Values vary with environment, cloud definition and observational method."
+              title: "Clump",
+              scale: "~0.1–2 pc",
+              temperature: "~10–30 K",
+              density: "10³–10⁵ cm⁻³",
+              description: "A denser subregion within a cloud. A clump can contain several cores and may form a group or cluster of stars rather than a single object."
+            },
+            {
+              title: "Dense core",
+              scale: "≲0.1 pc",
+              temperature: "~7–15 K",
+              density: ">10⁵ cm⁻³",
+              description: "A compact, cold concentration of gas. Some cores are still starless (prestellar), while others already contain an embedded protostar. Gravitationally unstable cores can collapse further."
             }
-          ]
-        },
-        {
-          type: "callout",
-          title: "How are the structures traced?",
-          text: "Different tracers probe different density regimes. ¹³CO emission and dust extinction are commonly used to study molecular-cloud material; C¹⁸O and submillimetre dust emission help identify denser clumps; NH₃ emission and dust-continuum observations are useful for compact, dense cores. The choice of tracer affects which structures are detected."
+          ],
+          rangeNote: "These are representative values, not strict boundaries. Physical conditions overlap and vary with environment, geometry and the tracer used.",
+          tracerTitle: "How do we observe these structures?",
+          tracerIntro: "Different observations reveal different parts of the hierarchy. No single tracer identifies every scale equally well:",
+          tracers: [
+            { label: "¹²CO", text: "Maps widespread molecular gas and the larger cloud structure." },
+            { label: "¹³CO", text: "Traces molecular-cloud structure at somewhat higher column densities." },
+            { label: "C¹⁸O", text: "Helps identify denser clumps and concentrated gas." },
+            { label: "NH₃", text: "Probes cold, dense cores and can constrain their temperature." },
+            { label: "Dust", text: "Extinction and continuum emission trace the distribution of dense material." }
+          ],
+          bridgeTitle: "From dense cores to young stellar objects",
+          bridgeText: "When a dense core becomes gravitationally unstable, it can contract and form a central protostar. Infalling gas feeds the protostar through its surrounding envelope and disc, while outflows may carry material away. As the envelope is depleted and the disc evolves, the source becomes observable in different ways. The next section follows these early stages through the structure and infrared classification of young stellar objects (YSOs)."
         },
         {
           type: "reference",
-          text: "Representative cloud, clump and core properties are summarised in Mac Low & Klessen (2004), Reviews of Modern Physics, 76, 125.",
+          text: "For a review of the structure and physical processes in molecular clouds, see Mac Low & Klessen (2004), Reviews of Modern Physics, 76, 125.",
           label: "Read the review",
           url: "https://doi.org/10.1103/RevModPhys.76.125"
         }
