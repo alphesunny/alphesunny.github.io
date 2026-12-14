@@ -51,8 +51,8 @@ window.RESEARCH_PAGE_DATA = {
         {
           type: "cloudHierarchy",
           image: "assets/research/star-formation-page/cloud-clump-core.webp",
-          imageAlt: "Schematic hierarchy showing a molecular cloud containing clumps and smaller dense cores",
-          imageCaption: "Schematic illustration of the cloud–clump–core hierarchy. Size labels are indicative. Source note: user-supplied schematic; the original creator or publication credit was not shown on the slide.",
+          imageAlt: "Three connected zoom panels: a large blue-violet molecular cloud, an orange star-forming clump, and a compact glowing dense core, with dashed zoom guides and size labels",
+          imageCaption: "Conceptual digital artwork showing a hierarchical zoom from a molecular cloud to a clump and dense core; it is not an astronomical observation. The size ranges are indicative.",
           levels: [
             {
               title: "Molecular cloud",
@@ -77,17 +77,17 @@ window.RESEARCH_PAGE_DATA = {
             }
           ],
           rangeNote: "These are representative values, not strict boundaries. Physical conditions overlap and vary with environment, geometry and the tracer used.",
-          tracerTitle: "How do we observe these structures?",
-          tracerIntro: "Different observations reveal different parts of the hierarchy. No single tracer identifies every scale equally well:",
+          tracerTitle: "How do we trace clouds, clumps and cores?",
+          tracerIntro: "No single tracer reveals every part of a cloud. Their different optical depths and excitation conditions allow us to follow the gas from extended envelopes to dense, cold cores.",
           tracers: [
-            { label: "¹²CO", text: "Maps widespread molecular gas and the larger cloud structure." },
-            { label: "¹³CO", text: "Traces molecular-cloud structure at somewhat higher column densities." },
-            { label: "C¹⁸O", text: "Helps identify denser clumps and concentrated gas." },
-            { label: "NH₃", text: "Probes cold, dense cores and can constrain their temperature." },
-            { label: "Dust", text: "Extinction and continuum emission trace the distribution of dense material." }
+            { label: "¹²CO", text: "Bright and widespread, it maps the bulk molecular-cloud structure and its extended gas. It is often optically thick." },
+            { label: "¹³CO", text: "Usually less optically thick than ¹²CO, it probes larger gas columns and reveals more of the cloud's internal structure." },
+            { label: "C¹⁸O", text: "A weaker isotopologue that often highlights higher-column-density material in dense clumps and core-forming regions." },
+            { label: "NH₃", text: "Traces dense, cold gas. Ratios between its inversion transitions can be used to estimate the gas kinetic temperature." },
+            { label: "Dust continuum", text: "Thermal emission from dust at submillimetre wavelengths traces the column of material and helps identify dense clumps and cores." }
           ],
           bridgeTitle: "From dense cores to young stellar objects",
-          bridgeText: "When a dense core becomes gravitationally unstable, it can contract and form a central protostar. Infalling gas feeds the protostar through its surrounding envelope and disc, while outflows may carry material away. As the envelope is depleted and the disc evolves, the source becomes observable in different ways. The next section follows these early stages through the structure and infrared classification of young stellar objects (YSOs)."
+          bridgeText: "When a dense core becomes gravitationally unstable, its self-gravity can drive it to collapse. A central protostar then grows by drawing material from an infalling envelope and a rotating disc, while outflows may carry some material away. As the envelope is dispersed and the disc evolves, the young source changes its observable properties. The next section follows these early stages through the structure and infrared classification of young stellar objects (YSOs)."
         },
         {
           type: "reference",
