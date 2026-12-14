@@ -161,27 +161,28 @@
 
   function renderCloudHierarchy(item) {
     const image = safeUrl(item.image || "");
+    const levels = Array.isArray(item.levels) ? item.levels : [];
     const imageFigure = image ? `<figure class="cloud-hierarchy-figure">
-      <img src="${esc(image)}" alt="${esc(item.imageAlt || "Molecular cloud, clump and dense-core hierarchy")}" loading="lazy" decoding="async">
+      <div class="cloud-progression-image">
+        <img src="${esc(image)}" alt="${esc(item.imageAlt || "Three linked zoom panels showing a molecular cloud, a clump and a dense core, with indicative size scales")}" loading="lazy" decoding="async">
+      </div>
       ${item.imageCaption ? `<figcaption>${esc(item.imageCaption)}</figcaption>` : ""}
     </figure>` : "";
 
-    const levels = Array.isArray(item.levels) ? item.levels : [];
     const cards = levels.map((level, index) => `<article class="cloud-level-card">
       <div class="cloud-level-kicker">0${index + 1}</div>
       <h3>${esc(level.title || "")}</h3>
       <div class="cloud-level-metrics">
         ${level.temperature ? `<div class="cloud-metric"><span>Temperature</span><strong>${esc(level.temperature)}</strong></div>` : ""}
-        ${level.density ? `<div class="cloud-metric"><span>H₂ density</span><strong>${esc(level.density)}</strong></div>` : ""}
+        ${level.density ? `<div class="cloud-metric"><span>Typical H₂ density</span><strong>${esc(level.density)}</strong></div>` : ""}
       </div>
-      ${level.scale ? `<div class="cloud-level-scale"><span>Typical scale</span><strong>${esc(level.scale)}</strong></div>` : ""}
       ${level.description ? `<p>${esc(level.description)}</p>` : ""}
     </article>`).join("");
 
-    const tracers = (Array.isArray(item.tracers) ? item.tracers : []).map(tracer => `<div class="cloud-tracer-item">
+    const tracers = (Array.isArray(item.tracers) ? item.tracers : []).map(tracer => `<article class="cloud-tracer-item">
       <span class="cloud-tracer-label">${esc(tracer.label || "")}</span>
       <p>${esc(tracer.text || "")}</p>
-    </div>`).join("");
+    </article>`).join("");
 
     return `<div class="cloud-hierarchy-component">
       ${imageFigure}
