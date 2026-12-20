@@ -170,45 +170,6 @@ window.RESEARCH_PAGE_DATA = {
     },
 
     {
-      id: "sfr-sfe",
-      title: "Star Formation Rate and Star Formation Efficiency",
-      navLabel: "SFR & SFE",
-      headingOutsideCard: true,
-      textSize: "17px",
-      content: [
-        {
-          type: "paragraph",
-          text: "Star Formation Rate (SFR) and Star Formation Efficiency (SFE) describe different aspects of star formation. SFR measures how quickly gas is converted into stellar mass, whereas SFE measures what fraction of a gas reservoir has been converted into stars. One describes a rate over time; the other describes a fraction of the available material."
-        },
-        {
-          type: "figurePair",
-          figures: [
-            {
-              src: "assets/research/star-formation-page/sfr-stopwatch.webp",
-              alt: "Stopwatch cartoon with stars, representing the time-dependent rate of star formation",
-              title: "Star Formation Rate (SFR)",
-              text: "The amount of stellar mass formed per unit time. It is commonly expressed in solar masses per year.",
-              formula: "SFR = ΔM★ / Δt",
-              caption: "Source note: user-supplied cartoon; the original creator or publication credit was not shown in the source image."
-            },
-            {
-              src: "assets/research/star-formation-page/sfe-gas-reservoir.webp",
-              alt: "Gas-reservoir cartoon with stars, representing conversion of gas into stellar mass",
-              title: "Star Formation Efficiency (SFE)",
-              text: "The fraction of the combined stellar and gas mass that is in stars, using the cloud-scale definition adopted in this work.",
-              formula: "SFE = M★ / (M★ + Mgas)",
-              caption: "Source note: user-supplied cartoon; the original creator or publication credit was not shown in the source image."
-            }
-          ]
-        },
-        {
-          type: "paragraph",
-          text: "Together, SFR and SFE distinguish how rapidly a region is forming stars from how much of its available gas has already been converted into stellar mass. Their values depend on the spatial scale, the adopted timescale and the methods used to estimate the stellar and gas masses."
-        }
-      ]
-    },
-
-    {
       id: "summary",
       title: "From Gas to Stellar Populations",
       navLabel: "Summary",
