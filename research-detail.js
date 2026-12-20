@@ -142,6 +142,25 @@
   function renderFigurePair(item) {
     const figures = Array.isArray(item.figures) ? item.figures : [];
     if (!figures.length) return "";
+
+    // YSO-only presentation: headings above the figures and compact captions below.
+    // The default figurePair renderer remains unchanged for SFR/SFE and other sections.
+    if (item.variant === "heading-above") {
+      return `<div class="detail-figure-pair detail-figure-pair--heading-above">${figures.map(figure => {
+        const src = safeUrl(figure.src || "");
+        if (!src) return "";
+        const fit = figure.fit === "cover" ? "is-cover" : "is-contain";
+        const surface = figure.surface === "light" ? "is-light" : "is-dark";
+        return `<article class="detail-figure-card detail-figure-card--heading-above">
+          ${figure.title ? `<h3 class="detail-figure-heading">${esc(figure.title)}</h3>` : ""}
+          <figure class="detail-figure-card-image ${surface} ${fit}">
+            <img src="${esc(src)}" alt="${esc(figure.alt || figure.title || "Research figure")}" loading="lazy" decoding="async">
+            ${figure.caption ? `<figcaption>${esc(figure.caption)}</figcaption>` : ""}
+          </figure>
+        </article>`;
+      }).join("")}</div>`;
+    }
+
     return `<div class="detail-figure-pair">${figures.map(figure => {
       const src = safeUrl(figure.src || "");
       if (!src) return "";
@@ -157,6 +176,33 @@
         </div>
       </article>`;
     }).join("")}</div>`;
+  }
+
+  function renderYsoClassification(item) {
+    return `<section class="yso-classification-band">
+      ${item.title ? `<h3>${esc(item.title)}</h3>` : ""}
+      <p>${esc(item.text || "")}</p>
+    </section>`;
+  }
+
+  function renderYsoClassGrid(item) {
+    const classes = Array.isArray(item.classes) ? item.classes : [];
+    if (!classes.length) return "";
+    return `<section class="yso-class-section">
+      ${item.title ? `<h3 class="yso-class-section-heading">${esc(item.title)}</h3>` : ""}
+      <div class="yso-class-grid">${classes.map((entry, index) => {
+        const src = safeUrl(entry.src || "");
+        if (!src) return "";
+        const stage = Math.min(3, Math.max(0, index));
+        return `<article class="yso-class-card">
+          <img src="${esc(src)}" alt="${esc(entry.alt || entry.label || "YSO evolutionary stage")}" loading="lazy" decoding="async">
+          <div class="yso-class-copy">
+            <span class="yso-class-pill yso-class-pill--${stage}">${esc(entry.label || "")}</span>
+            <p>${esc(entry.text || "")}</p>
+          </div>
+        </article>`;
+      }).join("")}</div>
+    </section>`;
   }
 
   function renderCloudHierarchy(item) {
@@ -218,6 +264,8 @@
     if (type === "cloudHierarchy") return renderCloudHierarchy(item);
     if (type === "propertyTable") return renderPropertyTable(item);
     if (type === "figurePair") return renderFigurePair(item);
+    if (type === "ysoClassification") return renderYsoClassification(item);
+    if (type === "ysoClassGrid") return renderYsoClassGrid(item);
     if (type === "reference") {
       const url = safeUrl(item.url || "");
       const link = url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.label || "Read source")} ↗</a>` : "";
