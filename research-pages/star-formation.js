@@ -107,54 +107,64 @@ window.RESEARCH_PAGE_DATA = {
       content: [
         {
           type: "paragraph",
-          text: "Young Stellar Objects (YSOs) are stars in the early stages of formation and evolution. During the protostellar phase, the central object is still surrounded by material from its natal cloud. Gas can flow through an infalling envelope and a rotating disc, while outflows remove mass and angular momentum. As the envelope is depleted and the disc evolves, the observed infrared emission changes."
+          text: "Young Stellar Objects (YSOs) are stars in the early stages of formation. A YSO consists of a central protostar surrounded by a circumstellar disc of gas and dust, together with an extended envelope — a roughly spherical region of gas and dust that surrounds both the protostar and the disc. Bipolar cavities are also formed by outflows associated with the accretion process, which sweep material away along the protostar’s rotation axis."
         },
         {
           type: "figurePair",
+          variant: "heading-above",
           figures: [
             {
               src: "assets/research/star-formation-page/protostar-structure.webp",
-              alt: "Embedded protostar with infalling outer envelope, pseudo-disc and rotating inner disc",
-              title: "Structure of an embedded protostar",
-              text: "A protostar is surrounded by an infalling envelope and a rotating disc. The central object gains mass as material moves inward.",
-              caption: "Figure credit: MTA CSFK."
+              alt: "Illustrated protostellar system showing a central protostar, circumstellar disc, surrounding envelope and bipolar outflow cavities",
+              title: "Structure of a protostellar system",
+              fit: "cover",
+              surface: "dark",
+              caption: "Schematic view of a protostellar system showing the protostar, circumstellar disc, envelope and bipolar cavities (outflows)."
             },
             {
               src: "assets/research/star-formation-page/yso-classification.webp",
-              alt: "YSO evolutionary classification showing Class 0, I, II and III SED shapes alongside schematic circumstellar structures",
-              title: "Evolutionary classes and SEDs",
-              text: "The figure combines representative infrared spectral-energy-distribution shapes with schematic changes in the circumstellar environment. The written physical-property column from the original slide has been excluded.",
-              caption: "Figure credit: A. Maeder."
+              alt: "YSO evolutionary-stage schematic showing Class 0, I, II and III spectral energy distributions and circumstellar structures",
+              title: "YSO evolutionary-stage schematic",
+              fit: "contain",
+              surface: "light",
+              caption: "Schematic view of the YSO evolutionary stages (Class 0–III), with typical spectral energy distributions (left) and corresponding structures (right). Credit: Adapted from A. Maeder."
             }
           ]
         },
         {
-          type: "paragraph",
-          text: "A widely used observational scheme groups YSOs by the slope of their infrared spectral energy distribution (SED). The spectral index is commonly written as α = d log(λFλ) / d log(λ). The SED classes broadly trace the changing contribution of an infalling envelope and circumstellar disc, although extinction, inclination and wavelength coverage can affect the measured slope."
+          type: "ysoClassification",
+          title: "Classification of YSOs",
+          text: "A protostar is surrounded by a circumstellar disc and an envelope. The material in the disc is cooler than the protostar and therefore emits more strongly at longer wavelengths, producing an infrared (IR) excess. As material in the disc and envelope is gradually depleted, this excess decreases. The changing infrared emission is used to classify YSOs into different evolutionary classes. The infrared excess is particularly prominent over the wavelength range of approximately 2–20 μm."
         },
         {
-          type: "propertyTable",
-          title: "Infrared SED classification",
-          columns: ["Class", "Typical spectral index", "Physical interpretation"],
-          rows: [
-            ["Class 0", "Earliest embedded stage", "Deeply embedded protostar; envelope-dominated emission."],
-            ["Class I", "α ≥ +0.3", "Protostar with a substantial infalling envelope."],
-            ["Flat spectrum", "−0.3 ≤ α < +0.3", "Intermediate SED between the envelope-dominated and disc-dominated stages."],
-            ["Class II", "−1.6 ≤ α < −0.3", "Pre-main-sequence star with a prominent circumstellar disc."],
-            ["Class III", "α < −1.6", "Weak infrared excess; the disc is greatly depleted or dispersed."]
-          ],
-          note: "Class 0 is an earlier protostellar stage identified through its embedded nature and submillimetre properties; it is not assigned using the same infrared-slope boundary as Classes I–III. Flat-spectrum sources are commonly included as an intermediate category."
-        },
-        {
-          type: "callout",
-          title: "An observational classification",
-          text: "YSO classes are empirical categories based on the shape of the observed SED. They are related to evolutionary stages, but they are not exact age measurements for individual objects."
-        },
-        {
-          type: "reference",
-          text: "The infrared SED classification builds on Lada (1987) and the scheme refined by Greene et al. (1994).",
-          label: "Example overview of the class definitions",
-          url: "https://iopscience.iop.org/article/10.3847/1538-4357/abee73"
+          type: "ysoClassGrid",
+          title: "YSO Classes",
+          classes: [
+            {
+              label: "Class 0",
+              src: "assets/research/star-formation-page/yso-class-0.webp",
+              alt: "Deeply embedded protostar surrounded by a dense glowing envelope",
+              text: "The earliest, deeply embedded stage, with a massive infalling envelope and a strong infrared excess."
+            },
+            {
+              label: "Class I",
+              src: "assets/research/star-formation-page/yso-class-1.webp",
+              alt: "Accreting protostar with a circumstellar disc and bipolar outflow",
+              text: "An accreting protostar with both a disc and a substantial residual envelope; infrared excess remains prominent."
+            },
+            {
+              label: "Class II",
+              src: "assets/research/star-formation-page/yso-class-2.webp",
+              alt: "Young star surrounded by a prominent luminous circumstellar disc",
+              text: "A more evolved young star with a prominent circumstellar disc (T Tauri-like) and a reduced envelope; moderate infrared excess."
+            },
+            {
+              label: "Class III",
+              src: "assets/research/star-formation-page/yso-class-3.webp",
+              alt: "Young star with little or no remaining circumstellar disc",
+              text: "A later stage with little or no envelope and a weak or absent disc; minimal infrared excess."
+            }
+          ]
         }
       ]
     },
