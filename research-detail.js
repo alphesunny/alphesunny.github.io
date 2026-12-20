@@ -195,9 +195,9 @@
         if (!src) return "";
         const stage = Math.min(3, Math.max(0, index));
         return `<article class="yso-class-card">
+          <span class="yso-class-pill yso-class-pill--${stage}">${esc(entry.label || "")}</span>
           <img src="${esc(src)}" alt="${esc(entry.alt || entry.label || "YSO evolutionary stage")}" loading="lazy" decoding="async">
           <div class="yso-class-copy">
-            <span class="yso-class-pill yso-class-pill--${stage}">${esc(entry.label || "")}</span>
             <p>${esc(entry.text || "")}</p>
           </div>
         </article>`;

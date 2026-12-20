@@ -2280,6 +2280,10 @@ button { font: inherit; }
   object-fit: cover;
   background: #080713;
 }
+.detail-figure-card--heading-above .detail-figure-card-image.is-dark.is-contain img {
+  object-fit: contain;
+  background: #080713;
+}
 .detail-figure-card--heading-above .detail-figure-card-image.is-light img {
   object-fit: contain;
   background: #fff;
@@ -2333,32 +2337,33 @@ button { font: inherit; }
   gap: 13px;
 }
 .yso-class-card {
-  display: grid;
-  grid-template-columns: minmax(88px, .82fr) minmax(0, 1.18fr);
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   min-width: 0;
-  padding: 12px;
+  min-height: 350px;
+  padding: 15px 15px 17px;
   border: 1px solid rgba(181,108,255,.42);
   border-radius: 16px;
   background: linear-gradient(145deg, rgba(39,27,64,.82), rgba(13,12,30,.9));
 }
 .yso-class-card > img {
   display: block;
-  width: 100%;
-  height: clamp(128px, 12vw, 170px);
-  object-fit: cover;
+  width: min(100%, 220px);
+  height: 165px;
+  margin: 1px auto 13px;
+  object-fit: contain;
   border: 1px solid rgba(213,166,255,.52);
   border-radius: 12px;
   background: #080713;
 }
-.yso-class-copy { min-width: 0; }
+.yso-class-copy { width: 100%; min-width: 0; }
 .yso-class-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 35px;
-  margin-bottom: 8px;
+  margin: 0 auto 11px;
   padding: 4px 13px;
   border: 1px solid currentColor;
   border-radius: 12px;
@@ -2374,8 +2379,9 @@ button { font: inherit; }
 .yso-class-copy p {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.58;
+  text-align: left;
 }
 .light-mode .detail-figure-card--heading-above { background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(246,240,253,.96)); }
 .light-mode .detail-figure-heading,
@@ -2395,7 +2401,7 @@ button { font: inherit; }
 }
 @media (max-width: 560px) {
   .yso-class-grid { grid-template-columns: 1fr; }
-  .yso-class-card { grid-template-columns: 112px minmax(0, 1fr); }
-  .yso-class-card > img { height: 132px; }
+  .yso-class-card { min-height: 0; }
+  .yso-class-card > img { height: 155px; }
   .yso-class-pill { font-size: 14px; }
 }
