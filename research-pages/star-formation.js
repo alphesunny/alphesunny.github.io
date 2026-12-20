@@ -117,7 +117,7 @@ window.RESEARCH_PAGE_DATA = {
               src: "assets/research/star-formation-page/protostar-structure.webp",
               alt: "Illustrated protostellar system showing a central protostar, circumstellar disc, surrounding envelope and bipolar outflow cavities",
               title: "Structure of a protostellar system",
-              fit: "cover",
+              fit: "contain",
               surface: "dark",
               caption: "Schematic view of a protostellar system showing the protostar, circumstellar disc, envelope and bipolar cavities (outflows)."
             },
