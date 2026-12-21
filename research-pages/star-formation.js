@@ -89,12 +89,6 @@ window.RESEARCH_PAGE_DATA = {
           bridgeTitle: "From dense cores to young stellar objects",
           bridgeText: "When a dense core becomes gravitationally unstable, its self-gravity can drive it to collapse. A central protostar then grows by drawing material from an infalling envelope and a rotating disc, while outflows may carry some material away. As the envelope is dispersed and the disc evolves, the young source changes its observable properties. The next section follows these early stages through the structure and infrared classification of young stellar objects (YSOs)."
         },
-        {
-          type: "reference",
-          text: "",
-          label: "",
-          url: ""
-        }
       ]
     },
 
