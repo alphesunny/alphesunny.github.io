@@ -52,7 +52,7 @@ window.RESEARCH_PAGE_DATA = {
           type: "cloudHierarchy",
           image: "assets/research/star-formation-page/cloud-clump-core.webp",
           imageAlt: "Three connected zoom panels: a large blue-violet molecular cloud, an orange star-forming clump, and a compact glowing dense core, with dashed zoom guides and size labels",
-          imageCaption: "Conceptual digital artwork showing a hierarchical zoom from a molecular cloud to a clump and dense core; it is not an astronomical observation. The size ranges are indicative.",
+          imageCaption: "",
           levels: [
             {
               title: "Molecular cloud",
@@ -76,7 +76,7 @@ window.RESEARCH_PAGE_DATA = {
               description: "A compact, cold concentration of gas. Some cores are still starless (prestellar), while others already contain an embedded protostar. Gravitationally unstable cores can collapse further."
             }
           ],
-          rangeNote: "These are representative values, not strict boundaries. Physical conditions overlap and vary with environment, geometry and the tracer used.",
+          rangeNote: "",
           tracerTitle: "How do we trace clouds, clumps and cores?",
           tracerIntro: "No single tracer reveals every part of a cloud. Their different optical depths and excitation conditions allow us to follow the gas from extended envelopes to dense, cold cores.",
           tracers: [
@@ -91,9 +91,9 @@ window.RESEARCH_PAGE_DATA = {
         },
         {
           type: "reference",
-          text: "For a review of the structure and physical processes in molecular clouds, see Mac Low & Klessen (2004), Reviews of Modern Physics, 76, 125.",
-          label: "Read the review",
-          url: "https://doi.org/10.1103/RevModPhys.76.125"
+          text: "",
+          label: "",
+          url: ""
         }
       ]
     },
