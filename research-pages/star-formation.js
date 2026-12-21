@@ -121,7 +121,7 @@ window.RESEARCH_PAGE_DATA = {
               title: "YSO evolutionary-stage schematic",
               fit: "contain",
               surface: "light",
-              caption: "Schematic view of the YSO evolutionary stages (Class 0–III), with typical spectral energy distributions (left) and corresponding structures (right). Credit: Adapted from A. Maeder."
+              caption: "Schematic view of the YSO evolutionary stages (Class 0–III), with typical spectral energy distributions (left) and corresponding structures (right). Credit: James Newland."
             }
           ]
         },
