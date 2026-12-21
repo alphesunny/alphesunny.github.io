@@ -8,7 +8,7 @@
 window.RESEARCH_PAGE_DATA = {
   eyebrow: "STELLAR BIRTH IN GALAXIES",
   title: "Star Formation",
-  subtitle: "MOLECULAR CLOUDS · GRAVITATIONAL COLLAPSE · YSOs · STAR FORMATION EFFICIENCY",
+  subtitle: "MOLECULAR CLOUDS · GRAVITATIONAL COLLAPSE · YSO · STARS",
   intro: "Stars are born within galaxies through the gravitational collapse of cold and dense molecular clouds. From the formation of protostars to the ignition of nuclear fusion, this process transforms interstellar gas into new generations of stars.",
   heroImage: "assets/research/star-formation-page/star-formation-hero.webp",
   heroImageAlt: "Illustrative stellar nursery with glowing gas, dust pillars and young stars",
@@ -17,7 +17,7 @@ window.RESEARCH_PAGE_DATA = {
   blocks: [
     {
       id: "overview",
-      title: "From Molecular Clouds to Main-Sequence Stars",
+      title: "Overview: From Molecular Clouds to Main-Sequence Stars",
       navLabel: "Overview",
       headingOutsideCard: true,
       textSize: "17px",
@@ -94,7 +94,7 @@ window.RESEARCH_PAGE_DATA = {
 
     {
       id: "ysos",
-      title: "Young Stellar Objects (YSOs) and Their Classification",
+      title: "Young Stellar Objects and Their Classification",
       navLabel: "YSOs",
       headingOutsideCard: true,
       textSize: "17px",
@@ -165,7 +165,7 @@ window.RESEARCH_PAGE_DATA = {
 
     {
       id: "summary",
-      title: "From Gas to Stellar Populations",
+      title: "Summary: From Gas to Stellar Populations",
       navLabel: "Summary",
       headingOutsideCard: true,
       textSize: "17px",
