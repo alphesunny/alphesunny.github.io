@@ -12,7 +12,7 @@ window.RESEARCH_PAGE_DATA = {
   intro: "Stars are born within galaxies through the gravitational collapse of cold and dense molecular clouds. From the formation of protostars to the ignition of nuclear fusion, this process transforms interstellar gas into new generations of stars.",
   heroImage: "assets/research/star-formation-page/star-formation-hero.webp",
   heroImageAlt: "Illustrative stellar nursery with glowing gas, dust pillars and young stars",
-  heroImageCaption: "Illustrative artwork created for this research page; it is not a telescope observation.",
+  heroImageCaption: "",
 
   blocks: [
     {
