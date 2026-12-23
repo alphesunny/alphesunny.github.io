@@ -59,27 +59,74 @@ window.RESEARCH_PAGE_DATA = {
       content: [
         {
           type: "paragraph",
-          text: "The molecular gas analysis uses the FOREST Unbiased Galactic-plane Imaging survey with the Nobeyama 45 m telescope (FUGIN). The survey provides complementary views of the molecular material through the ¹²CO, ¹³CO and C¹⁸O rotational transitions."
+          text: "The analysis combines molecular-line CO surveys with infrared observations used to identify and characterise young stellar objects. FUGIN data from the Nobeyama 45-m telescope provide ¹²CO, ¹³CO and C¹⁸O maps, while ThrUMMS observations from the Mopra 22-m telescope extend the molecular-line coverage across the inner Galactic plane. Infrared survey data provide complementary information on the young stellar population."
         },
         {
-          type: "propertyTable",
-          title: "FUGIN observations and cloud sample",
-          columns: ["Parameter", "Value"],
-          rows: [
-            ["Molecular-line data", "¹²CO, ¹³CO and C¹⁸O"],
-            ["Galactic longitude coverage", "10° < l < 50°"],
-            ["Angular resolution", "20 arcsec"],
-            ["Velocity resolution", "1.3 km s⁻¹"],
-            ["Number of cloud regions", "46"],
-            ["Cloud distances", "1.1–14.4 kpc"],
-            ["Galactocentric radii", "3.1–10.7 kpc"]
+          type: "observingFacilities",
+          infraredTitle: "Infrared surveys",
+          infraredSubtitle: "Multi-wavelength data used to identify and characterise young stellar populations",
+          infrared: [
+            {
+              name: "Spitzer",
+              dataset: "GLIMPSE / MIPSGAL",
+              src: "assets/research/milky-way-molecular-clouds/spitzer.webp",
+              alt: "Illustrative Spitzer space telescope artwork"
+            },
+            {
+              name: "WISE",
+              dataset: "All-sky infrared survey",
+              src: "assets/research/milky-way-molecular-clouds/wise.webp",
+              alt: "Illustrative WISE space telescope artwork"
+            },
+            {
+              name: "2MASS",
+              dataset: "J, H, Ks near-infrared bands",
+              src: "assets/research/milky-way-molecular-clouds/2mass.webp",
+              alt: "Illustrative 2MASS observatory artwork"
+            },
+            {
+              name: "Herschel",
+              dataset: "Hi-GAL",
+              src: "assets/research/milky-way-molecular-clouds/herschel.webp",
+              alt: "Illustrative Herschel space observatory artwork"
+            },
+            {
+              name: "AKARI",
+              dataset: "IRC / infrared all-sky survey",
+              src: "assets/research/milky-way-molecular-clouds/akari.webp",
+              alt: "Illustrative AKARI space telescope artwork"
+            }
           ],
-          note: "The sample consists of molecular cloud regions associated with H II region positions. Distances and Galactocentric radii refer to the updated sample used in the analysis."
-        },
-        {
-          type: "callout",
-          title: "Why multiple CO transitions?",
-          text: "The different isotopologues provide complementary information about the molecular gas. ¹²CO traces the more extended and optically thick emission, while ¹³CO and C¹⁸O help characterise the denser molecular material and estimate cloud properties."
+          coTitle: "Molecular-line CO surveys",
+          coSubtitle: "Mapping the molecular gas and cloud structure",
+          coSurveys: [
+            {
+              name: "FUGIN · Nobeyama 45-m",
+              dataset: "¹²CO, ¹³CO and C¹⁸O",
+              note: "FOREST Unbiased Galactic-plane Imaging survey",
+              src: "assets/research/milky-way-molecular-clouds/fugin-nobeyama-45m.webp",
+              alt: "Illustrative Nobeyama 45-m radio telescope artwork"
+            },
+            {
+              name: "ThrUMMS · Mopra 22-m",
+              dataset: "Three-mm molecular-line survey",
+              note: "The Three-mm Ultimate Mopra Milky Way Survey",
+              src: "assets/research/milky-way-molecular-clouds/thrummms-mopra-22m.webp",
+              alt: "Illustrative Mopra 22-m radio telescope artwork"
+            }
+          ],
+          sampleTitle: "Cloud sample",
+          sampleSubtitle: "Selected molecular clouds in the inner Galactic plane",
+          metrics: [
+            { label: "Sample size", value: "46 regions", note: "Molecular clouds" },
+            { label: "Heliocentric distance", value: "1.1–14.4 kpc" },
+            { label: "Galactocentric radius", value: "3.1–10.7 kpc", note: "Rgal" },
+            { label: "Longitude coverage", value: "0°–50° · 300°–360°", note: "Inner Galactic plane" }
+          ],
+          map: "assets/research/milky-way-molecular-clouds/galactic-cloud-sample.webp",
+          mapAlt: "Galactic-coordinate map showing the positions of the 46 selected molecular cloud regions in the Milky Way",
+          mapCaption: "Spatial distribution of the 46 molecular cloud regions (green circles) in the Milky Way. The selected sample lies in the inner Galactic plane and covers the longitude intervals l = 0°–50° and l = 300°–360°.",
+          imageNote: "The facility pictures are illustrative artwork rather than official observatory photographs."
         }
       ]
     },
