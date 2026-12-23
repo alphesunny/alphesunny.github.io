@@ -245,6 +245,58 @@
     </div>`;
   }
 
+  function renderObservingFacilities(item) {
+    const asset = (value) => safeUrl(value || "");
+    const infrared = Array.isArray(item.infrared) ? item.infrared : [];
+    const coSurveys = Array.isArray(item.coSurveys) ? item.coSurveys : [];
+    const metrics = Array.isArray(item.metrics) ? item.metrics : [];
+    const infraredCards = infrared.map(entry => {
+      const src = asset(entry.src);
+      if (!src) return "";
+      return `<article class="mw-facility-card">
+        <img src="${esc(src)}" alt="${esc(entry.alt || `${entry.name || "Infrared survey"} illustrative facility image`)}" loading="lazy" decoding="async">
+        <div class="mw-facility-card-copy"><h4>${esc(entry.name || "")}</h4><p>${esc(entry.dataset || "")}</p></div>
+      </article>`;
+    }).join("");
+    const coCards = coSurveys.map(entry => {
+      const src = asset(entry.src);
+      if (!src) return "";
+      return `<article class="mw-co-card">
+        <img src="${esc(src)}" alt="${esc(entry.alt || `${entry.name || "Molecular-line survey"} illustrative radio telescope image`)}" loading="lazy" decoding="async">
+        <div class="mw-co-card-copy"><h4>${esc(entry.name || "")}</h4><p>${esc(entry.dataset || "")}</p>${entry.note ? `<small>${esc(entry.note)}</small>` : ""}</div>
+      </article>`;
+    }).join("");
+    const metricCards = metrics.map(entry => `<article class="mw-sample-metric">
+      <span>${esc(entry.label || "")}</span><strong>${esc(entry.value || "")}</strong>${entry.note ? `<small>${esc(entry.note)}</small>` : ""}
+    </article>`).join("");
+    const mapSrc = asset(item.map);
+    const mapFigure = mapSrc ? `<figure class="mw-galactic-map">
+      <img src="${esc(mapSrc)}" alt="${esc(item.mapAlt || "Galactic-coordinate map showing the 46 selected molecular cloud regions in the Milky Way")}" loading="lazy" decoding="async">
+      ${item.mapCaption ? `<figcaption><span>Figure</span>${esc(item.mapCaption)}</figcaption>` : ""}
+    </figure>` : "";
+
+    return `<section class="mw-observing-facilities">
+      <section class="mw-survey-panel mw-infrared-panel">
+        <div class="mw-survey-heading"><div><h3>${esc(item.infraredTitle || "Infrared surveys")}</h3><p>${esc(item.infraredSubtitle || "Tracing embedded star formation and young stellar objects")}</p></div></div>
+        <div class="mw-infrared-grid">${infraredCards}</div>
+      </section>
+      <div class="mw-observing-lower">
+        <div class="mw-observing-left">
+          <section class="mw-survey-panel mw-co-panel">
+            <div class="mw-survey-heading"><div><h3>${esc(item.coTitle || "Molecular-line CO surveys")}</h3><p>${esc(item.coSubtitle || "Mapping molecular gas and cloud structure")}</p></div></div>
+            <div class="mw-co-grid">${coCards}</div>
+          </section>
+          <section class="mw-survey-panel mw-sample-panel">
+            <div class="mw-survey-heading"><div><h3>${esc(item.sampleTitle || "Sample")}</h3><p>${esc(item.sampleSubtitle || "Selected molecular cloud regions in the inner Galactic plane")}</p></div></div>
+            <div class="mw-sample-metrics">${metricCards}</div>
+          </section>
+        </div>
+        ${mapFigure}
+      </div>
+      ${item.imageNote ? `<p class="mw-image-note">${esc(item.imageNote)}</p>` : ""}
+    </section>`;
+  }
+
   function renderContentItem(item) {
     if (!item || typeof item !== "object") return "";
     const type = item.type || "paragraph";
@@ -262,6 +314,7 @@
       return `<div class="detail-split-layout" style="--detail-split-ratio:${esc(ratio)}">${columns.map(col => `<div class="detail-split-column">${(Array.isArray(col) ? col : []).map(renderContentItem).join("")}</div>`).join("")}</div>`;
     }
     if (type === "cloudHierarchy") return renderCloudHierarchy(item);
+    if (type === "observingFacilities") return renderObservingFacilities(item);
     if (type === "propertyTable") return renderPropertyTable(item);
     if (type === "figurePair") return renderFigurePair(item);
     if (type === "ysoClassification") return renderYsoClassification(item);
