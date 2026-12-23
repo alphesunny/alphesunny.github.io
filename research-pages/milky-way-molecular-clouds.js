@@ -140,7 +140,7 @@ window.RESEARCH_PAGE_DATA = {
       content: [
         {
           type: "paragraph",
-          text: "The analysis proceeds from the identification of molecular cloud emission to the estimation of gas and stellar properties, followed by a comparison of the resulting quantities across the cloud sample."
+          text: "Our methodology has two complementary parts: identifying molecular clouds and defining their boundaries from ¹³CO emission, and characterising the young stellar population associated with those clouds using infrared photometry. The resulting cloud gas masses and YSO stellar masses are carried forward to the Results section for the cloud-scale analysis."
         },
         {
           type: "split",
@@ -149,35 +149,39 @@ window.RESEARCH_PAGE_DATA = {
             {
               type: "callout",
               title: "Cloud selection and boundaries",
-              text: "H II region positions are adopted as cloud centres. A Gaussian is fitted to the ¹³CO spectrum in a 20′ × 20′ region, and the velocity interval within ±3σ is used to construct the moment-0 map. The cloud boundary is defined using a 3σ contour above the background level."
-            },
-            {
-              type: "callout",
-              title: "Molecular gas properties",
-              text: "The excitation temperature is estimated from the ¹²CO peak brightness temperature. The ¹³CO data are then used to derive LTE column densities and molecular cloud masses, using the adopted conversion prescription in the study."
+              text: "Molecular-cloud regions are selected around H II region centres from Anderson et al. (2014). For each target, the ¹³CO spectrum is extracted from a 20′ × 20′ region and fitted with a Gaussian to determine the systemic velocity and velocity dispersion. The velocity interval within ±3σ of the fitted component is integrated to construct the moment-0 (integrated-intensity) map. The cloud boundary is then defined by a 3σ contour above the local background RMS, enclosing the significant ¹³CO emission associated with the cloud. The resulting cloud mask and ¹³CO-derived column density are used to estimate the molecular gas mass."
             }
           ],
           right: [
             {
               type: "callout",
               title: "Young stellar population",
-              text: "YSO candidates are selected using Spitzer GLIMPSE/IRAC, MIPS 24 μm and 2MASS JHK data, following the selection criteria of Gutermuth et al. (2009). A Kroupa initial mass function is used to estimate the stellar population properties."
-            },
-            {
-              type: "callout",
-              title: "Star formation metrics",
-              text: "The total stellar mass is used to estimate the star formation rate over an adopted timescale of 3 Myr. Cloud-scale star formation efficiency is calculated as the ratio of YSO mass to the sum of YSO and cloud masses."
+              text: "Young stellar object (YSO) candidates are identified using Spitzer GLIMPSE/IRAC, MIPSGAL 24 μm and 2MASS JHK photometry, following the selection criteria of Gutermuth et al. (2009). The multi-band infrared data are used to identify the young stellar population associated with each selected cloud region. The stellar mass of the YSO population is estimated by adopting a Kroupa initial mass function over 0.08–50 M⊙, with a mean stellar mass of 0.41 M⊙. This provides the stellar-mass estimate associated with each cloud for the subsequent analysis."
             }
           ]
         },
         {
           type: "callout",
-          title: "From measurements to scaling relations",
-          text: "For each cloud, the derived gas and stellar quantities are combined to investigate relations between star formation rate, gas surface density, cloud mass and star formation efficiency."
+          title: "Examples of cloud identification",
+          text: "The two figures illustrate the steps from fitting the ¹³CO spectrum to defining the cloud region and examining its H₂ column-density distribution."
+        },
+        {
+          type: "figurePair",
+          figures: [
+            {
+              src: "assets/research/milky-way-molecular-clouds/methodology-13co-spectrum.webp",
+              alt: "Observed ¹³CO spectrum with the fitted Gaussian component overlaid",
+              caption: "(a) Observed ¹³CO spectrum (black) and Gaussian fit (blue dashed), used to determine the cloud velocity interval."
+            },
+            {
+              src: "assets/research/milky-way-molecular-clouds/methodology-cloud-boundary-column-density.webp",
+              alt: "Cloud and background regions with the corresponding H₂ column-density map",
+              caption: "(b) Example of the cloud and background regions used to define the cloud boundary, with the corresponding H₂ column-density distribution."
+            }
+          ]
         }
       ]
     },
-
     {
       id: "results",
       title: "Results and Scaling Relations",
