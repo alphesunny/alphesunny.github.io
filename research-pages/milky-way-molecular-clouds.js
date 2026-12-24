@@ -171,14 +171,21 @@ window.RESEARCH_PAGE_DATA = {
             {
               src: "assets/research/milky-way-molecular-clouds/methodology-13co-spectrum.webp",
               alt: "Observed ¹³CO spectrum with the fitted Gaussian component overlaid",
-              caption: "(a) Observed ¹³CO spectrum (black) and Gaussian fit (blue dashed), used to determine the cloud velocity interval."
+              title: "(a) ¹³CO spectrum and Gaussian fit",
+              text: "The observed spectrum is shown in black and the fitted Gaussian component in blue dashed lines. The fitted velocity range is used to construct the cloud's integrated-intensity map."
             },
             {
               src: "assets/research/milky-way-molecular-clouds/methodology-cloud-boundary-column-density.webp",
               alt: "Cloud and background regions with the corresponding H₂ column-density map",
-              caption: "(b) Example of the cloud and background regions used to define the cloud boundary, with the corresponding H₂ column-density distribution."
+              title: "(b) Cloud boundary and H₂ column density",
+              text: "The selected cloud and local background regions are marked on the integrated-intensity map. The right-hand panel shows the corresponding H₂ column-density distribution within the cloud boundary."
             }
           ]
+        },
+        {
+          type: "callout",
+          title: "From cloud and stellar masses to the Results",
+          text: "The identified cloud regions and their ¹³CO-derived column densities are used to estimate the molecular gas mass of each cloud. Independently, the selected YSO population is used to estimate the associated stellar mass by adopting a Kroupa initial mass function. These cloud gas masses and YSO stellar masses form the basis for the gas–star formation comparisons and scaling relations presented in the Results section."
         }
       ]
     },
