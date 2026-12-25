@@ -145,6 +145,30 @@
     </div>`;
   }
 
+  function renderPublicationCard(item) {
+    const apjUrl = safeUrl(item.apjUrl || "");
+    const pdfUrl = safeUrl(item.pdfUrl || "");
+    const doiUrl = item.doi ? safeUrl(`https://doi.org/${String(item.doi).replace(/^https?:\/\/(dx\.)?doi\.org\//i, "")}`) : "";
+    const doi = item.doi
+      ? `<p class="detail-publication-doi">DOI: ${doiUrl ? `<a href="${esc(doiUrl)}" target="_blank" rel="noopener noreferrer">${esc(String(item.doi).replace(/^https?:\/\/(dx\.)?doi\.org\//i, ""))}</a>` : esc(item.doi)}</p>`
+      : "";
+    const apjButton = apjUrl
+      ? `<a class="detail-publication-button detail-publication-button--primary" href="${esc(apjUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg><span>View on ApJ</span></a>`
+      : "";
+    const pdfButton = pdfUrl
+      ? `<a class="detail-publication-button" href="${esc(pdfUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8l4 4V21H6z"/><path d="M14 2.8v4h4M8.5 13h7M8.5 16.5h7"/></svg><span>PDF</span></a>`
+      : "";
+
+    return `<article class="detail-publication-content">
+      <span class="detail-publication-label">${esc(item.label || "JOURNAL ARTICLE")}</span>
+      ${item.title ? `<h3>${esc(item.title)}</h3>` : ""}
+      ${item.authors ? `<p class="detail-publication-authors">${esc(item.authors)}</p>` : ""}
+      ${item.journal ? `<p class="detail-publication-journal">${esc(item.journal)}</p>` : ""}
+      ${doi}
+      ${(apjButton || pdfButton) ? `<div class="detail-publication-actions">${apjButton}${pdfButton}</div>` : ""}
+    </article>`;
+  }
+
   function renderFigurePair(item) {
     const figures = Array.isArray(item.figures) ? item.figures : [];
     if (!figures.length) return "";
@@ -322,6 +346,7 @@
     if (type === "cloudHierarchy") return renderCloudHierarchy(item);
     if (type === "observingFacilities") return renderObservingFacilities(item);
     if (type === "propertyTable") return renderPropertyTable(item);
+    if (type === "publicationCard") return renderPublicationCard(item);
     if (type === "figurePair") return renderFigurePair(item);
     if (type === "ysoClassification") return renderYsoClassification(item);
     if (type === "ysoClassGrid") return renderYsoClassGrid(item);
@@ -352,9 +377,10 @@
     const heading = block.title ? `<h2 class="detail-section-heading">${esc(block.title)}</h2>` : "";
     const prose = `<div class="detail-prose">${content}${links}</div>`;
     if (block.headingOutsideCard) {
+      const cardClass = block.cardClass && /^[a-z0-9_-]+$/i.test(block.cardClass) ? ` ${esc(block.cardClass)}` : "";
       return `<section class="detail-section-wrap detail-heading-outside" id="${esc(id)}" data-detail-section>
         ${heading}
-        <div class="detail-section-card" ${textStyle}>${prose}</div>
+        <div class="detail-section-card${cardClass}" ${textStyle}>${prose}</div>
       </section>`;
     }
     return `<section class="detail-section-card" id="${esc(id)}" data-detail-section ${textStyle}>
