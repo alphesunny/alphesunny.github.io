@@ -223,6 +223,7 @@ window.RESEARCH_PAGE_DATA = {
         },
         {
           type: "propertyTable",
+          responsive: true,
           title: "Table 3 — Summary of ODR fits and correlation analysis",
           columns: ["Variables (y)", "Variables (x)", "Slope N", "Intercept b", "Pearson r (p)", "Spearman ρ (p)"],
           rows: [
@@ -267,6 +268,26 @@ window.RESEARCH_PAGE_DATA = {
           type: "callout",
           title: "A cloud-scale perspective",
           text: "Individual molecular clouds provide a bridge between the structure of the interstellar medium and the young stellar populations formed within it."
+        }
+      ]
+    },
+    {
+      id: "publication",
+      title: "Corresponding Publication",
+      navLabel: "Publication",
+      headingOutsideCard: true,
+      cardClass: "detail-publication-section-card",
+      textSize: "16px",
+      content: [
+        {
+          type: "publicationCard",
+          label: "JOURNAL ARTICLE",
+          title: "Cloud-scale Star Formation and Gas Scaling Relations in the Milky Way",
+          authors: "Alphesunny Sarkar, Tapas Baug, Ariful Hoque, Suchetana Chatterjee, and Chayan Mondal",
+          journal: "The Astrophysical Journal, 1008, 255 (2026)",
+          doi: "10.3847/1538-4357/ae946b",
+          apjUrl: "https://iopscience.iop.org/article/10.3847/1538-4357/ae946b/meta",
+          pdfUrl: "https://iopscience.iop.org/article/10.3847/1538-4357/ae946b/pdf"
         }
       ]
     }
