@@ -6,6 +6,12 @@
   const esc = (value = "") => String(value).replace(/[&<>"']/g, ch => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[ch]));
+  // Escape supplied text while permitting only bare sub/sup tags for mathematical notation.
+  // Attributes and all other HTML remain escaped, so user content cannot inject markup.
+  const escInline = (value = "") => esc(value).replace(
+    /&lt;(\/)?(sub|sup)&gt;/gi,
+    (match, closing, tag) => `<${closing || ""}${tag.toLowerCase()}>`
+  );
   const safeUrl = (value = "") => {
     const url = String(value).trim();
     if (/^(https?:|mailto:|tel:)/i.test(url)) return url;
@@ -109,7 +115,7 @@
   }
 
   function renderParagraph(text) {
-    return `<p>${esc(text || "")}</p>`;
+    return `<p>${escInline(text || "")}</p>`;
   }
 
   function renderImage(item, extraClass = "") {
@@ -118,7 +124,7 @@
     const align = ["left", "right", "center", "full"].includes(item.align) ? item.align : "center";
     const width = Number.isInteger(item.width) && item.width > 0 ? ` width="${item.width}"` : "";
     const height = Number.isInteger(item.height) && item.height > 0 ? ` height="${item.height}"` : "";
-    const caption = item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : "";
+    const caption = item.caption ? `<figcaption>${escInline(item.caption)}</figcaption>` : "";
     return `<figure class="detail-inline-figure align-${align} ${extraClass}">
       <img src="${esc(src)}" alt="${esc(item.alt || item.caption || "Research figure")}"${width}${height} loading="lazy" decoding="async">
       ${caption}
@@ -130,12 +136,12 @@
     const rows = Array.isArray(item.rows) ? item.rows : [];
     if (!columns.length || !rows.length) return "";
     return `<div class="detail-property-table-wrap">
-      ${item.title ? `<h3>${esc(item.title)}</h3>` : ""}
-      <div class="detail-table-scroll"><table class="detail-property-table">
-        <thead><tr>${columns.map(col => `<th scope="col">${esc(col)}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map(row => `<tr>${row.map((cell, i) => `<${i === 0 ? "th scope=\"row\"" : "td"}>${esc(cell)}</${i === 0 ? "th" : "td"}>`).join("")}</tr>`).join("")}</tbody>
+      ${item.title ? `<h3>${escInline(item.title)}</h3>` : ""}
+      <div class="detail-table-scroll" role="region" aria-label="${esc(item.title || "Scrollable data table")}" tabindex="0"><table class="detail-property-table">
+        <thead><tr>${columns.map(col => `<th scope="col">${escInline(col)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(row => `<tr>${row.map((cell, i) => `<${i === 0 ? "th scope=\"row\"" : "td"}>${escInline(cell)}</${i === 0 ? "th" : "td"}>`).join("")}</tr>`).join("")}</tbody>
       </table></div>
-      ${item.note ? `<p class="detail-table-note">${esc(item.note)}</p>` : ""}
+      ${item.note ? `<p class="detail-table-note">${escInline(item.note)}</p>` : ""}
     </div>`;
   }
 
@@ -152,10 +158,10 @@
         const fit = figure.fit === "cover" ? "is-cover" : "is-contain";
         const surface = figure.surface === "light" ? "is-light" : "is-dark";
         return `<article class="detail-figure-card detail-figure-card--heading-above">
-          ${figure.title ? `<h3 class="detail-figure-heading">${esc(figure.title)}</h3>` : ""}
+          ${figure.title ? `<h3 class="detail-figure-heading">${escInline(figure.title)}</h3>` : ""}
           <figure class="detail-figure-card-image ${surface} ${fit}">
             <img src="${esc(src)}" alt="${esc(figure.alt || figure.title || "Research figure")}" loading="lazy" decoding="async">
-            ${figure.caption ? `<figcaption>${esc(figure.caption)}</figcaption>` : ""}
+            ${figure.caption ? `<figcaption>${escInline(figure.caption)}</figcaption>` : ""}
           </figure>
         </article>`;
       }).join("")}</div>`;
@@ -167,12 +173,12 @@
       return `<article class="detail-figure-card">
         <figure class="detail-figure-card-image">
           <img src="${esc(src)}" alt="${esc(figure.alt || figure.title || "Research figure")}" loading="lazy" decoding="async">
-          ${figure.caption ? `<figcaption>${esc(figure.caption)}</figcaption>` : ""}
+          ${figure.caption ? `<figcaption>${escInline(figure.caption)}</figcaption>` : ""}
         </figure>
         <div class="detail-figure-card-copy">
-          ${figure.title ? `<h3>${esc(figure.title)}</h3>` : ""}
-          ${figure.text ? `<p>${esc(figure.text)}</p>` : ""}
-          ${figure.formula ? `<div class="detail-formula">${esc(figure.formula)}</div>` : ""}
+          ${figure.title ? `<h3>${escInline(figure.title)}</h3>` : ""}
+          ${figure.text ? `<p>${escInline(figure.text)}</p>` : ""}
+          ${figure.formula ? `<div class="detail-formula">${escInline(figure.formula)}</div>` : ""}
         </div>
       </article>`;
     }).join("")}</div>`;
@@ -303,10 +309,10 @@
     if (type === "paragraph" || type === "text") return renderParagraph(item.text);
     if (type === "image") return renderImage(item);
     if (type === "list" && Array.isArray(item.items)) {
-      return `<ul class="detail-list">${item.items.map(entry => `<li>${esc(entry)}</li>`).join("")}</ul>`;
+      return `<ul class="detail-list">${item.items.map(entry => `<li>${escInline(entry)}</li>`).join("")}</ul>`;
     }
     if (type === "callout") {
-      return `<aside class="detail-callout">${item.title ? `<h3>${esc(item.title)}</h3>` : ""}<p>${esc(item.text || "")}</p></aside>`;
+      return `<aside class="detail-callout">${item.title ? `<h3>${esc(item.title)}</h3>` : ""}<p>${escInline(item.text || "")}</p></aside>`;
     }
     if (type === "split") {
       const columns = Array.isArray(item.columns) ? item.columns : [item.left || [], item.right || []];
@@ -322,7 +328,7 @@
     if (type === "reference") {
       const url = safeUrl(item.url || "");
       const link = url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.label || "Read source")} ↗</a>` : "";
-      return `<div class="detail-reference">${item.text ? `<p>${esc(item.text)}</p>` : ""}${link}</div>`;
+      return `<div class="detail-reference">${item.text ? `<p>${escInline(item.text)}</p>` : ""}${link}</div>`;
     }
     if (type === "link" && item.label && item.url) {
       const url = safeUrl(item.url);
