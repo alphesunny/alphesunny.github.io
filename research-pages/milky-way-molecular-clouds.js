@@ -24,7 +24,7 @@ window.RESEARCH_PAGE_DATA = {
   intro: "This study investigates the physical properties and star formation activity of molecular clouds in the Milky Way. By combining FUGIN molecular-line observations with infrared-selected young stellar objects, we examine how cloud properties are connected to star formation and how these relations behave on individual-cloud scales.",
   heroImage: "assets/research/milky-way-molecular-clouds.webp",
   heroImageAlt: "A wide view of the Milky Way's star-rich plane and interstellar dust lanes",
-  heroImageCaption: "Illustrative Milky Way artwork.",
+  heroImageCaption: "",
 
   blocks: [
     {
@@ -36,11 +36,11 @@ window.RESEARCH_PAGE_DATA = {
       content: [
         {
           type: "paragraph",
-          text: "Molecular clouds are the principal reservoirs of cold molecular gas in the Milky Way and the sites where stars form. This work studies a sample of 46 molecular cloud regions associated with H II regions, connecting their gas properties with the young stellar populations identified within them."
+          text: "Molecular clouds are the principal reservoirs of cold molecular gas in the Milky Way and the sites where stars form. This work investigates 45 molecular cloud regions, connecting their gas properties with the young stellar populations identified within them."
         },
         {
           type: "paragraph",
-          text: "The central aim is to investigate how star formation activity relates to the amount and surface density of molecular gas, and how the efficiency of star formation varies with cloud properties. Studying individual clouds provides a way to examine gas–star formation relations below the scale of whole galaxies."
+          text: "The study examines how star formation activity relates to molecular gas mass and surface density, and how star formation efficiency varies with cloud properties. These connections provide insight into how efficiently molecular gas is converted into stars and how star formation activity varies across Galactic molecular clouds."
         },
         {
           type: "callout",
@@ -59,7 +59,7 @@ window.RESEARCH_PAGE_DATA = {
       content: [
         {
           type: "paragraph",
-          text: "The analysis combines molecular-line CO surveys with infrared observations used to identify and characterise young stellar objects. FUGIN data from the Nobeyama 45-m telescope provide ¹²CO, ¹³CO and C¹⁸O maps, while ThrUMMS observations from the Mopra 22-m telescope extend the molecular-line coverage across the inner Galactic plane. Infrared survey data provide complementary information on the young stellar population."
+          text: "The molecular-line data are obtained from two CO surveys: FUGIN and ThrUMMS. Both surveys provide ¹²CO and ¹³CO maps, which are used to investigate the molecular gas distribution across the Galactic plane. These observations are complemented by infrared survey data, which are used to identify and characterise the young stellar object (YSO) population associated with the molecular clouds."
         },
         {
           type: "observingFacilities",
@@ -102,14 +102,14 @@ window.RESEARCH_PAGE_DATA = {
           coSurveys: [
             {
               name: "FUGIN · Nobeyama 45-m",
-              dataset: "¹²CO, ¹³CO and C¹⁸O",
+              dataset: "¹²CO, ¹³CO",
               note: "FOREST Unbiased Galactic-plane Imaging survey",
               src: "assets/research/milky-way-molecular-clouds/fugin-nobeyama-45m.webp",
               alt: "Illustrative Nobeyama 45-m radio telescope artwork"
             },
             {
               name: "ThrUMMS · Mopra 22-m",
-              dataset: "Three-mm molecular-line survey",
+              dataset: "¹²CO, ¹³CO",
               note: "The Three-mm Ultimate Mopra Milky Way Survey",
               src: "assets/research/milky-way-molecular-clouds/thrummms-mopra-22m.webp",
               alt: "Illustrative Mopra 22-m radio telescope artwork"
@@ -118,15 +118,15 @@ window.RESEARCH_PAGE_DATA = {
           sampleTitle: "Cloud sample",
           sampleSubtitle: "Selected molecular clouds in the inner Galactic plane",
           metrics: [
-            { label: "Sample size", value: "46 regions", note: "Molecular clouds" },
+            { label: "Sample size", value: "45 regions", note: "Molecular clouds" },
             { label: "Heliocentric distance", value: "1.1–14.4 kpc" },
-            { label: "Galactocentric radius", value: "3.1–10.7 kpc", note: "Rgal" },
+            { label: "Galactocentric radius", value: "3.1–10.7 kpc" },
             { label: "Longitude coverage", value: "0°–50° · 300°–360°", note: "Inner Galactic plane" }
           ],
           map: "assets/research/milky-way-molecular-clouds/galactic-cloud-sample.webp",
-          mapAlt: "Galactic-coordinate map showing the positions of the 46 selected molecular cloud regions in the Milky Way",
+          mapAlt: "Galactic-coordinate map showing the positions of the 45 selected molecular cloud regions in the Milky Way",
           mapCaption: "Spatial distribution of the 46 molecular cloud regions (green circles) in the Milky Way. The selected sample lies in the inner Galactic plane and covers the longitude intervals l = 0°–50° and l = 300°–360°.",
-          imageNote: "The facility pictures are illustrative artwork rather than official observatory photographs."
+          imageNote: ""
         }
       ]
     },
