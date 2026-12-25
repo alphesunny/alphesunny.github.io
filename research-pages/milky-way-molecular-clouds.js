@@ -210,12 +210,14 @@ window.RESEARCH_PAGE_DATA = {
             {
               src: "assets/research/milky-way-molecular-clouds/results-sfe-vs-gas-mass.webp",
               alt: "Star formation efficiency plotted against molecular gas mass for the cloud sample, with ODR fit and error bars",
-              caption: "Cloud-integrated star formation efficiency (SFE) as a function of molecular gas mass. The red dashed line shows the ODR fit, with slope −0.13 ± 0.06."
+              title: "(a) Star formation efficiency versus molecular gas mass",
+              text: "Cloud-integrated star formation efficiency (SFE) as a function of molecular gas mass, M<sub>gas</sub>. The red dashed line shows the ODR fit, with slope −0.13 ± 0.06."
             },
             {
               src: "assets/research/milky-way-molecular-clouds/results-sfr-vs-gas-mass.webp",
               alt: "Logarithmic star formation rate plotted against logarithmic molecular gas mass for the cloud sample, with ODR fit and error bars",
-              caption: "Star formation rate (SFR) as a function of molecular gas mass. The red dashed line shows the ODR fit, with slope 1.02 ± 0.07."
+              title: "(b) Star formation rate versus molecular gas mass",
+              text: "Star formation rate (SFR) as a function of molecular gas mass, M<sub>gas</sub>. The red dashed line shows the ODR fit, with slope 1.02 ± 0.07."
             }
           ]
         },
@@ -224,14 +226,14 @@ window.RESEARCH_PAGE_DATA = {
           title: "Table 3 — Summary of ODR fits and correlation analysis",
           columns: ["Variables (y)", "Variables (x)", "Slope N", "Intercept b", "Pearson r (p)", "Spearman ρ (p)"],
           rows: [
-            ["log SFE", "log Mgas", "−0.13 ± 0.06", "−1.01 ± 0.03", "−0.31 (0.036)", "−0.35 (0.017)"],
-            ["log ΣSFR", "log Σgas", "1.53 ± 0.45", "0.21 ± 0.06", "0.17 (0.253)", "0.18 (0.245)"],
-            ["log SFR", "log Mgas", "1.02 ± 0.07", "−2.58 ± 0.04", "0.94 (1.36 × 10⁻²¹)", "0.91 (3.63 × 10⁻¹⁸)"],
+            ["log SFE", "log M<sub>gas</sub>", "−0.13 ± 0.06", "−1.01 ± 0.03", "−0.31 (0.036)", "−0.35 (0.017)"],
+            ["log Σ<sub>SFR</sub>", "log Σ<sub>gas</sub>", "1.53 ± 0.45", "0.21 ± 0.06", "0.17 (0.253)", "0.18 (0.245)"],
+            ["log SFR", "log M<sub>gas</sub>", "1.02 ± 0.07", "−2.58 ± 0.04", "0.94 (1.36 × 10⁻²¹)", "0.91 (3.63 × 10⁻¹⁸)"],
             ["log ρ", "d", "−0.09 ± 0.02", "0.38 ± 0.05", "−0.54 (1.46 × 10⁻⁴)", "−0.55 (8.64 × 10⁻⁵)"],
             ["log SFE", "d", "…", "…", "−0.12 (0.417)", "−0.08 (0.606)"],
-            ["log ΣSFR", "d", "…", "…", "−0.15 (0.314)", "−0.21 (0.163)"],
-            ["log ΣSFR", "log (Σgas / tff)", "0.57 ± 0.13", "0.31 ± 0.04", "0.23 (0.134)", "0.24 (0.112)"],
-            ["log SFE", "log (Mgas / tff)", "−0.28 ± 0.06", "−1.00 ± 0.03", "−0.49 (6.86 × 10⁻⁴)", "−0.53 (1.75 × 10⁻⁴)"]
+            ["log Σ<sub>SFR</sub>", "d", "…", "…", "−0.15 (0.314)", "−0.21 (0.163)"],
+            ["log Σ<sub>SFR</sub>", "log (Σ<sub>gas</sub> / t<sub>ff</sub>)", "0.57 ± 0.13", "0.31 ± 0.04", "0.23 (0.134)", "0.24 (0.112)"],
+            ["log SFE", "log (M<sub>gas</sub> / t<sub>ff</sub>)", "−0.28 ± 0.06", "−1.00 ± 0.03", "−0.49 (6.86 × 10⁻⁴)", "−0.53 (1.75 × 10⁻⁴)"]
           ],
           note: "Relations are fitted in logarithmic space using y = N(x − x₀) + b, where x₀ is the median value of x. Pearson (r) and Spearman (ρ) coefficients are shown with their corresponding p-values."
         },
@@ -241,7 +243,7 @@ window.RESEARCH_PAGE_DATA = {
         },
         {
           type: "paragraph",
-          text: "The surface-density relation has a fitted slope of 1.53 ± 0.45, but its correlation coefficients are not statistically significant, reflecting substantial scatter among individual clouds. The mean volume density decreases with heliocentric distance, whereas SFE and ΣSFR show no significant distance dependence. The ΣSFR–Σgas/tff relation is also not statistically significant, while SFE decreases significantly with Mgas/tff. Together, these results show that cloud mass, surface density and free-fall time provide complementary constraints on star formation, and that the efficiency per free-fall time is not uniform across the sample."
+          text: "The surface-density relation has a fitted slope of 1.53 ± 0.45, but its correlation coefficients are not statistically significant, reflecting substantial scatter among individual clouds. The mean volume density decreases with heliocentric distance, whereas SFE and Σ<sub>SFR</sub> show no significant distance dependence. The Σ<sub>SFR</sub>–Σ<sub>gas</sub>/t<sub>ff</sub> relation is also not statistically significant, while SFE decreases significantly with M<sub>gas</sub>/t<sub>ff</sub>. Together, these results show that cloud mass, surface density and free-fall time provide complementary constraints on star formation, and that the efficiency per free-fall time is not uniform across the sample."
         }
       ]
     },
