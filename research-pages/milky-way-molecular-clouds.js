@@ -156,7 +156,7 @@ window.RESEARCH_PAGE_DATA = {
             {
               type: "callout",
               title: "Young stellar population",
-              text: "Young stellar object (YSO) candidates associated with each molecular cloud are identified using infrared colour–colour and colour–magnitude criteria based on Spitzer/IRAC, MIPS 24 μm and 2MASS photometry. The selected YSO population is classified into different evolutionary classes, and its total stellar mass is estimated by correcting for the undetected low-mass population using a Kroupa initial mass function (IMF)."
+              text: "Young stellar object (YSO) candidates associated with each molecular cloud are identified using infrared colour–colour and colour–magnitude criteria based on Spitzer/IRAC, MIPS 24 μm and 2MASS photometry. The selected sources are examined to remove contaminating objects and are classified into different evolutionary classes according to their infrared properties. The observed YSO population is then used to estimate the stellar mass associated with each cloud, accounting for low-mass stars below the observational detection limit through a Kroupa initial mass function (IMF)."
             }
           ]
         },
@@ -198,11 +198,11 @@ window.RESEARCH_PAGE_DATA = {
       content: [
         {
           type: "paragraph",
-          text: "To examine how star formation varies with the molecular gas reservoir, we consider two complementary cloud-scale quantities. The star formation rate (SFR) describes the rate at which the young stellar population has formed, while the star formation efficiency (SFE) measures the fraction of the cloud mass converted into stars. Their dependence on molecular gas mass reveals how the activity and efficiency of star formation vary across the cloud sample."
+          text: "The relationship between molecular gas properties and star formation activity is examined across the cloud sample. The star formation rate (SFR) describes the rate at which the young stellar population has formed, while the star formation efficiency (SFE) measures the fraction of the cloud mass converted into stars. Their dependence on molecular gas mass reveals how the activity and efficiency of star formation vary across the cloud sample."
         },
         {
           type: "paragraph",
-          text: "The analysis also explores the relation between gas and star-formation surface densities, possible trends with heliocentric distance, and relations that account for the cloud free-fall time. The two plots below highlight the cloud-mass trends, while the broader set of statistical tests is presented together with the fitted parameters."
+          text: "The analysis also explores the relation between gas and star-formation surface densities, possible trends with heliocentric distance and relations that account for the cloud free-fall time. The two plots below highlight the cloud-mass trends, while the broader set of statistical tests is presented together with the fitted parameters."
         },
         {
           type: "figurePair",
@@ -210,21 +210,21 @@ window.RESEARCH_PAGE_DATA = {
             {
               src: "assets/research/milky-way-molecular-clouds/results-sfe-vs-gas-mass.webp",
               alt: "Star formation efficiency plotted against molecular gas mass for the cloud sample, with ODR fit and error bars",
-              title: "(a) Star formation efficiency versus molecular gas mass",
-              text: "Cloud-integrated star formation efficiency (SFE) as a function of molecular gas mass, M<sub>gas</sub>. The red dashed line shows the ODR fit, with slope −0.13 ± 0.06."
+              title: "Star formation efficiency versus molecular gas mass",
+              text: "Cloud-integrated star formation efficiency (SFE) as a function of molecular gas mass M<sub>gas</sub>. The red dashed line shows the ODR fit."
             },
             {
               src: "assets/research/milky-way-molecular-clouds/results-sfr-vs-gas-mass.webp",
               alt: "Logarithmic star formation rate plotted against logarithmic molecular gas mass for the cloud sample, with ODR fit and error bars",
-              title: "(b) Star formation rate versus molecular gas mass",
-              text: "Star formation rate (SFR) as a function of molecular gas mass, M<sub>gas</sub>. The red dashed line shows the ODR fit, with slope 1.02 ± 0.07."
+              title: "Star formation rate versus molecular gas mass",
+              text: "Star formation rate (SFR) as a function of molecular gas mass M<sub>gas</sub>. The red dashed line shows the ODR fit"
             }
           ]
         },
         {
           type: "propertyTable",
           responsive: true,
-          title: "Table 3 — Summary of ODR fits and correlation analysis",
+          title: "Summary of ODR fits and correlation analysis",
           columns: ["Variables (y)", "Variables (x)", "Slope N", "Intercept b", "Pearson r (p)", "Spearman ρ (p)"],
           rows: [
             ["log SFE", "log M<sub>gas</sub>", "−0.13 ± 0.06", "−1.01 ± 0.03", "−0.31 (0.036)", "−0.35 (0.017)"],
@@ -240,11 +240,11 @@ window.RESEARCH_PAGE_DATA = {
         },
         {
           type: "paragraph",
-          text: "The SFR increases almost linearly with cloud gas mass (N = 1.02 ± 0.07), supported by strong Pearson and Spearman correlations. In contrast, SFE decreases weakly with increasing gas mass (N = −0.13 ± 0.06); the negative correlation is statistically significant, although the data show considerable cloud-to-cloud scatter. This suggests that the fraction of gas actively participating in star formation does not increase in direct proportion to the total cloud mass."
+          text: "The SFR increases approximately linearly with cloud gas mass, showing strong positive correlations. In contrast, SFE exhibits a weak but statistically significant decline with increasing gas mass, although considerable scatter is present among individual clouds. This indicates that the fraction of molecular gas converted into stars does not increase proportionally with the total cloud mass."
         },
         {
           type: "paragraph",
-          text: "The surface-density relation has a fitted slope of 1.53 ± 0.45, but its correlation coefficients are not statistically significant, reflecting substantial scatter among individual clouds. The mean volume density decreases with heliocentric distance, whereas SFE and Σ<sub>SFR</sub> show no significant distance dependence. The Σ<sub>SFR</sub>–Σ<sub>gas</sub>/t<sub>ff</sub> relation is also not statistically significant, while SFE decreases significantly with M<sub>gas</sub>/t<sub>ff</sub>. Together, these results show that cloud mass, surface density and free-fall time provide complementary constraints on star formation, and that the efficiency per free-fall time is not uniform across the sample."
+          text: "The relation between gas and star-formation surface densities shows substantial scatter and no statistically significant correlation. The mean volume density decreases with heliocentric distance, whereas SFE and Σ<sub>SFR</sub> show no significant distance dependence. Similarly, the Σ<sub>SFR</sub>–Σ<sub>gas</sub>/t<sub>ff</sub> relation is not statistically significant, while SFE decreases significantly with increasing M<sub>gas</sub>/t<sub>ff</sub>. Together, these results highlight the varying nature of star formation activity and efficiency across the molecular cloud sample."
         }
       ]
     },
