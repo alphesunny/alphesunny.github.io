@@ -149,14 +149,14 @@ window.RESEARCH_PAGE_DATA = {
             {
               type: "callout",
               title: "Cloud selection and boundaries",
-              text: "Molecular-cloud regions are selected around H II region centres from Anderson et al. (2014). For each target, the ¹³CO spectrum is extracted from a 20′ × 20′ region and fitted with a Gaussian to determine the systemic velocity and velocity dispersion. The velocity interval within ±3σ of the fitted component is integrated to construct the moment-0 (integrated-intensity) map. The cloud boundary is then defined by a 3σ contour above the local background RMS, enclosing the significant ¹³CO emission associated with the cloud. The resulting cloud mask and ¹³CO-derived column density are used to estimate the molecular gas mass."
+              text: "Molecular-cloud regions are selected around H II region centres. For each target, the ¹³CO spectrum is extracted and fitted with a Gaussian to determine the systemic velocity and velocity dispersion. The velocity interval within ±3σ of the fitted component is integrated to construct the moment-0 (integrated-intensity) map. The cloud boundary is then defined by a 3σ contour above the local background RMS, enclosing the significant ¹³CO emission associated with the cloud. The resulting cloud mask and ¹³CO-derived column density are used to estimate the molecular gas mass."
             }
           ],
           right: [
             {
               type: "callout",
               title: "Young stellar population",
-              text: "Young stellar object (YSO) candidates are identified using Spitzer GLIMPSE/IRAC, MIPSGAL 24 μm and 2MASS JHK photometry, following the selection criteria of Gutermuth et al. (2009). The multi-band infrared data are used to identify the young stellar population associated with each selected cloud region. The stellar mass of the YSO population is estimated by adopting a Kroupa initial mass function over 0.08–50 M⊙, with a mean stellar mass of 0.41 M⊙. This provides the stellar-mass estimate associated with each cloud for the subsequent analysis."
+              text: "Young stellar object (YSO) candidates associated with each molecular cloud are identified using infrared colour–colour and colour–magnitude criteria based on Spitzer/IRAC, MIPS 24 μm and 2MASS photometry. The selected YSO population is classified into different evolutionary classes, and its total stellar mass is estimated by correcting for the undetected low-mass population using a Kroupa initial mass function (IMF)."
             }
           ]
         },
@@ -171,13 +171,13 @@ window.RESEARCH_PAGE_DATA = {
             {
               src: "assets/research/milky-way-molecular-clouds/methodology-13co-spectrum.webp",
               alt: "Observed ¹³CO spectrum with the fitted Gaussian component overlaid",
-              title: "(a) ¹³CO spectrum and Gaussian fit",
+              title: "¹³CO spectrum and Gaussian fit",
               text: "The observed spectrum is shown in black and the fitted Gaussian component in blue dashed lines. The fitted velocity range is used to construct the cloud's integrated-intensity map."
             },
             {
               src: "assets/research/milky-way-molecular-clouds/methodology-cloud-boundary-column-density.webp",
               alt: "Cloud and background regions with the corresponding H₂ column-density map",
-              title: "(b) Cloud boundary and H₂ column density",
+              title: "Cloud boundary and H₂ column density",
               text: "The selected cloud and local background regions are marked on the integrated-intensity map. The right-hand panel shows the corresponding H₂ column-density distribution within the cloud boundary."
             }
           ]
@@ -185,7 +185,7 @@ window.RESEARCH_PAGE_DATA = {
         {
           type: "callout",
           title: "From cloud and stellar masses to the Results",
-          text: "The identified cloud regions and their ¹³CO-derived column densities are used to estimate the molecular gas mass of each cloud. Independently, the selected YSO population is used to estimate the associated stellar mass by adopting a Kroupa initial mass function. These cloud gas masses and YSO stellar masses form the basis for the gas–star formation comparisons and scaling relations presented in the Results section."
+          text: "The ¹³CO-derived H₂ column density maps are used to estimate the molecular gas mass within each cloud boundary. The stellar mass is independently estimated from the selected YSO population, accounting for the undetected low-mass stars. These estimates are used to investigate the relationship between molecular gas properties and star formation activity across the cloud sample."
         }
       ]
     },
