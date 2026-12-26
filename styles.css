@@ -2695,3 +2695,9 @@ button { font: inherit; }
   .detail-publication-actions { gap: 9px; margin-top: 18px; }
   .detail-publication-button { min-height: 44px; padding: 0 15px; font-size: 13px; }
 }
+
+/* Hide the automatic "Figure" badge in the Milky Way map caption.
+   The caption text and all other styling remain unchanged. */
+.mw-galactic-map figcaption > span {
+  display: none !important;
+}
