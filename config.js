@@ -90,7 +90,7 @@ My research explores these questions across different spatial scales and environ
     visible: true,
     image: "assets/alphesunny-logo.png",
     width: "250px",
-    mobileWidth: "min(340px, 88vw)",
+    mobileWidth: "min(250px, 80vw)",
     topGap: "4px",
     glow: true
   },
