@@ -21,7 +21,7 @@ window.RESEARCH_PAGE_DATA = {
   eyebrow: "GALACTIC MOLECULAR CLOUDS",
   title: "Milky Way Molecular Clouds",
   subtitle: "CLOUD-SCALE STAR FORMATION · GAS SCALING RELATIONS",
-  intro: "This study investigates the physical properties and star formation activity of molecular clouds in the Milky Way. By combining FUGIN molecular-line observations with infrared-selected young stellar objects, we examine how cloud properties are connected to star formation and how these relations behave on individual-cloud scales.",
+  intro: "This research explores the physical properties of molecular clouds and their role in star formation across the Milky Way. By combining CO molecular-line observations with infrared-selected young stellar objects, it investigates how molecular gas properties are connected to star formation activity and how these relationships vary across Galactic molecular clouds.",
   heroImage: "assets/research/milky-way-molecular-clouds.webp",
   heroImageAlt: "A wide view of the Milky Way's star-rich plane and interstellar dust lanes",
   heroImageCaption: "",
